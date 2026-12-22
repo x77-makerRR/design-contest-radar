@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22 09:07 UTC",
-  "count": 50,
+  "updated_at": "2026-12-22 09:13 UTC",
+  "count": 83,
   "items": [
     {
       "id": "bh-0f061a15db",
@@ -376,6 +376,534 @@
       "platform": "獎金獵人",
       "region": "TW",
       "url": "https://bhuntr.com/tw/competitions/xeada3898npeykohit",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-f9106ce4c3",
+      "name": "【2027庭芳感恩一起畫(話)出來】圖文創作徵件活動",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/o314seun342en1kpjh",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-dbfd1d5418",
+      "name": "2026 第11屆兩岸新銳設計競賽 華燦獎",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/f4mnxsxh9ja7xxj1hq",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-2f4d92da88",
+      "name": "「今年的你，咩有極限」，羊年賀歲貼圖募集！",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/yjm1rli1te399eh1ty",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-d87ccfddf5",
+      "name": "第五屆荊山新創獎JING SHAN CREATIVE ART AWARDS 2026/27",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/64hpb2gj45zu3xldsq",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-73b4b1a7a5",
+      "name": "第二屆揚雄畫嘉盃｜學生繪畫比賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/god22q5nm5vymyoco1",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-6359573041",
+      "name": "第七屆集賢文化獎：彩繪永安風情｜繪畫徵件比賽｜永安天文宮",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/uoga0q8unkngc2s8h8",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-b36ff8cc97",
+      "name": "今天也要好好說話！徵你最有禮的社交貼圖",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/c2ae3zwyi75vrnwxxj",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-9089e131b4",
+      "name": "2027青春設計節 創意設計競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/4u74jk7tf4ed5hf8tz",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-b666983a37",
+      "name": "2027年鐙烜獎-燈具設計競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/f3rvjadzj2u01wjuy7",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-9720c244e6",
+      "name": "2027 全國高中職專題競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/x18qvixo0a38e7mivl",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-332cf2b622",
+      "name": "第三屆大溪國際木家具工藝設計競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/dfvb1es0wfuh18loqi",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-727431f025",
+      "name": "第一屆TWKEA台灣金廚獎",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/qqyehifqj2oqwf2b7d",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-2e1c54b509",
+      "name": "116年度全國中小學資訊應用競賽－貓咪盃競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/wewfr23ipdxerm8p5j",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-cb95fad2dc",
+      "name": "萬丹山第十五屆繪畫比賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/666lspcqopcwwykuwh",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-a334446e6f",
+      "name": "第一屆博物館展覽獎",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/sq1sbemug9626n6v16",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-3fd1849fb1",
+      "name": "第 2 屆 王源林美術獎",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/ox0nlii1uod9tangd1",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-7d57d74928",
+      "name": "115年彩虹織女「原・經典──南投原住民族當代職場服飾設計」競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/3mexgu2uqq585j1p3g",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-023113b739",
+      "name": "2027 LAB X 藝術跨域實驗平台-青年創作工作室 甄選",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/50j69mwjpaeiascrh4",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-80c09eb13f",
+      "name": "2027 第三十屆 俄羅斯莫斯科阿基米德國際發明展暨發明競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/68340a9wfcyhyspoeu",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-aec858f946",
+      "name": "2027 第三屆 彰化縣大佛盃國小席地書法比賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/glw7jmkofdewfmcw1f",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-0bcd170098",
+      "name": "2027 年台北國際自行車展創新設計獎",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/nwgwt9wacq7nvohjo4",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-3c49363e62",
+      "name": "2027華梵大學〈大觸特觸全國高中職設計競賽〉",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/xq2zof9obv2tu77ktq",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-3de775bfe7",
+      "name": "116年度全國高中職學生『木橋載重創新設計競賽』",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/wuv0xwj3cia3vpgmoi",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-d375a5f01b",
+      "name": "2027第十七屆全國高中職日語『看圖說故事』（紙芝居）比賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/xyz2by6r0txeqsff5b",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-0d526d0add",
+      "name": "彰化縣115學年度「讀報創意達人」競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/gtxw1p9nkfdipsk2tc",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-4372c3edc0",
+      "name": "2027彰化文創精品認證徵選",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/mkxysjbb658zrcinhe",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-5747a858c5",
+      "name": "2027 仰望盃全國科學 HomeRun 實作大賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/wvd3ntuco15jb0j8xa",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-9ad2a032af",
+      "name": "115年度全國科學議題桌遊設計創意實作競賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/86f1wvy84vtq29c10g",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-d3f58af3c2",
+      "name": "Garena 傳說對決原創貼圖徵稿",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/nltsix0qa6jpa355v6",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-d1c2976469",
+      "name": "2027 IAP 羅浮宮畫展",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/zcv973t4izkl3jmv8p",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-8e828a3817",
+      "name": "(WFDA)世界前瞻設計獎",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/lr74iwl9ln9schuha3",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-28a1ab5324",
+      "name": "金弧設計獎 (Golden Arc Design Award)",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/w1n06s3bv7m3aph0g9",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-a666271a22",
+      "name": "天成文旅 華山町：【日夜流動的藝術場域 天成文旅-華山町藝術展覽徵件計畫】",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/jb1rgj9yldzz8fmwo9",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
