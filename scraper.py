@@ -21,8 +21,10 @@ KEYWORDS = [
     "award", "competition", "challenge", "call", "exhibition", "contest",
 ]
 
+
 def normalize_title(title: str) -> str:
     return re.sub(r"[\s\W_]+", "", (title or "").lower())
+
 
 def parse_deadline(raw) -> str:
     if not raw:
@@ -32,6 +34,21 @@ def parse_deadline(raw) -> str:
         return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
     m = re.search(r"(202\d)[/-](\d{1,2})[/-](\d{1,2})", str(raw))
     return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
+
+def find_contest_rows(obj):
+    """遞迴自動找出包含比賽資料的 list（不管包在幾層 dict 裡）"""
+    if isinstance(obj, list) and obj and isinstance(obj[0], dict):
+        keys = set(obj[0].keys())
+        if keys & {"title", "name", "contestName", "alias", "slug", "id"}:
+            return obj
+    if isinstance(obj, dict):
+        for v in obj.values():
+            found = find_contest_rows(v)
+            if found:
+                return found
+    return []
+
 
 def fetch_bhuntr() -> list[dict]:
     items = []
@@ -49,26 +66,22 @@ def fetch_bhuntr() -> list[dict]:
         resp = requests.get(api_url, headers=HEADERS, params=params, timeout=20)
         resp.raise_for_status()
         payload = resp.json()
-
-        # 相容常見的 JSON 包裝層級
-        rows = []
-        if isinstance(payload, list):
-            rows = payload
-        elif isinstance(payload, dict):
-            data = payload.get("data")
-            if isinstance(data, list):
-                rows = data
-            elif isinstance(data, dict):
-                rows = data.get("list") or data.get("items") or data.get("contests") or []
-            else:
-                rows = payload.get("list") or payload.get("items") or payload.get("contests") or []
+        rows = find_contest_rows(payload)
 
         for row in rows:
             if not isinstance(row, dict):
                 continue
-            title = (row.get("title") or row.get("name") or "").strip()
-            slug = row.get("alias") or row.get("slug") or row.get("id") or ""
-            url = row.get("url") or row.get("link") or (f"https://bhuntr.com/tw/competitions/{slug}" if slug else "")
+            title = str(
+                row.get("title") or row.get("name") or row.get("contestName") or ""
+            ).strip()
+            slug = str(
+                row.get("alias") or row.get("slug") or row.get("id") or ""
+            ).strip()
+            url = str(
+                row.get("url")
+                or row.get("link")
+                or (f"https://bhuntr.com/tw/competitions/{slug}" if slug else "")
+            ).strip()
             if not title or not url:
                 continue
 
@@ -81,7 +94,9 @@ def fetch_bhuntr() -> list[dict]:
                 or ""
             )
             deadline = parse_deadline(raw_deadline)
-            prize = str(row.get("prize") or row.get("topPrize") or row.get("prizeSummary") or "依簡章公告")
+            prize = str(
+                row.get("prize") or row.get("topPrize") or row.get("prizeSummary") or "依簡章公告"
+            )
             uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
             items.append({
                 "id": f"bh-{uid}",
@@ -95,72 +110,3 @@ def fetch_bhuntr() -> list[dict]:
                 "feeNote": "依簡章",
                 "eligibility": "open",
                 "tags": ["獎金獵人"],
-                "notes": "",
-            })
-        print(f"[獎金獵人 API] status={resp.status_code}, items={len(items)}")
-    except Exception as e:
-        print(f"[SKIP] 獎金獵人 API 失敗: {e}")
-    return items
-
-def fetch_all_rss() -> list[dict]:
-    items = []
-    for name, platform, url in RSS_SOURCES:
-        try:
-            resp = requests.get(url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=20)
-            resp.raise_for_status()
-            feed = feedparser.parse(resp.text)
-            entries = getattr(feed, "entries", [])[:20]
-            print(f"[{name}] status={resp.status_code}, entries={len(entries)}")
-            for entry in entries:
-                title = (getattr(entry, "title", "") or "").strip()
-                link = (getattr(entry, "link", "") or "").strip()
-                summary = (getattr(entry, "summary", "") or "").strip()
-                if not title or not link:
-                    continue
-                if not any(k.lower() in f"{title} {summary}".lower() for k in KEYWORDS):
-                    continue
-                uid = hashlib.md5(link.encode("utf-8")).hexdigest()[:10]
-                items.append({
-                    "id": f"rss-{uid}",
-                    "name": title,
-                    "platform": platform,
-                    "region": "INTL",
-                    "url": link,
-                    "deadline": "",
-                    "prize": "依簡章公告",
-                    "feeType": "unknown",
-                    "feeNote": "依簡章",
-                    "eligibility": "open",
-                    "tags": [name],
-                    "notes": re.sub(r"<[^>]+>", "", summary)[:150],
-                })
-        except Exception as e:
-            print(f"[SKIP] {name} 失敗: {e}")
-    return items
-
-def main():
-    all_items = []
-    all_items.extend(fetch_bhuntr())
-    all_items.extend(fetch_all_rss())
-
-    seen = set()
-    clean_items = []
-    for item in all_items:
-        key = f"{normalize_title(item['name'])}_{item['deadline']}"
-        if not key.strip("_") or key in seen:
-            continue
-        seen.add(key)
-        clean_items.append(item)
-
-    clean_items.sort(key=lambda x: (x["deadline"] == "", x["deadline"] or "9999-12-31"))
-    output = {
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "count": len(clean_items),
-        "items": clean_items,
-    }
-    with open("competitions.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"完成！共輸出 {len(clean_items)} 筆比賽。")
-
-if __name__ == "__main__":
-    main()
