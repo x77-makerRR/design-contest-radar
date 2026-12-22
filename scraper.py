@@ -4,105 +4,109 @@ import re
 from datetime import datetime, timezone
 import feedparser
 import requests
-from bs4 import BeautifulSoup
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "application/json",
 }
 
 RSS_SOURCES = [
-    ("Dezeen Awards", "國際賽事", "https://www.dezeen.com/awards/feed/"),
     ("Designboom", "國際賽事", "https://www.designboom.com/design/feed/"),
     ("Yanko Design", "國際賽事", "https://www.yankodesign.com/feed/"),
 ]
 
 KEYWORDS = [
     "設計", "競賽", "比賽", "徵件", "公共藝術", "裝置", "視覺", "文創",
-    "product", "industrial", "3d", "packaging", "installation", "design award", "competition"
+    "product", "industrial", "3d", "packaging", "installation", "design",
+    "award", "competition", "challenge", "call", "exhibition", "contest",
 ]
 
 def normalize_title(title: str) -> str:
     return re.sub(r"[\s\W_]+", "", (title or "").lower())
 
+def parse_deadline(raw) -> str:
+    if not raw:
+        return ""
+    if isinstance(raw, (int, float)):
+        ts = raw / 1000 if raw > 1e12 else raw
+        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+    m = re.search(r"(202\d)[/-](\d{1,2})[/-](\d{1,2})", str(raw))
+    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
 def fetch_bhuntr() -> list[dict]:
-    """改打獎金獵人公開 JSON API（避開 SPA 空殼頁面）"""
     items = []
-    api_url = "https://bhuntr.com/api/v2/competitions"
+    api_url = "https://api.bhuntr.com/tw/cms/bhuntr/contest"
     params = {
+        "language": "tw",
+        "limit": 24,
         "page": 1,
-        "limit": 40,
-        "sort": "newest",
-        "locale": "tw",
+        "sort": "mixed",
+        "timeline": "notEnded",
+        "location": "taiwan",
+        "category": "107,108,109,110",
     }
     try:
-        resp = requests.get(api_url, headers={**HEADERS, "Accept": "application/json"}, params=params, timeout=20)
-        if resp.status_code == 200 and "application/json" in resp.headers.get("Content-Type", ""):
-            data = resp.json()
-            rows = data.get("data") or data.get("items") or data.get("list") or []
-            for row in rows:
-                title = (row.get("title") or row.get("name") or "").strip()
-                slug = row.get("slug") or row.get("id") or ""
-                if not title or not slug:
-                    continue
-                url = f"https://bhuntr.com/tw/competitions/{slug}"
-                raw_deadline = str(row.get("deadline") or row.get("endDate") or row.get("end_at") or "")
-                m = re.search(r"(202\d)[/-](\d{1,2})[/-](\d{1,2})", raw_deadline)
-                deadline = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
-                uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
-                items.append({
-                    "id": f"bh-{uid}",
-                    "name": title[:100],
-                    "platform": "獎金獵人",
-                    "region": "TW",
-                    "url": url,
-                    "deadline": deadline,
-                    "prize": str(row.get("prize") or "依簡章公告"),
-                    "feeType": "unknown",
-                    "feeNote": "依簡章",
-                    "eligibility": "open",
-                    "tags": ["獎金獵人"],
-                    "notes": "",
-                })
-            print(f"[獎金獵人 API] status={resp.status_code}, items={len(items)}")
-        else:
-            print(f"[獎金獵人 API] 非預期回應 status={resp.status_code}, type={resp.headers.get('Content-Type')}")
+        resp = requests.get(api_url, headers=HEADERS, params=params, timeout=20)
+        resp.raise_for_status()
+        payload = resp.json()
+
+        # 相容常見的 JSON 包裝層級
+        rows = []
+        if isinstance(payload, list):
+            rows = payload
+        elif isinstance(payload, dict):
+            data = payload.get("data")
+            if isinstance(data, list):
+                rows = data
+            elif isinstance(data, dict):
+                rows = data.get("list") or data.get("items") or data.get("contests") or []
+            else:
+                rows = payload.get("list") or payload.get("items") or payload.get("contests") or []
+
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            title = (row.get("title") or row.get("name") or "").strip()
+            slug = row.get("alias") or row.get("slug") or row.get("id") or ""
+            url = row.get("url") or row.get("link") or (f"https://bhuntr.com/tw/competitions/{slug}" if slug else "")
+            if not title or not url:
+                continue
+
+            raw_deadline = (
+                row.get("deadline")
+                or row.get("deadlineAt")
+                or row.get("endTime")
+                or row.get("endDate")
+                or row.get("submissionEndTime")
+                or ""
+            )
+            deadline = parse_deadline(raw_deadline)
+            prize = str(row.get("prize") or row.get("topPrize") or row.get("prizeSummary") or "依簡章公告")
+            uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
+            items.append({
+                "id": f"bh-{uid}",
+                "name": title[:100],
+                "platform": "獎金獵人",
+                "region": "TW",
+                "url": url,
+                "deadline": deadline,
+                "prize": prize,
+                "feeType": "unknown",
+                "feeNote": "依簡章",
+                "eligibility": "open",
+                "tags": ["獎金獵人"],
+                "notes": "",
+            })
+        print(f"[獎金獵人 API] status={resp.status_code}, items={len(items)}")
     except Exception as e:
         print(f"[SKIP] 獎金獵人 API 失敗: {e}")
-
-    # 如果 API 欄位改版抓到 0 筆，自動退回解析 sitemap.xml
-    if not items:
-        try:
-            sm = requests.get("https://bhuntr.com/sitemap.xml", headers=HEADERS, timeout=20)
-            if sm.status_code == 200:
-                urls = re.findall(r"<loc>(https://bhuntr\.com/tw/competitions/[^<]+)</loc>", sm.text)
-                for url in urls[:30]:
-                    slug = url.rstrip("/").split("/")[-1]
-                    uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
-                    items.append({
-                        "id": f"bh-{uid}",
-                        "name": f"獎金獵人徵件：{slug}",
-                        "platform": "獎金獵人",
-                        "region": "TW",
-                        "url": url,
-                        "deadline": "",
-                        "prize": "依簡章公告",
-                        "feeType": "unknown",
-                        "feeNote": "依簡章",
-                        "eligibility": "open",
-                        "tags": ["獎金獵人"],
-                        "notes": "來自 sitemap（點開連結查看標題與簡章）",
-                    })
-                print(f"[獎金獵人 Sitemap] items={len(items)}")
-        except Exception as e:
-            print(f"[SKIP] 獎金獵人 Sitemap 失敗: {e}")
-
-    return items[:40]
+    return items
 
 def fetch_all_rss() -> list[dict]:
     items = []
     for name, platform, url in RSS_SOURCES:
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=20)
+            resp = requests.get(url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=20)
             resp.raise_for_status()
             feed = feedparser.parse(resp.text)
             entries = getattr(feed, "entries", [])[:20]
@@ -120,7 +124,7 @@ def fetch_all_rss() -> list[dict]:
                     "id": f"rss-{uid}",
                     "name": title,
                     "platform": platform,
-                    "region": "INTL" if platform == "國際賽事" else "TW",
+                    "region": "INTL",
                     "url": link,
                     "deadline": "",
                     "prize": "依簡章公告",
