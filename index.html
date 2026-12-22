@@ -469,6 +469,7 @@
       flex-wrap: wrap;
     }
     .progress-pct { color: var(--neon); }
+    .progress-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
     .progress-track {
       width: 100%;
       height: 8px;
@@ -522,14 +523,58 @@
       font-weight: 600;
     }
 
-    /* Checklist */
+    /* Split Checklist Zones (Option 2) */
+    .zone-box {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+      display: grid;
+      gap: 10px;
+    }
+    .zone-deliverables {
+      border-color: rgba(30, 255, 0, 0.32);
+      background: rgba(30, 255, 0, 0.03);
+    }
+    .zone-workflow {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .zone-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .zone-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .zone-tag-neon {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--neon-dim);
+      color: var(--neon);
+      border: 1px solid rgba(30, 255, 0, 0.35);
+    }
+    .zone-tag-muted {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
     .checklist-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
     }
     .template-row {
       display: flex;
@@ -540,7 +585,6 @@
     .checklist-items {
       display: grid;
       gap: 8px;
-      margin-bottom: 10px;
     }
     .check-row {
       display: flex;
@@ -569,7 +613,7 @@
       color: var(--muted);
     }
     .check-spec {
-      width: 150px;
+      width: 165px;
       padding: 4px 8px;
       font-size: 12px;
       border-radius: 6px;
@@ -727,7 +771,7 @@
       <select class="select" id="sortSelect">
         <option value="deadline">依截止 / 放榜日排序</option>
         <option value="rating">依星等高到低</option>
-        <option value="progress">依準備進度</option>
+        <option value="progress">依交件進度</option>
         <option value="title">依名稱</option>
       </select>
       <label class="checkbox-label">
@@ -801,30 +845,42 @@
   <script>
     const STORAGE_KEY = "studio_os_radar_v2";
 
-    const CHECKLIST_TEMPLATES = {
+    const DELIVERABLE_TEMPLATES = {
       "平面 / 海報": [
         { text: "繳交報名表", spec: "PDF / 線上表單" },
-        { text: "草圖繪製", spec: "JPG / 概念提案" },
-        { text: "主視覺排版", spec: "AI / PSD" },
-        { text: "完稿輸出", spec: "A3 / 300dpi PDF" },
+        { text: "競賽作品主視覺", spec: "A3 / 300dpi PDF" },
       ],
       "產品 / 模型": [
         { text: "繳交報名表", spec: "線上表單" },
-        { text: "草圖與尺寸定義", spec: "A3 PDF" },
-        { text: "3D 建模與渲染", spec: "STP / 高解析圖" },
-        { text: "模型製作與拍照", spec: "實拍圖 3-5 張" },
+        { text: "設計說明表板", spec: "A2 橫式 (最多三張)" },
+        { text: "實拍圖上傳", spec: "3-5 張高解析圖" },
       ],
       "裝置 / 提案": [
         { text: "報名與切結書", spec: "PDF 簽章" },
-        { text: "設計概念說明", spec: "500 字內" },
-        { text: "場域配置與結構圖", spec: "CAD / PDF" },
-        { text: "經費預算與工期表", spec: "XLSX / PDF" },
+        { text: "提案簡報 / 計畫書", spec: "PDF 單檔" },
       ],
       "3D / 渲染": [
         { text: "繳交報名表", spec: "線上表單" },
-        { text: "參考圖與視角設定", spec: "JPG" },
-        { text: "材質燈光渲染", spec: "PNG / EXR" },
-        { text: "後製精修與輸出", spec: "JPG / 16:9 或 9:16" },
+        { text: "渲染成品圖", spec: "JPG / PNG" },
+      ],
+    };
+
+    const WORKFLOW_TEMPLATES = {
+      "概念發想": [
+        { text: "競品與脈絡研究", spec: "筆記 / 參考圖" },
+        { text: "草圖繪製與比例定義", spec: "手繪 3 款提案" },
+      ],
+      "草圖定案": [
+        { text: "內部構圖與版面試排", spec: "AI / Figma" },
+        { text: "文案與概念說明潤稿", spec: "300-500 字" },
+      ],
+      "3D 建模": [
+        { text: "CAD 建模與 STP 轉檔", spec: "SolidWorks / Solid Edge" },
+        { text: "Blender 材質燈光與渲染", spec: "Cycles / EXR" },
+      ],
+      "實體製作": [
+        { text: "打樣 / 3D 列印測試", spec: "結構確認" },
+        { text: "棚拍與後製修圖", spec: "RAW / PS" },
       ],
     };
 
@@ -917,7 +973,8 @@
           wonCurrency: "TWD",
           wonShare: 100,
           notes: "",
-          checklist: [],
+          deliverables: [],
+          workflow: [],
           deleted: false,
         };
       }
@@ -931,6 +988,13 @@
       if (m.wonAmount === undefined) m.wonAmount = "";
       if (!m.wonCurrency) m.wonCurrency = "TWD";
       if (m.wonShare === undefined || m.wonShare === "") m.wonShare = 100;
+
+      if (!Array.isArray(m.deliverables)) {
+        m.deliverables = Array.isArray(m.checklist) ? [...m.checklist] : [];
+      }
+      if (!Array.isArray(m.workflow)) {
+        m.workflow = [];
+      }
       return m;
     }
 
@@ -1010,11 +1074,15 @@
       return "later";
     }
 
+    function calcZoneProgress(list) {
+      const arr = Array.isArray(list) ? list : [];
+      if (!arr.length) return { done: 0, total: 0, pct: 0 };
+      const done = arr.filter((c) => c.done).length;
+      return { done, total: arr.length, pct: Math.round((done / arr.length) * 100) };
+    }
+
     function calcProgress(meta) {
-      const list = Array.isArray(meta.checklist) ? meta.checklist : [];
-      if (!list.length) return { done: 0, total: 0, pct: 0 };
-      const done = list.filter((c) => c.done).length;
-      return { done, total: list.length, pct: Math.round((done / list.length) * 100) };
+      return calcZoneProgress(meta.deliverables);
     }
 
     function mergeIncomingItems(incomingItems, updatedAt = "") {
@@ -1167,6 +1235,41 @@
       });
     }
 
+    function renderZoneHtml(itemId, zoneKey, title, tagText, tagClass, items, templates, placeholderText, specPlaceholder, addBtnLabel) {
+      const rowsHtml = (items || []).map((c) => `
+        <div class="check-row">
+          <input type="checkbox" ${c.done ? "checked" : ""} data-action="toggle-task" data-id="${itemId}" data-zone="${zoneKey}" data-task="${c.id}" />
+          <span class="check-text ${c.done ? "done" : ""}">${escapeHtml(c.text)}</span>
+          <input class="input check-spec" type="text" value="${escapeHtml(c.spec || "")}" placeholder="${escapeHtml(specPlaceholder)}" data-action="spec-task" data-id="${itemId}" data-zone="${zoneKey}" data-task="${c.id}" />
+          <button type="button" class="btn btn-sm btn-danger" data-action="del-task" data-id="${itemId}" data-zone="${zoneKey}" data-task="${c.id}">✕</button>
+        </div>
+      `).join("");
+
+      const tplButtons = Object.keys(templates).map((name) => `
+        <button type="button" class="btn btn-sm" data-action="apply-template" data-id="${itemId}" data-zone="${zoneKey}" data-tpl="${escapeHtml(name)}">+ ${escapeHtml(name)}</button>
+      `).join("");
+
+      const prog = calcZoneProgress(items);
+
+      return `
+        <div class="zone-box ${zoneKey === "deliverables" ? "zone-deliverables" : "zone-workflow"}">
+          <div class="checklist-header">
+            <div class="zone-title-wrap">
+              <span class="zone-title">${escapeHtml(title)}</span>
+              <span class="${tagClass}">${escapeHtml(tagText)} · ${prog.done}/${prog.total}</span>
+            </div>
+            <div class="template-row">${tplButtons}</div>
+          </div>
+          <div class="checklist-items">${rowsHtml || `<div style="font-size:12px;color:var(--muted);">尚未建立項目，可點上方範本一鍵帶入或下方自行新增。</div>`}</div>
+          <div class="add-task-row">
+            <input class="input" style="flex:1;min-width:160px;" id="new-${zoneKey}-task-${itemId}" placeholder="${escapeHtml(placeholderText)}" />
+            <input class="input" style="width:170px;" id="new-${zoneKey}-spec-${itemId}" placeholder="${escapeHtml(specPlaceholder)}" />
+            <button type="button" class="btn btn-sm ${zoneKey === "deliverables" ? "btn-neon" : ""}" data-action="add-task" data-id="${itemId}" data-zone="${zoneKey}">${escapeHtml(addBtnLabel)}</button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCard(it) {
       const m = getMeta(it.id);
       const stage = getStage(it);
@@ -1176,7 +1279,8 @@
       const effectivePrize = getEffectivePrize(it);
       const effectiveDeadline = getEffectiveDeadline(it);
       const urgent = getMostUrgentMilestone(it);
-      const prog = calcProgress(m);
+      const delProg = calcZoneProgress(m.deliverables);
+      const wfProg = calcZoneProgress(m.workflow);
 
       let countdownBadge = `<span class="badge">未標明日期</span>`;
       if (stage === "finished") {
@@ -1214,19 +1318,6 @@
         <button type="button" class="star-btn ${m.rating >= n ? "filled" : ""}" data-action="rate" data-id="${it.id}" data-val="${n}" title="評分 ${n} 顆星">★</button>
       `).join("");
 
-      const checklistHtml = (m.checklist || []).map((c) => `
-        <div class="check-row">
-          <input type="checkbox" ${c.done ? "checked" : ""} data-action="toggle-task" data-id="${it.id}" data-task="${c.id}" />
-          <span class="check-text ${c.done ? "done" : ""}">${escapeHtml(c.text)}</span>
-          <input class="input check-spec" type="text" value="${escapeHtml(c.spec || "")}" placeholder="規格 (例: PDF A3)" data-action="spec-task" data-id="${it.id}" data-task="${c.id}" />
-          <button type="button" class="btn btn-sm btn-danger" data-action="del-task" data-id="${it.id}" data-task="${c.id}">✕</button>
-        </div>
-      `).join("");
-
-      const templateButtons = Object.keys(CHECKLIST_TEMPLATES).map((name) => `
-        <button type="button" class="btn btn-sm" data-action="apply-template" data-id="${it.id}" data-tpl="${escapeHtml(name)}">+ ${escapeHtml(name)}</button>
-      `).join("");
-
       const cardClasses = [
         "card",
         stage === "active" ? "is-active-contest" : "",
@@ -1242,6 +1333,7 @@
               <span class="badge">${escapeHtml(regionLabel)}</span>
               ${countdownBadge}
               ${awardBadge}
+              ${wfProg.total > 0 ? `<span class="badge">工序 ${wfProg.done}/${wfProg.total}</span>` : ""}
             </div>
             <button type="button" class="toggle-btn" data-action="toggle-expand" data-id="${it.id}" title="展開/收合">
               ${expanded ? "▲" : "▼"}
@@ -1268,16 +1360,16 @@
             ${m.finalResultDate ? `<span>・ 最終結果：${escapeHtml(m.finalResultDate)}</span>` : ""}
           </div>
 
-          ${(stage === "active" || prog.total > 0) ? `
+          ${(stage === "active" || delProg.total > 0) ? `
             <div class="progress-box">
               <div class="progress-head">
-                <span>準備進度 <span class="progress-pct">${prog.pct}%</span> (${prog.done}/${prog.total})</span>
-                ${prog.total > 0 && prog.done === prog.total && m.status !== "submitted"
-                  ? `<button type="button" class="btn btn-sm btn-neon" data-action="mark-submitted" data-id="${it.id}">全部完成，切為已投件</button>`
+                <span>官方交件進度 <span class="progress-pct">${delProg.pct}%</span> (${delProg.done}/${delProg.total})${wfProg.total > 0 ? ` <span class="progress-sub">・ 內部工序 ${wfProg.done}/${wfProg.total}</span>` : ""}</span>
+                ${delProg.total > 0 && delProg.done === delProg.total && m.status !== "submitted"
+                  ? `<button type="button" class="btn btn-sm btn-neon" data-action="mark-submitted" data-id="${it.id}">交件完成，切為已投件</button>`
                   : ""}
               </div>
               <div class="progress-track">
-                <div class="progress-fill" style="width:${prog.pct}%"></div>
+                <div class="progress-fill" style="width:${delProg.pct}%"></div>
               </div>
             </div>
           ` : ""}
@@ -1355,18 +1447,31 @@
                 </div>
               ` : ""}
 
-              <div>
-                <div class="checklist-header">
-                  <strong style="font-size:13px;">繳交項目清單</strong>
-                  <div class="template-row">${templateButtons}</div>
-                </div>
-                <div class="checklist-items">${checklistHtml || `<div style="font-size:12px;color:var(--muted);">尚未建立繳交項目，可點上方範本一鍵帶入或下方自行新增。</div>`}</div>
-                <div class="add-task-row">
-                  <input class="input" style="flex:1;min-width:160px;" id="new-task-${it.id}" placeholder="新增項目，例：繳交報名表 / 模型製作" />
-                  <input class="input" style="width:150px;" id="new-spec-${it.id}" placeholder="規格 (選填)" />
-                  <button type="button" class="btn btn-sm btn-neon" data-action="add-task" data-id="${it.id}">+ 新增項目</button>
-                </div>
-              </div>
+              ${renderZoneHtml(
+                it.id,
+                "deliverables",
+                "官方繳交物 // OFFICIAL DELIVERABLES",
+                "簡章規定上傳",
+                "zone-tag-neon",
+                m.deliverables,
+                DELIVERABLE_TEMPLATES,
+                "新增官方繳交項目，例：報名表 / A2 作品板",
+                "規格 (例: PDF 15MB 內)",
+                "+ 新增繳交物"
+              )}
+
+              ${renderZoneHtml(
+                it.id,
+                "workflow",
+                "內部製作工序 // INTERNAL WORKFLOW",
+                "自訂製作里程碑",
+                "zone-tag-muted",
+                m.workflow,
+                WORKFLOW_TEMPLATES,
+                "新增內部工序，例：草圖發想 / 3D 建模 / 打樣",
+                "備註 (例: Blender / 實拍)",
+                "+ 新增工序"
+              )}
 
               <div class="field-group">
                 <label>備註</label>
@@ -1479,8 +1584,9 @@
     document.getElementById("cardList").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action]");
       if (!btn) return;
-      const { action, id, val, task, tpl } = btn.dataset;
+      const { action, id, val, zone, task, tpl } = btn.dataset;
       const m = getMeta(id);
+      const targetZone = zone === "workflow" ? "workflow" : "deliverables";
 
       if (action === "toggle-expand") {
         ui.expanded[id] = !ui.expanded[id];
@@ -1491,28 +1597,29 @@
         saveState();
         render();
       } else if (action === "apply-template") {
-        const preset = CHECKLIST_TEMPLATES[tpl] || [];
-        const existingTexts = new Set((m.checklist || []).map((c) => c.text));
-        m.checklist = m.checklist || [];
+        const bank = targetZone === "workflow" ? WORKFLOW_TEMPLATES : DELIVERABLE_TEMPLATES;
+        const preset = bank[tpl] || [];
+        const existingTexts = new Set((m[targetZone] || []).map((c) => c.text));
+        m[targetZone] = m[targetZone] || [];
         preset.forEach((p) => {
           if (!existingTexts.has(p.text)) {
-            m.checklist.push({ id: uid(), text: p.text, spec: p.spec, done: false });
+            m[targetZone].push({ id: uid(), text: p.text, spec: p.spec, done: false });
           }
         });
         saveState();
         render();
         showToast(`已套用「${tpl}」範本`);
       } else if (action === "add-task") {
-        const textEl = document.getElementById(`new-task-${id}`);
-        const specEl = document.getElementById(`new-spec-${id}`);
+        const textEl = document.getElementById(`new-${targetZone}-task-${id}`);
+        const specEl = document.getElementById(`new-${targetZone}-spec-${id}`);
         const text = (textEl?.value || "").trim();
         if (!text) return;
-        m.checklist = m.checklist || [];
-        m.checklist.push({ id: uid(), text, spec: (specEl?.value || "").trim(), done: false });
+        m[targetZone] = m[targetZone] || [];
+        m[targetZone].push({ id: uid(), text, spec: (specEl?.value || "").trim(), done: false });
         saveState();
         render();
       } else if (action === "del-task") {
-        m.checklist = (m.checklist || []).filter((c) => c.id !== task);
+        m[targetZone] = (m[targetZone] || []).filter((c) => c.id !== task);
         saveState();
         render();
       } else if (action === "mark-submitted") {
@@ -1533,8 +1640,9 @@
     document.getElementById("cardList").addEventListener("change", (e) => {
       const el = e.target.closest("[data-action]");
       if (!el) return;
-      const { action, id, task } = el.dataset;
+      const { action, id, zone, task } = el.dataset;
       const m = getMeta(id);
+      const targetZone = zone === "workflow" ? "workflow" : "deliverables";
 
       if (action === "set-status") {
         const prevStatus = m.status;
@@ -1591,12 +1699,12 @@
         saveState();
         render();
       } else if (action === "toggle-task") {
-        const found = (m.checklist || []).find((c) => c.id === task);
+        const found = (m[targetZone] || []).find((c) => c.id === task);
         if (found) found.done = el.checked;
         saveState();
         render();
       } else if (action === "spec-task") {
-        const found = (m.checklist || []).find((c) => c.id === task);
+        const found = (m[targetZone] || []).find((c) => c.id === task);
         if (found) found.spec = el.value.trim();
         saveState();
       } else if (action === "set-notes") {
@@ -1714,7 +1822,8 @@
         wonCurrency: "TWD",
         wonShare: 100,
         notes: "",
-        checklist: [],
+        deliverables: [],
+        workflow: [],
         deleted: false,
       };
       ui.expanded[id] = true;
