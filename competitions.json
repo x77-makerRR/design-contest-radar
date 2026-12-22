@@ -1,5 +1,38 @@
 {
-  "updated_at": "2026-12-22 07:03 UTC",
-  "count": 0,
-  "items": []
+  "updated_at": "2026-12-22 07:21 UTC",
+  "count": 2,
+  "items": [
+    {
+      "id": "rss-f0c59b30f1",
+      "name": "sweet’n savoury studio 3D prints hingeless sunglasses that snap shut into magnetic loop",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/sweet-n-savoury-studio-3d-print-hingeless-sunglasses-magnetic-loop-through-everything-999/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "through everything (999) is a one-piece performance sunglass printed in glass-fibre nylon, with no hinges and no screws, but magnetic temple tips.\nThe"
+    },
+    {
+      "id": "rss-ad98e21fca",
+      "name": "from recyclable aluminum to architectural ceramics, spanish design sheds the idea of materials as neutral surfaces",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/recyclable-aluminum-architectural-ceramics-spanish-design-surfaces/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "across international design calendars, spanish brands in 2026 are exploring new applications for familiar materials, bridging sustainability, thoughtf"
+    }
+  ]
 }
