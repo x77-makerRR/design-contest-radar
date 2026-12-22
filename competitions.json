@@ -1,7 +1,39 @@
 {
-  "updated_at": "2026-12-22 08:45 UTC",
-  "count": 2,
+  "updated_at": "2026-12-22 08:58 UTC",
+  "count": 26,
   "items": [
+    {
+      "id": "rss-71f449a650",
+      "name": "designboom readers mark 2026: meet the design winners voted by our community",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/designboom-readers-mark-2026-design-winners/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "two lamps and a sofa make up this year's winners, each starting from its material.\nThe post designboom readers mark 2026: meet the design winners vote"
+    },
+    {
+      "id": "rss-36b5df72a0",
+      "name": "two corner-hinged doors shift configuration of brushed-aluminum and steel cabinet",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/two-corner-hinged-doors-configuration-brushed-aluminum-steel-cabinet-d-i-georgi-djongarski/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "built from brushed aluminum and polished stainless steel, the d=I cabinet uses corner-joined pivoting doors to alter its storage configuration along a"
+    },
     {
       "id": "rss-f0c59b30f1",
       "name": "sweet’n savoury studio 3D prints hingeless sunglasses that snap shut into magnetic loop",
@@ -33,6 +65,358 @@
         "Designboom"
       ],
       "notes": "across international design calendars, spanish brands in 2026 are exploring new applications for familiar materials, bridging sustainability, thoughtf"
+    },
+    {
+      "id": "rss-70f39fe550",
+      "name": "lamp and stool disguise pill dispenser and body monitor for people on daily medication",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/lamp-stool-pill-dispenser-body-monitor-people-daily-medication-argon-jaehong-jeon/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "jaehong jeon’s project pairs powder-blue breakfast ensemble with discreet app tracking to record health metrics between clinical visits.\nThe post lamp"
+    },
+    {
+      "id": "rss-fb83794adb",
+      "name": "the decadent art of reclining and the furniture that encourages it",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/decadent-art-reclining-furniture-seating-leisure/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "a history of reclining furniture explores how design gives us permission to indulge, get comfortable, and linger together. \nThe post the decadent art "
+    },
+    {
+      "id": "rss-57d3fc99b9",
+      "name": "frankfurt rheinmain builds on its world design capital legacy",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/world-design-capital-frankfurt-rheinmain-legacy/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "five recommendations aim to embed design in public policy, climate adaptation, and everyday life across the region.\nThe post frankfurt rheinmain build"
+    },
+    {
+      "id": "rss-257a6cff4a",
+      "name": "bipod’s kelvin thermal bottle turns space-grade science into aesthetic rebellion",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/bipod-kelvin-thermal-bottle/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "designed in milan and manufactured in japan, the kelvin ultra-light thermal bottle counters today's uniform minimalism with soft curvature and nine sh"
+    },
+    {
+      "id": "rss-b877d57bff",
+      "name": "designboom unpacked 2026: the stories, objects and ideas you loved most",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/designboom-unpacked-2026-stories-objects-ideas/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "from glowing shellac sculptures and playable wooden objects to architectural landmarks and unexpected playlists, we look back at the stories that capt"
+    },
+    {
+      "id": "rss-9384c7b42c",
+      "name": "stone, steel, wood how italian design is turning the kitchen island into monolithic sculpture",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/arclinea-kora-kitchen-italian-design/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "designed by antonio citterio, arclinea’s kora kitchen breaks free from rigid, straight-edged layouts with a curved, monolithic island that acts as a s"
+    },
+    {
+      "id": "rss-8b0589266f",
+      "name": "This memory foam mattress with a phase-change cooling layer is an underrated bedroom upgrade",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-memory-foam-mattress-with-a-phase-change-cooling-layer-is-an-underrated-bedroom-upgrade/?utm_source=rss&utm_medium=rss&utm_campaign=this-memory-foam-mattress-with-a-phase-change-cooling-layer-is-an-underrated-bedroom-upgrade",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This memory foam mattress with a phase-change cooling layer is an underrated bedroom upgradeA good mattress is a bit like the bass player in a band. Y"
+    },
+    {
+      "id": "rss-8f425f0e42",
+      "name": "This tiny camping trailer unfolds into an 18-foot inflatable home",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-tiny-camping-trailer-unfolds-into-an-18-foot-inflatable-home/?utm_source=rss&utm_medium=rss&utm_campaign=this-tiny-camping-trailer-unfolds-into-an-18-foot-inflatable-home",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This tiny camping trailer unfolds into an 18-foot inflatable homeIf IKEA ever ventured into the recreational vehicle business, I imagine the result wo"
+    },
+    {
+      "id": "rss-abcefb3611",
+      "name": "5 Serving Tools for Small Holiday Tables You Need In December 2026",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/5-serving-tools-for-small-holiday-tables-you-need-in-december-2026/?utm_source=rss&utm_medium=rss&utm_campaign=5-serving-tools-for-small-holiday-tables-you-need-in-december-2026",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "5 Serving Tools for Small Holiday Tables You Need In December 2026On a small holiday table, even the salad servers need somewhere to go. I’d rather br"
+    },
+    {
+      "id": "rss-d0f551667f",
+      "name": "Ferrari’s best 2027 F1 livery so far is a fan concept",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/ferraris-best-2027-f1-livery-so-far-is-a-fan-concept/?utm_source=rss&utm_medium=rss&utm_campaign=ferraris-best-2027-f1-livery-so-far-is-a-fan-concept",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Ferrari&#8217;s best 2027 F1 livery so far is a fan conceptAn Italian finally won the Formula 1 title again this year, ending a wait that went back to"
+    },
+    {
+      "id": "rss-b9c5f42b99",
+      "name": "Someone built Winamp out of LEGO and now I miss owning my music",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music/?utm_source=rss&utm_medium=rss&utm_campaign=someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Someone built Winamp out of LEGO and now I miss owning my musicDear vibe-coders, I have a small request. You&#8217;ve already made nine hundred habit "
+    },
+    {
+      "id": "rss-be8ceef6d4",
+      "name": "These Stone-Like Vases Are Actually Made From Squishy Foam",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/these-stone-like-vases-are-actually-made-from-squishy-foam/?utm_source=rss&utm_medium=rss&utm_campaign=these-stone-like-vases-are-actually-made-from-squishy-foam",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "These Stone-Like Vases Are Actually Made From Squishy FoamA vase can spend most of its life being admired from a safe distance. We look at its shape, "
+    },
+    {
+      "id": "rss-7fc3bf1f42",
+      "name": "This Honda Civic steering wheel splits into a yoke whenever you feel like it",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-honda-civic-steering-wheel-splits-into-a-yoke-whenever-you-feel-like-it/?utm_source=rss&utm_medium=rss&utm_campaign=this-honda-civic-steering-wheel-splits-into-a-yoke-whenever-you-feel-like-it",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This Honda Civic steering wheel splits into a yoke whenever you feel like itTesla spent two years trying to convince the world that a steering wheel w"
+    },
+    {
+      "id": "rss-bf4be0015d",
+      "name": "Seiko’s new alarm clock is basically a bedside survival kit",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/seikos-new-alarm-clock-is-basically-a-bedside-survival-kit/?utm_source=rss&utm_medium=rss&utm_campaign=seikos-new-alarm-clock-is-basically-a-bedside-survival-kit",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Seiko’s new alarm clock is basically a bedside survival kitI&#8217;m beginning to think Seiko has a considerably more entertaining alarm clock divisio"
+    },
+    {
+      "id": "rss-eabf7b2bcf",
+      "name": "This AI Ring Concept Wants to Let Your Phone Stay in Your Bag",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-ai-ring-concept-wants-to-let-your-phone-stay-in-your-bag/?utm_source=rss&utm_medium=rss&utm_campaign=this-ai-ring-concept-wants-to-let-your-phone-stay-in-your-bag",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This AI Ring Concept Wants to Let Your Phone Stay in Your BagA quick question can be all it takes to pull your phone out of your pocket. You unlock th"
+    },
+    {
+      "id": "rss-95dc9befd2",
+      "name": "This Fruit Tray Turns a Marble Offcut Into a Beautifully Useful Support",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-fruit-tray-turns-a-marble-offcut-into-a-beautifully-useful-support/?utm_source=rss&utm_medium=rss&utm_campaign=this-fruit-tray-turns-a-marble-offcut-into-a-beautifully-useful-support",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This Fruit Tray Turns a Marble Offcut Into a Beautifully Useful SupportA fruit bowl is a convenient place to keep apples and pears within reach, but i"
+    },
+    {
+      "id": "rss-a032d2d5a0",
+      "name": "This USB-C Cable Uses a Sleepy Face to Hint at Your Charging Power",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-usb-c-cable-uses-a-sleepy-face-to-hint-at-your-charging-power/?utm_source=rss&utm_medium=rss&utm_campaign=this-usb-c-cable-uses-a-sleepy-face-to-hint-at-your-charging-power",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This USB-C Cable Uses a Sleepy Face to Hint at Your Charging PowerCharging a phone is usually a rather uneventful affair. You plug in the cable, check"
+    },
+    {
+      "id": "rss-f8ea023b30",
+      "name": "This Modular Linux Tablet Is Designed to Swap Its Processor Instead of Replacing Everything",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-modular-linux-tablet-is-designed-to-swap-its-processor-instead-of-replacing-everything/?utm_source=rss&utm_medium=rss&utm_campaign=this-modular-linux-tablet-is-designed-to-swap-its-processor-instead-of-replacing-everything",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This Modular Linux Tablet Is Designed to Swap Its Processor Instead of Replacing EverythingTablets are convenient until something inside needs replaci"
+    },
+    {
+      "id": "rss-35d5d07957",
+      "name": "5 Kidult Gadgets That Bring Back CDs and Point-and-Shoots",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/5-kidult-gadgets-that-bring-back-cds-and-point-and-shoots/?utm_source=rss&utm_medium=rss&utm_campaign=5-kidult-gadgets-that-bring-back-cds-and-point-and-shoots",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "5 Kidult Gadgets That Bring Back CDs and Point-and-ShootsA CD booklet gives you something to do while the first track starts. You can check who played"
+    },
+    {
+      "id": "rss-dd9c018a15",
+      "name": "This 5-Gallon Bucket Becomes a Rolling Table That Keeps Clutter Out of Sight",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/this-5-gallon-bucket-becomes-a-rolling-table-that-keeps-clutter-out-of-sight/?utm_source=rss&utm_medium=rss&utm_campaign=this-5-gallon-bucket-becomes-a-rolling-table-that-keeps-clutter-out-of-sight",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This 5-Gallon Bucket Becomes a Rolling Table That Keeps Clutter Out of SightA small living room can quickly fill up with things you want nearby but do"
+    },
+    {
+      "id": "rss-05c8d82c05",
+      "name": "Sun Rock Generates Power Without Hiding Its 2,270 Solar Panels",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/sun-rock-generates-power-without-hiding-its-2270-solar-panels/?utm_source=rss&utm_medium=rss&utm_campaign=sun-rock-generates-power-without-hiding-its-2270-solar-panels",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Sun Rock Generates Power Without Hiding Its 2,270 Solar PanelsFrom a distance, the dark surface looks almost like a layer of scales. Follow it closer "
+    },
+    {
+      "id": "rss-73d5be1521",
+      "name": "Better Group Selfies Without Guesswork, Thanks to a Second Screen",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/21/better-group-selfies-without-guesswork-thanks-to-a-second-screen/?utm_source=rss&utm_medium=rss&utm_campaign=better-group-selfies-without-guesswork-thanks-to-a-second-screen",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Better Group Selfies Without Guesswork, Thanks to a Second ScreenIt’s a running joke among my friends and me, and probably a lot of other people, that"
     }
   ]
 }
