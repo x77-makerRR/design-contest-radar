@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 12:53 UTC",
+  "updated_at": "2026-12-22 13:58 UTC",
   "count": 86,
   "items": [
     {
@@ -963,6 +963,22 @@
       "notes": ""
     },
     {
+      "id": "rss-52525065d0",
+      "name": "inside pedro almodóvar’s cinematic kitchens: from design classics to domestic rituals",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/inside-pedro-almodovars-cinematic-kitchens-a-world-of-design-color-and-iconic-furniture/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "oscar-winning filmmaker pedro almodóvar transforms kitchens into spaces of desire and connection, where iconic furniture and everyday rituals shape th"
+    },
+    {
       "id": "rss-63fa4aa756",
       "name": "sealed off from its own engine, ressence type 10 watch floats inside a monochromatic oil chamber",
       "platform": "國際賽事",
@@ -1105,22 +1121,6 @@
         "Designboom"
       ],
       "notes": "designed in milan and manufactured in japan, the kelvin ultra-light thermal bottle counters today's uniform minimalism with soft curvature and nine sh"
-    },
-    {
-      "id": "rss-b877d57bff",
-      "name": "designboom unpacked 2026: the stories, objects and ideas you loved most",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.designboom.com/design/designboom-unpacked-2026-stories-objects-ideas/",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Designboom"
-      ],
-      "notes": "from glowing shellac sculptures and playable wooden objects to architectural landmarks and unexpected playlists, we look back at the stories that capt"
     },
     {
       "id": "rss-bd153ef035",
