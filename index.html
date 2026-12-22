@@ -21,6 +21,8 @@
       --gold-dim: rgba(251, 191, 36, 0.14);
       --blue: #38bdf8;
       --blue-dim: rgba(56, 189, 248, 0.14);
+      --purple: #c084fc;
+      --purple-dim: rgba(192, 132, 252, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -345,6 +347,11 @@
       background: var(--surface-2);
       color: #d0d5dd;
       border: 1px solid var(--border);
+    }
+    .badge-purple {
+      background: var(--purple-dim);
+      color: var(--purple);
+      border-color: rgba(192, 132, 252, 0.35);
     }
     .badge-neon {
       background: var(--neon-dim);
@@ -762,11 +769,21 @@
 
     <!-- Filters -->
     <div class="filter-bar">
-      <input class="input search-input" id="searchInput" type="search" placeholder="搜尋比賽名稱、獎項、網站來源或備註..." />
+      <input class="input search-input" id="searchInput" type="search" placeholder="搜尋比賽名稱、領域、獎項、網站來源或備註..." />
       <select class="select" id="regionFilter">
         <option value="all">全部類型</option>
         <option value="國內賽事">國內賽事</option>
         <option value="國際賽事">國際賽事</option>
+      </select>
+      <select class="select" id="domainFilter">
+        <option value="all">全部領域</option>
+        <option value="產品設計">產品設計</option>
+        <option value="平面設計">平面設計</option>
+        <option value="3D / 渲染">3D / 渲染</option>
+        <option value="裝置藝術">裝置藝術</option>
+        <option value="包裝設計">包裝設計</option>
+        <option value="UI / 數位">UI / 數位</option>
+        <option value="綜合設計">綜合設計</option>
       </select>
       <select class="select" id="sortSelect">
         <option value="deadline">依截止 / 放榜日排序</option>
@@ -809,29 +826,42 @@
           </select>
         </div>
         <div class="field-group">
-          <label>網站來源</label>
-          <input class="input" name="sourceTag" value="手動新增" />
+          <label>設計領域</label>
+          <select class="select" name="domain">
+            <option value="">未指定</option>
+            <option value="產品設計">產品設計</option>
+            <option value="平面設計">平面設計</option>
+            <option value="3D / 渲染">3D / 渲染</option>
+            <option value="裝置藝術">裝置藝術</option>
+            <option value="包裝設計">包裝設計</option>
+            <option value="UI / 數位">UI / 數位</option>
+            <option value="綜合設計">綜合設計</option>
+          </select>
         </div>
       </div>
       <div class="date-grid">
+        <div class="field-group">
+          <label>網站來源</label>
+          <input class="input" name="sourceTag" value="手動新增" />
+        </div>
         <div class="field-group">
           <label>首獎獎金</label>
           <input class="input" name="prize" placeholder="例：NT$ 100,000" />
         </div>
+      </div>
+      <div class="date-grid">
         <div class="field-group">
           <label>最終截止日</label>
           <input class="input" type="date" name="deadline" />
         </div>
-      </div>
-      <div class="date-grid">
         <div class="field-group">
           <label>內部定稿日</label>
           <input class="input" type="date" name="internalDeadline" />
         </div>
-        <div class="field-group">
-          <label>官方網址</label>
-          <input class="input" name="url" placeholder="https://..." />
-        </div>
+      </div>
+      <div class="field-group">
+        <label>官方網址</label>
+        <input class="input" name="url" placeholder="https://..." />
       </div>
       <div class="modal-actions">
         <button type="button" class="btn" id="closeAddBtn">取消</button>
@@ -844,6 +874,16 @@
 
   <script>
     const STORAGE_KEY = "studio_os_radar_v2";
+
+    const DOMAIN_OPTIONS = [
+      "產品設計",
+      "平面設計",
+      "3D / 渲染",
+      "裝置藝術",
+      "包裝設計",
+      "UI / 數位",
+      "綜合設計",
+    ];
 
     const DELIVERABLE_TEMPLATES = {
       "平面 / 海報": [
@@ -900,6 +940,7 @@
     let ui = {
       tab: "all",
       region: "all",
+      domain: "all",
       sort: "deadline",
       search: "",
       hideExpired: true,
@@ -926,6 +967,13 @@
       if (p === "國際賽事" || r === "INTL") return "國際賽事";
       if (p === "國內賽事" || p === "獎金獵人" || r === "TW") return "國內賽事";
       return p || "國內賽事";
+    }
+
+    function getDomain(item) {
+      const m = getMeta(item.id);
+      if (m.domain !== undefined && m.domain !== "") return String(m.domain).trim();
+      const raw = item.domain || item.category || item.field || "";
+      return String(raw).trim();
     }
 
     function getSourceTags(it) {
@@ -961,6 +1009,7 @@
         state.meta[id] = {
           status: "watching",
           rating: 0,
+          domain: "",
           prizeOverride: "",
           deadlineOverride: "",
           internalDeadline: "",
@@ -979,6 +1028,7 @@
         };
       }
       const m = state.meta[id];
+      if (m.domain === undefined) m.domain = "";
       if (m.prizeOverride === undefined) m.prizeOverride = "";
       if (m.prelimResultDate === undefined) m.prelimResultDate = "";
       if (m.reviewDate === undefined) m.reviewDate = "";
@@ -1108,7 +1158,9 @@
           const id = raw.id || uid();
           byId.set(id, { ...raw, id });
           if (raw.url) byUrl.set(raw.url, id);
-          getMeta(id);
+          const m = getMeta(id);
+          const incomingDomain = raw.domain || raw.category || raw.field || "";
+          if (incomingDomain && !m.domain) m.domain = String(incomingDomain).trim();
           added++;
         }
       }
@@ -1275,6 +1327,8 @@
       const stage = getStage(it);
       const expanded = !!ui.expanded[it.id];
       const regionLabel = getRegionLabel(it);
+      const domain = getDomain(it);
+      const isPresetDomain = DOMAIN_OPTIONS.includes(domain);
       const sourceTags = getSourceTags(it);
       const effectivePrize = getEffectivePrize(it);
       const effectiveDeadline = getEffectiveDeadline(it);
@@ -1326,11 +1380,18 @@
         (stage === "watching" && urgent && urgent.days < 0) ? "is-expired" : "",
       ].filter(Boolean).join(" ");
 
+      const domainSelectOptions = [
+        `<option value="" ${domain === "" ? "selected" : ""}>領域：未指定</option>`,
+        ...DOMAIN_OPTIONS.map((opt) => `<option value="${escapeHtml(opt)}" ${domain === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`),
+        `<option value="__custom__" ${domain && !isPresetDomain ? "selected" : ""}>自訂領域...</option>`,
+      ].join("");
+
       return `
         <article class="${cardClasses}" data-id="${it.id}">
           <div class="card-top">
             <div class="badges">
               <span class="badge">${escapeHtml(regionLabel)}</span>
+              ${domain ? `<span class="badge badge-purple">${escapeHtml(domain)}</span>` : ""}
               ${countdownBadge}
               ${awardBadge}
               ${(stage === "active" && wfProg.total > 0) ? `<span class="badge">工序 ${wfProg.done}/${wfProg.total}</span>` : ""}
@@ -1377,6 +1438,13 @@
           ${expanded ? `
             <div class="card-details">
               <div class="date-grid">
+                <div class="field-group">
+                  <label>設計領域（一眼辨識要做什麼）</label>
+                  <select class="select" data-action="set-domain" data-id="${it.id}">${domainSelectOptions}</select>
+                  ${(domain && !isPresetDomain) || ui[`customDomain_${it.id}`]
+                    ? `<input class="input" style="margin-top:6px;" type="text" value="${escapeHtml(isPresetDomain ? "" : domain)}" placeholder="輸入自訂領域，例：家具設計" data-action="set-custom-domain" data-id="${it.id}" />`
+                    : ""}
+                </div>
                 <div class="field-group">
                   <label>首獎獎金（參考用，可手動填寫）</label>
                   <input class="input" type="text" value="${escapeHtml(m.prizeOverride || "")}" placeholder="${escapeHtml(itemPlaceholderPrize(it))}" data-action="set-prize" data-id="${it.id}" />
@@ -1485,6 +1553,9 @@
               ${sourceTags.map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("")}
             </div>
             <div class="footer-right">
+              <select class="select" data-action="set-domain" data-id="${it.id}" title="快速選填領域">
+                ${domainSelectOptions}
+              </select>
               <select class="select" data-action="set-status" data-id="${it.id}">
                 <option value="watching" ${m.status === "watching" ? "selected" : ""}>觀望中</option>
                 <option value="active" ${m.status === "active" ? "selected" : ""}>進行中</option>
@@ -1514,8 +1585,10 @@
       let list = aliveItems.filter((it) => {
         const m = getMeta(it.id);
         const stage = getStage(it);
+        const domain = getDomain(it);
         if (ui.tab !== "all" && stage !== ui.tab) return false;
         if (ui.region !== "all" && getRegionLabel(it) !== ui.region) return false;
+        if (ui.domain !== "all" && domain !== ui.domain) return false;
         if (ui.awardedOnly && !(m.status === "submitted" && m.awardStatus === "won")) return false;
         if (ui.hideExpired && stage === "watching") {
           const d = calcDaysLeft(getEffectiveDeadline(it));
@@ -1523,7 +1596,7 @@
         }
         if (ui.missingDeadlineOnly && getEffectiveDeadline(it)) return false;
         if (ui.search) {
-          const hay = `${it.name} ${getRegionLabel(it)} ${getEffectivePrize(it)} ${m.awardName || ""} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
+          const hay = `${it.name} ${getRegionLabel(it)} ${domain} ${getEffectivePrize(it)} ${m.awardName || ""} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
           if (!hay.includes(ui.search.toLowerCase())) return false;
         }
         return true;
@@ -1644,7 +1717,22 @@
       const m = getMeta(id);
       const targetZone = zone === "workflow" ? "workflow" : "deliverables";
 
-      if (action === "set-status") {
+      if (action === "set-domain") {
+        if (el.value === "__custom__") {
+          ui[`customDomain_${id}`] = true;
+          ui.expanded[id] = true;
+          render();
+          return;
+        }
+        ui[`customDomain_${id}`] = false;
+        m.domain = el.value;
+        saveState();
+        render();
+      } else if (action === "set-custom-domain") {
+        m.domain = el.value.trim();
+        saveState();
+        render();
+      } else if (action === "set-status") {
         const prevStatus = m.status;
         m.status = el.value;
         if (prevStatus === "submitted" && el.value !== "submitted") {
@@ -1728,6 +1816,10 @@
       ui.region = e.target.value;
       render();
     });
+    document.getElementById("domainFilter").addEventListener("change", (e) => {
+      ui.domain = e.target.value;
+      render();
+    });
     document.getElementById("sortSelect").addEventListener("change", (e) => {
       ui.sort = e.target.value;
       render();
@@ -1794,6 +1886,7 @@
       const fd = new FormData(e.target);
       const id = uid();
       const regionType = String(fd.get("regionType") || "國內賽事");
+      const domainVal = String(fd.get("domain") || "").trim();
       const sourceTag = String(fd.get("sourceTag") || "手動新增").trim() || "手動新增";
       const prizeVal = String(fd.get("prize") || "").trim();
       const item = {
@@ -1801,6 +1894,7 @@
         name: String(fd.get("name") || "").trim(),
         platform: regionType,
         region: regionType === "國際賽事" ? "INTL" : "TW",
+        domain: domainVal,
         url: String(fd.get("url") || "").trim(),
         deadline: String(fd.get("deadline") || "").trim(),
         prize: prizeVal || "依簡章公告",
@@ -1810,6 +1904,7 @@
       state.meta[id] = {
         status: "active",
         rating: 0,
+        domain: domainVal,
         prizeOverride: prizeVal,
         deadlineOverride: item.deadline,
         internalDeadline: String(fd.get("internalDeadline") || "").trim(),
