@@ -1118,7 +1118,8 @@
 
       for (const it of aliveItems) {
         const m = getMeta(it.id);
-        if (m.status === "submitted") submittedCount++;
+        if (m.status !== "submitted") continue;
+        submittedCount++;
         if (m.awardStatus === "shortlisted") shortlistedCount++;
         if (m.awardStatus === "won") {
           wonCount++;
@@ -1230,7 +1231,7 @@
         "card",
         stage === "active" ? "is-active-contest" : "",
         stage === "submitted" ? "is-waiting-result" : "",
-        m.awardStatus === "won" ? "is-awarded" : "",
+        (m.status === "submitted" && m.awardStatus === "won") ? "is-awarded" : "",
         (stage === "watching" && urgent && urgent.days < 0) ? "is-expired" : "",
       ].filter(Boolean).join(" ");
 
@@ -1410,7 +1411,7 @@
         const stage = getStage(it);
         if (ui.tab !== "all" && stage !== ui.tab) return false;
         if (ui.region !== "all" && getRegionLabel(it) !== ui.region) return false;
-        if (ui.awardedOnly && m.awardStatus !== "won") return false;
+        if (ui.awardedOnly && !(m.status === "submitted" && m.awardStatus === "won")) return false;
         if (ui.hideExpired && stage === "watching") {
           const d = calcDaysLeft(getEffectiveDeadline(it));
           if (d !== null && d < 0) return false;
@@ -1536,7 +1537,12 @@
       const m = getMeta(id);
 
       if (action === "set-status") {
+        const prevStatus = m.status;
         m.status = el.value;
+        if (prevStatus === "submitted" && el.value !== "submitted") {
+          m.awardStatus = "pending";
+          m.awardName = "";
+        }
         if (m.status === "active" || m.status === "submitted") ui.expanded[id] = true;
         saveState();
         render();
