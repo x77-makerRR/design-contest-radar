@@ -25,49 +25,77 @@ def normalize_title(title: str) -> str:
     return re.sub(r"[\s\W_]+", "", (title or "").lower())
 
 def fetch_bhuntr() -> list[dict]:
+    """改打獎金獵人公開 JSON API（避開 SPA 空殼頁面）"""
     items = []
-    api_url = "https://bhuntr.com/tw/competitions"
+    api_url = "https://bhuntr.com/api/v2/competitions"
+    params = {
+        "page": 1,
+        "limit": 40,
+        "sort": "newest",
+        "locale": "tw",
+    }
     try:
-        resp = requests.get(api_url, headers=HEADERS, timeout=20)
-        resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
-        seen_links = set()
-
-        for a in soup.find_all("a", href=True):
-            href = a["href"].strip()
-            if "/competitions/" not in href or href in ("/tw/competitions", "/tw/competitions/"):
-                continue
-            if not href.startswith("http"):
-                href = "https://bhuntr.com" + href
-            if href in seen_links:
-                continue
-
-            title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            if not title or len(title) < 4:
-                continue
-
-            m = re.search(r"(202\d)[/-](\d{1,2})[/-](\d{1,2})", title)
-            deadline = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
-
-            seen_links.add(href)
-            uid = hashlib.md5(href.encode("utf-8")).hexdigest()[:10]
-            items.append({
-                "id": f"bh-{uid}",
-                "name": title[:100],
-                "platform": "獎金獵人",
-                "region": "TW",
-                "url": href,
-                "deadline": deadline,
-                "prize": "依簡章公告",
-                "feeType": "unknown",
-                "feeNote": "依簡章",
-                "eligibility": "open",
-                "tags": ["獎金獵人"],
-                "notes": "",
-            })
-        print(f"[獎金獵人] status={resp.status_code}, items={len(items)}")
+        resp = requests.get(api_url, headers={**HEADERS, "Accept": "application/json"}, params=params, timeout=20)
+        if resp.status_code == 200 and "application/json" in resp.headers.get("Content-Type", ""):
+            data = resp.json()
+            rows = data.get("data") or data.get("items") or data.get("list") or []
+            for row in rows:
+                title = (row.get("title") or row.get("name") or "").strip()
+                slug = row.get("slug") or row.get("id") or ""
+                if not title or not slug:
+                    continue
+                url = f"https://bhuntr.com/tw/competitions/{slug}"
+                raw_deadline = str(row.get("deadline") or row.get("endDate") or row.get("end_at") or "")
+                m = re.search(r"(202\d)[/-](\d{1,2})[/-](\d{1,2})", raw_deadline)
+                deadline = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+                uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
+                items.append({
+                    "id": f"bh-{uid}",
+                    "name": title[:100],
+                    "platform": "獎金獵人",
+                    "region": "TW",
+                    "url": url,
+                    "deadline": deadline,
+                    "prize": str(row.get("prize") or "依簡章公告"),
+                    "feeType": "unknown",
+                    "feeNote": "依簡章",
+                    "eligibility": "open",
+                    "tags": ["獎金獵人"],
+                    "notes": "",
+                })
+            print(f"[獎金獵人 API] status={resp.status_code}, items={len(items)}")
+        else:
+            print(f"[獎金獵人 API] 非預期回應 status={resp.status_code}, type={resp.headers.get('Content-Type')}")
     except Exception as e:
-        print(f"[SKIP] 獎金獵人失敗: {e}")
+        print(f"[SKIP] 獎金獵人 API 失敗: {e}")
+
+    # 如果 API 欄位改版抓到 0 筆，自動退回解析 sitemap.xml
+    if not items:
+        try:
+            sm = requests.get("https://bhuntr.com/sitemap.xml", headers=HEADERS, timeout=20)
+            if sm.status_code == 200:
+                urls = re.findall(r"<loc>(https://bhuntr\.com/tw/competitions/[^<]+)</loc>", sm.text)
+                for url in urls[:30]:
+                    slug = url.rstrip("/").split("/")[-1]
+                    uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
+                    items.append({
+                        "id": f"bh-{uid}",
+                        "name": f"獎金獵人徵件：{slug}",
+                        "platform": "獎金獵人",
+                        "region": "TW",
+                        "url": url,
+                        "deadline": "",
+                        "prize": "依簡章公告",
+                        "feeType": "unknown",
+                        "feeNote": "依簡章",
+                        "eligibility": "open",
+                        "tags": ["獎金獵人"],
+                        "notes": "來自 sitemap（點開連結查看標題與簡章）",
+                    })
+                print(f"[獎金獵人 Sitemap] items={len(items)}")
+        except Exception as e:
+            print(f"[SKIP] 獎金獵人 Sitemap 失敗: {e}")
+
     return items[:40]
 
 def fetch_all_rss() -> list[dict]:
