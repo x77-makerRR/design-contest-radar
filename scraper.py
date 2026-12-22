@@ -1,6 +1,78 @@
+import hashlib
+import json
+import re
+from datetime import datetime, timezone
+import feedparser
 import requests
+from bs4 import BeautifulSoup
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+}
+
+RSS_SOURCES = [
+    # 國際設計競賽與徵件
+    ("Dezeen Awards", "國際賽事", "https://www.dezeen.com/awards/feed/"),
+    ("Designboom", "國際賽事", "https://www.designboom.com/design/feed/"),
+    ("Yanko Design", "國際賽事", "https://www.yankodesign.com/feed/"),
+]
+
+KEYWORDS = [
+    "設計", "競賽", "比賽", "徵件", "公共藝術", "裝置", "視覺", "文創",
+    "product", "industrial", "3d", "packaging", "installation", "design award", "competition"
+]
+
+def normalize_title(title: str) -> str:
+    return re.sub(r"[\s\W_]+", "", (title or "").lower())
+
+def fetch_bhuntr() -> list[dict]:
+    """抓取獎金獵人最新競賽列表"""
+    items = []
+    # 嘗試獎金獵人公開 API（若改版則自動退回解析網頁）
+    api_url = "https://bhuntr.com/tw/competitions"
+    try:
+        resp = requests.get(api_url, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+        seen_links = set()
+
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            if "/competitions/" not in href or href in ("/tw/competitions", "/tw/competitions/"):
+                continue
+            if not href.startswith("http"):
+                href = "https://bhuntr.com" + href
+            if href in seen_links:
+                continue
+
+            title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+            if not title or len(title) < 4:
+                continue
+
+            # 簡單嘗試從文字中抓截止日期 (YYYY-MM-DD 或 YYYY/MM/DD)
+            m = re.search(r"(202\d)[/-](\d{1,2})[/-](\d{1,2})", title)
+            deadline = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
+            seen_links.add(href)
+            uid = hashlib.md5(href.encode("utf-8")).hexdigest()[:10]
+            items.append({
+                "id": f"bh-{uid}",
+                "name": title[:100],
+                "platform": "獎金獵人",
+                "region": "TW",
+                "url": href,
+                "deadline": deadline,
+                "prize": "依簡章公告",
+                "feeType": "unknown",
+                "feeNote": "依簡章",
+                "eligibility": "open",
+                "tags": ["獎金獵人"],
+                "notes": "",
+            })
+        print(f"[獎金獵人] status={resp.status_code}, items={len(items)}")
+    except Exception as e:
+        print(f"[SKIP] 獎金獵人失敗: {e}")
+    return items[:40]
 
 def fetch_all_rss() -> list[dict]:
     items = []
@@ -16,6 +88,8 @@ def fetch_all_rss() -> list[dict]:
                 link = (getattr(entry, "link", "") or "").strip()
                 summary = (getattr(entry, "summary", "") or "").strip()
                 if not title or not link:
+                    continue
+                if not any(k.lower() in f"{title} {summary}".lower() for k in KEYWORDS):
                     continue
                 uid = hashlib.md5(link.encode("utf-8")).hexdigest()[:10]
                 items.append({
@@ -35,3 +109,21 @@ def fetch_all_rss() -> list[dict]:
         except Exception as e:
             print(f"[SKIP] {name} 失敗: {e}")
     return items
+
+def main():
+    all_items = []
+    all_items.extend(fetch_bhuntr())
+    all_items.extend(fetch_all_rss())
+
+    seen = set()
+    clean_items = []
+    for item in all_items:
+        key = f"{normalize_title(item['name'])}_{item['deadline']}"
+        if not key.strip("_") or key in seen:
+            continue
+        seen.add(key)
+        clean_items.append(item)
+
+    clean_items.sort(key=lambda x: (x["deadline"] == "", x["deadline"] or "9999-12-31"))
+    output = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%
