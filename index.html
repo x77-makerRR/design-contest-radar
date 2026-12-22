@@ -864,6 +864,12 @@
   <script>
     const STORAGE_KEY = "studio_os_radar_v2";
 
+    const SYNC_CFG = {
+      url: "https://unddprhigwjpemnvkgfj.supabase.co",
+      key: "sb_publishable_KNBFUI4GLrHA1tke07kutA_y6k8Ea3-",
+      rowId: "studio-os-main",
+    };
+
     const DOMAIN_OPTIONS = [
       "產品設計",
       "平面設計",
@@ -922,6 +928,7 @@
 
     let state = {
       updated_at: "",
+      _cloudUpdatedAt: "",
       items: [],
       meta: {},
     };
@@ -936,6 +943,18 @@
       awardedOnly: false,
       expanded: {},
     };
+
+    let syncTimer = null;
+    let isApplyingCloud = false;
+
+    function isSyncConfigured() {
+      return Boolean(
+        SYNC_CFG.url &&
+        SYNC_CFG.key &&
+        !SYNC_CFG.url.includes("你的專案") &&
+        !SYNC_CFG.key.includes("你的_anon_key")
+      );
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -991,11 +1010,12 @@
           const filteredItems = rawItems.filter((it) => !isBlockedSource(it));
           state = {
             updated_at: parsed.updated_at || "",
+            _cloudUpdatedAt: parsed._cloudUpdatedAt || "",
             items: filteredItems,
             meta: parsed.meta && typeof parsed.meta === "object" ? parsed.meta : {},
           };
           if (filteredItems.length !== rawItems.length) {
-            saveState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           }
         }
       } catch (e) {
@@ -1005,6 +1025,92 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!isApplyingCloud && isSyncConfigured()) {
+        scheduleCloudPush();
+      }
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(pushCloudState, 1200);
+    }
+
+    async function pushCloudState() {
+      if (!isSyncConfigured()) return;
+      try {
+        const nowIso = new Date().toISOString();
+        state.updated_at = nowIso.slice(0, 16).replace("T", " ");
+        state._cloudUpdatedAt = nowIso;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+        const res = await fetch(`${SYNC_CFG.url}/rest/v1/studio_os_sync?on_conflict=id`, {
+          method: "POST",
+          headers: {
+            "apikey": SYNC_CFG.key,
+            "Authorization": `Bearer ${SYNC_CFG.key}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+          },
+          body: JSON.stringify([{
+            id: SYNC_CFG.rowId,
+            payload: {
+              updated_at: nowIso,
+              items: state.items.filter((it) => !isBlockedSource(it)),
+              meta: state.meta,
+            },
+            updated_at: nowIso,
+          }]),
+        });
+
+        if (res.ok) {
+          document.getElementById("backupStatus").textContent =
+            `已自動同步 (${new Date().toLocaleTimeString("zh-TW", { hour12: false })})`;
+        } else {
+          document.getElementById("backupStatus").textContent = `雲端同步失敗 (${res.status})`;
+        }
+      } catch (e) {
+        console.warn("雲端推播失敗", e);
+      }
+    }
+
+    async function pullCloudState() {
+      if (!isSyncConfigured()) return;
+      try {
+        const res = await fetch(
+          `${SYNC_CFG.url}/rest/v1/studio_os_sync?id=eq.${encodeURIComponent(SYNC_CFG.rowId)}&select=payload,updated_at`,
+          {
+            headers: {
+              "apikey": SYNC_CFG.key,
+              "Authorization": `Bearer ${SYNC_CFG.key}`,
+            },
+          }
+        );
+        if (!res.ok) return;
+        const rows = await res.json();
+        const row = rows?.[0];
+        if (!row?.payload) return;
+
+        const cloudTime = row.payload.updated_at || row.updated_at || "";
+        const localTime = state._cloudUpdatedAt || "";
+        if (cloudTime && cloudTime > localTime) {
+          isApplyingCloud = true;
+          state.items = Array.isArray(row.payload.items)
+            ? row.payload.items.filter((it) => !isBlockedSource(it))
+            : state.items;
+          state.meta = row.payload.meta && typeof row.payload.meta === "object" ? row.payload.meta : state.meta;
+          state._cloudUpdatedAt = cloudTime;
+          state.updated_at = cloudTime.slice(0, 16).replace("T", " ");
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          isApplyingCloud = false;
+          render();
+          document.getElementById("backupStatus").textContent =
+            `已同步雲端 (${new Date().toLocaleTimeString("zh-TW", { hour12: false })})`;
+          showToast("已從雲端同步最新紀錄");
+        }
+      } catch (e) {
+        isApplyingCloud = false;
+        console.warn("雲端拉取失敗", e);
+      }
     }
 
     function getMeta(id) {
@@ -1185,6 +1291,7 @@
       const btn = document.getElementById("syncBtn");
       btn.textContent = "同步中...";
       try {
+        await pullCloudState();
         const res = await fetch(`./competitions.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -1935,9 +2042,14 @@
       showToast("已新增並設為進行中");
     });
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") pullCloudState();
+    });
+
     // Init
     loadState();
     render();
+    pullCloudState();
     if (!state.items.length) syncFromJson();
   </script>
 </body>
