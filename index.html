@@ -121,7 +121,7 @@
       color: #061006;
       border-radius: 18px;
       padding: 20px 22px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -159,6 +159,61 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+
+    /* Prize Pool Card */
+    .prize-pool {
+      background: var(--surface);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pool-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .pool-amounts {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin-top: 4px;
+    }
+    .pool-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .pool-empty {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .pool-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .stat-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stat-chip strong { color: var(--text); font-size: 14px; margin-left: 4px; }
+    .stat-chip.gold strong { color: var(--gold); }
+    .stat-chip.neon strong { color: var(--neon); }
 
     /* Action Bar */
     .actions-row {
@@ -453,7 +508,7 @@
     }
     .date-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 10px;
     }
     .field-group {
@@ -626,6 +681,21 @@
       <div class="hero-badge" id="heroBadge">待排程</div>
     </section>
 
+    <!-- Cumulative Prize Pool -->
+    <section class="prize-pool" id="prizePoolBox">
+      <div>
+        <div class="pool-label">🏆 累積獲獎獎金池 // TOTAL PRIZE POOL（依個人分潤計算）</div>
+        <div class="pool-amounts" id="poolAmounts">
+          <span class="pool-empty">尚未記錄實際獲獎金額</span>
+        </div>
+      </div>
+      <div class="pool-stats">
+        <div class="stat-chip gold">得獎<strong id="statWon">0</strong></div>
+        <div class="stat-chip neon">入圍<strong id="statShortlisted">0</strong></div>
+        <div class="stat-chip">已投件<strong id="statSubmitted">0</strong></div>
+      </div>
+    </section>
+
     <!-- Sync / Backup Bar -->
     <div class="actions-row">
       <div class="actions-left">
@@ -667,6 +737,10 @@
       <label class="checkbox-label">
         <input type="checkbox" id="missingDeadlineOnly" />
         只看未標明截止日
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="awardedOnly" />
+        只看有得獎
       </label>
     </div>
 
@@ -754,11 +828,11 @@
       ],
     };
 
-    const AWARD_LABELS = {
-      pending: "等待公布",
-      shortlisted: "入圍 / 進複審",
-      won: "得獎",
-      not_won: "未得獎",
+    const CURRENCY_PREFIX = {
+      TWD: "NT$ ",
+      USD: "US$ ",
+      EUR: "€ ",
+      JPY: "¥ ",
     };
 
     let state = {
@@ -774,6 +848,7 @@
       search: "",
       hideExpired: true,
       missingDeadlineOnly: false,
+      awardedOnly: false,
       expanded: {},
     };
 
@@ -838,6 +913,9 @@
           finalResultDate: "",
           awardStatus: "pending",
           awardName: "",
+          wonAmount: "",
+          wonCurrency: "TWD",
+          wonShare: 100,
           notes: "",
           checklist: [],
           deleted: false,
@@ -850,6 +928,9 @@
       if (m.finalResultDate === undefined) m.finalResultDate = "";
       if (!m.awardStatus) m.awardStatus = "pending";
       if (m.awardName === undefined) m.awardName = "";
+      if (m.wonAmount === undefined) m.wonAmount = "";
+      if (!m.wonCurrency) m.wonCurrency = "TWD";
+      if (m.wonShare === undefined || m.wonShare === "") m.wonShare = 100;
       return m;
     }
 
@@ -871,7 +952,6 @@
       return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
     }
 
-    // 核心分流邏輯：明確區分「未截止觀望 / 進行中 / 已報名待公布 / 已結束已公布」
     function getStage(item) {
       const m = getMeta(item.id);
       if (m.status === "submitted") {
@@ -1030,6 +1110,42 @@
       badgeEl.textContent = d <= 3 ? "極急件" : d <= 10 ? "即將到來" : "排程中";
     }
 
+    function renderPrizePool(aliveItems) {
+      const totals = {};
+      let wonCount = 0;
+      let shortlistedCount = 0;
+      let submittedCount = 0;
+
+      for (const it of aliveItems) {
+        const m = getMeta(it.id);
+        if (m.status === "submitted") submittedCount++;
+        if (m.awardStatus === "shortlisted") shortlistedCount++;
+        if (m.awardStatus === "won") {
+          wonCount++;
+          const amt = Number(m.wonAmount);
+          const share = Math.max(0, Math.min(100, Number(m.wonShare ?? 100))) / 100;
+          if (!isNaN(amt) && amt > 0) {
+            const cur = m.wonCurrency || "TWD";
+            totals[cur] = (totals[cur] || 0) + Math.round(amt * share);
+          }
+        }
+      }
+
+      const amountsEl = document.getElementById("poolAmounts");
+      const entries = Object.entries(totals);
+      if (!entries.length) {
+        amountsEl.innerHTML = `<span class="pool-empty">尚未記錄實際獲獎金額（標記「得獎」後填寫金額即可自動累計）</span>`;
+      } else {
+        amountsEl.innerHTML = entries
+          .map(([cur, val]) => `<span class="pool-num">${CURRENCY_PREFIX[cur] || cur + " "}${val.toLocaleString("zh-TW")}</span>`)
+          .join("");
+      }
+
+      document.getElementById("statWon").textContent = wonCount;
+      document.getElementById("statShortlisted").textContent = shortlistedCount;
+      document.getElementById("statSubmitted").textContent = submittedCount;
+    }
+
     function renderTabs(aliveItems) {
       const counts = { all: aliveItems.length, watching: 0, active: 0, submitted: 0, finished: 0 };
       aliveItems.forEach((it) => {
@@ -1061,7 +1177,6 @@
       const urgent = getMostUrgentMilestone(it);
       const prog = calcProgress(m);
 
-      // 倒數／階段徽章
       let countdownBadge = `<span class="badge">未標明日期</span>`;
       if (stage === "finished") {
         countdownBadge = `<span class="badge">賽程已結束</span>`;
@@ -1076,11 +1191,15 @@
         countdownBadge = `<span class="badge ${cls}">${txt}</span>`;
       }
 
-      // 得獎結果徽章（收合狀態也直接看得到）
       let awardBadge = "";
       if (m.status === "submitted") {
         if (m.awardStatus === "won") {
-          awardBadge = `<span class="badge badge-gold">🏆 得獎${m.awardName ? "：" + escapeHtml(m.awardName) : ""}</span>`;
+          const shareNum = Number(m.wonShare ?? 100);
+          const amtNum = Number(m.wonAmount);
+          const amtText = (!isNaN(amtNum) && amtNum > 0)
+            ? ` · ${CURRENCY_PREFIX[m.wonCurrency] || m.wonCurrency + " "}${Math.round(amtNum * (shareNum / 100)).toLocaleString("zh-TW")}`
+            : "";
+          awardBadge = `<span class="badge badge-gold">🏆 得獎${m.awardName ? "：" + escapeHtml(m.awardName) : ""}${amtText}</span>`;
         } else if (m.awardStatus === "shortlisted") {
           awardBadge = `<span class="badge badge-neon">✨ 入圍 / 進複審${m.awardName ? "：" + escapeHtml(m.awardName) : ""}</span>`;
         } else if (m.awardStatus === "not_won") {
@@ -1166,7 +1285,7 @@
             <div class="card-details">
               <div class="date-grid">
                 <div class="field-group">
-                  <label>首獎獎金（可手動填寫）</label>
+                  <label>首獎獎金（參考用，可手動填寫）</label>
                   <input class="input" type="text" value="${escapeHtml(m.prizeOverride || "")}" placeholder="${escapeHtml(itemPlaceholderPrize(it))}" data-action="set-prize" data-id="${it.id}" />
                 </div>
                 <div class="field-group">
@@ -1181,7 +1300,7 @@
 
               ${m.status === "submitted" ? `
                 <div class="result-box">
-                  <div class="result-box-title">放榜與得獎紀錄 // 初選 → 複審 → 最終結果</div>
+                  <div class="result-box-title">放榜與得獎紀錄 // 初選 → 複審 → 最終結果 & 獎金池入帳</div>
                   <div class="date-grid">
                     <div class="field-group">
                       <label>初選結果公布日</label>
@@ -1198,11 +1317,11 @@
                   </div>
                   <div class="date-grid">
                     <div class="field-group">
-                      <label>得獎狀態（標記後會自動區分已結束）</label>
+                      <label>得獎狀態（標記後會自動歸檔）</label>
                       <select class="select" data-action="set-award-status" data-id="${it.id}">
                         <option value="pending" ${m.awardStatus === "pending" ? "selected" : ""}>等待公布</option>
                         <option value="shortlisted" ${m.awardStatus === "shortlisted" ? "selected" : ""}>入圍 / 進複審</option>
-                        <option value="won" ${m.awardStatus === "won" ? "selected" : ""}>得獎（自動歸檔）</option>
+                        <option value="won" ${m.awardStatus === "won" ? "selected" : ""}>得獎（納入獎金池）</option>
                         <option value="not_won" ${m.awardStatus === "not_won" ? "selected" : ""}>未得獎（自動歸檔）</option>
                       </select>
                     </div>
@@ -1211,6 +1330,27 @@
                       <input class="input" type="text" value="${escapeHtml(m.awardName || "")}" placeholder="例：金獎 / 優選 / 佳作" data-action="set-award-name" data-id="${it.id}" />
                     </div>
                   </div>
+                  ${m.awardStatus === "won" ? `
+                    <div class="date-grid">
+                      <div class="field-group">
+                        <label>實際獲獎總金額（計入獎金池）</label>
+                        <input class="input" type="number" min="0" step="1" value="${escapeHtml(m.wonAmount)}" placeholder="例：50000" data-action="set-won-amount" data-id="${it.id}" />
+                      </div>
+                      <div class="field-group">
+                        <label>幣別</label>
+                        <select class="select" data-action="set-won-currency" data-id="${it.id}">
+                          <option value="TWD" ${m.wonCurrency === "TWD" ? "selected" : ""}>TWD (NT$)</option>
+                          <option value="USD" ${m.wonCurrency === "USD" ? "selected" : ""}>USD (US$)</option>
+                          <option value="EUR" ${m.wonCurrency === "EUR" ? "selected" : ""}>EUR (€)</option>
+                          <option value="JPY" ${m.wonCurrency === "JPY" ? "selected" : ""}>JPY (¥)</option>
+                        </select>
+                      </div>
+                      <div class="field-group">
+                        <label>個人分潤 %（團隊可改）</label>
+                        <input class="input" type="number" min="0" max="100" step="1" value="${escapeHtml(m.wonShare)}" data-action="set-won-share" data-id="${it.id}" />
+                      </div>
+                    </div>
+                  ` : ""}
                 </div>
               ` : ""}
 
@@ -1262,6 +1402,7 @@
         : `目前共 ${aliveItems.length} 筆（尚未遠端同步）`;
 
       renderHero();
+      renderPrizePool(aliveItems);
       renderTabs(aliveItems);
 
       let list = aliveItems.filter((it) => {
@@ -1269,6 +1410,7 @@
         const stage = getStage(it);
         if (ui.tab !== "all" && stage !== ui.tab) return false;
         if (ui.region !== "all" && getRegionLabel(it) !== ui.region) return false;
+        if (ui.awardedOnly && m.awardStatus !== "won") return false;
         if (ui.hideExpired && stage === "watching") {
           const d = calcDaysLeft(getEffectiveDeadline(it));
           if (d !== null && d < 0) return false;
@@ -1430,6 +1572,18 @@
         m.awardName = el.value.trim();
         saveState();
         render();
+      } else if (action === "set-won-amount") {
+        m.wonAmount = el.value.trim();
+        saveState();
+        render();
+      } else if (action === "set-won-currency") {
+        m.wonCurrency = el.value;
+        saveState();
+        render();
+      } else if (action === "set-won-share") {
+        m.wonShare = el.value === "" ? 100 : Math.max(0, Math.min(100, Number(el.value)));
+        saveState();
+        render();
       } else if (action === "toggle-task") {
         const found = (m.checklist || []).find((c) => c.id === task);
         if (found) found.done = el.checked;
@@ -1470,6 +1624,10 @@
     });
     document.getElementById("missingDeadlineOnly").addEventListener("change", (e) => {
       ui.missingDeadlineOnly = e.target.checked;
+      render();
+    });
+    document.getElementById("awardedOnly").addEventListener("change", (e) => {
+      ui.awardedOnly = e.target.checked;
       render();
     });
 
@@ -1546,6 +1704,9 @@
         finalResultDate: "",
         awardStatus: "pending",
         awardName: "",
+        wonAmount: "",
+        wonCurrency: "TWD",
+        wonShare: 100,
         notes: "",
         checklist: [],
         deleted: false,
