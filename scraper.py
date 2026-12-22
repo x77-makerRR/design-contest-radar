@@ -5,7 +5,10 @@ from datetime import datetime, timezone
 import feedparser
 
 RSS_SOURCES = [
-    # 格式：("來源名稱", "平台標籤", "RSS網址")
+    # 國際設計競賽與徵件
+    ("Dezeen Awards", "國際賽事", "https://www.dezeen.com/awards/feed/"),
+    ("Designboom", "國際賽事", "https://www.designboom.com/design/feed/"),
+    ("Yanko Design", "國際賽事", "https://www.yankodesign.com/feed/"),
 ]
 
 KEYWORDS = [
