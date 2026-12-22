@@ -771,11 +771,6 @@
     <!-- Filters -->
     <div class="filter-bar">
       <input class="input search-input" id="searchInput" type="search" placeholder="搜尋比賽名稱、領域、獎項、網站來源或備註..." />
-      <select class="select" id="regionFilter">
-        <option value="all">全部類型</option>
-        <option value="國內賽事">國內賽事</option>
-        <option value="國際賽事">國際賽事</option>
-      </select>
       <select class="select" id="domainFilter">
         <option value="all">全部領域</option>
         <option value="產品設計">產品設計</option>
@@ -820,13 +815,6 @@
       </div>
       <div class="date-grid">
         <div class="field-group">
-          <label>賽事類型</label>
-          <select class="select" name="regionType">
-            <option value="國內賽事">國內賽事</option>
-            <option value="國際賽事">國際賽事</option>
-          </select>
-        </div>
-        <div class="field-group">
           <label>設計領域</label>
           <select class="select" name="domain">
             <option value="">未指定</option>
@@ -839,30 +827,30 @@
             <option value="綜合設計">綜合設計</option>
           </select>
         </div>
-      </div>
-      <div class="date-grid">
         <div class="field-group">
           <label>網站來源</label>
           <input class="input" name="sourceTag" value="手動新增" />
         </div>
+      </div>
+      <div class="date-grid">
         <div class="field-group">
           <label>首獎獎金</label>
           <input class="input" name="prize" placeholder="例：NT$ 100,000" />
         </div>
-      </div>
-      <div class="date-grid">
         <div class="field-group">
           <label>最終截止日</label>
           <input class="input" type="date" name="deadline" />
         </div>
+      </div>
+      <div class="date-grid">
         <div class="field-group">
           <label>內部定稿日</label>
           <input class="input" type="date" name="internalDeadline" />
         </div>
-      </div>
-      <div class="field-group">
-        <label>官方網址</label>
-        <input class="input" name="url" placeholder="https://..." />
+        <div class="field-group">
+          <label>官方網址</label>
+          <input class="input" name="url" placeholder="https://..." />
+        </div>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn" id="closeAddBtn">取消</button>
@@ -940,7 +928,6 @@
 
     let ui = {
       tab: "all",
-      region: "all",
       domain: "all",
       sort: "deadline",
       search: "",
@@ -962,27 +949,17 @@
       return "id-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
     }
 
-    function inferRegionFromItem(it) {
+    function isInternationalItem(it) {
       const p = String(it.platform || "").trim();
       const r = String(it.region || "").toUpperCase();
-      if (p === "國際賽事" || r === "INTL") return "國際賽事";
-      if (r === "TW") return "國內賽事";
-
-      const hay = `${it.name || ""} ${Array.isArray(it.tags) ? it.tags.join(" ") : ""} ${it.prize || ""}`.toLowerCase();
-      const intlKeywords = [
-        "international", "global", "world", "red dot", "if design",
-        "a' design", "core77", "archdaily", "跨國", "全球", "國際徵件", "國際設計"
-      ];
-      if (intlKeywords.some((k) => hay.includes(k))) return "國際賽事";
-      return "國內賽事";
+      return p === "國際賽事" || r === "INTL";
     }
 
-    function getRegionLabel(it) {
+    function getRegionBadgeLabel(it) {
       const m = getMeta(it.id);
-      if (m.regionOverride === "國內賽事" || m.regionOverride === "國際賽事") {
-        return m.regionOverride;
-      }
-      return inferRegionFromItem(it);
+      if (m.regionOverride === "國內賽事") return "國內賽事";
+      if (isInternationalItem(it)) return "待確認來源";
+      return "國內賽事";
     }
 
     function getDomain(item) {
@@ -1344,8 +1321,7 @@
       const m = getMeta(it.id);
       const stage = getStage(it);
       const expanded = !!ui.expanded[it.id];
-      const regionLabel = getRegionLabel(it);
-      const isManualRegion = m.regionOverride === "國內賽事" || m.regionOverride === "國際賽事";
+      const regionBadge = getRegionBadgeLabel(it);
       const domain = getDomain(it);
       const isPresetDomain = DOMAIN_OPTIONS.includes(domain);
       const sourceTags = getSourceTags(it);
@@ -1409,7 +1385,7 @@
         <article class="${cardClasses}" data-id="${it.id}">
           <div class="card-top">
             <div class="badges">
-              <span class="badge">${escapeHtml(regionLabel)}${isManualRegion ? " · 手動" : ""}</span>
+              <span class="badge ${regionBadge === "待確認來源" ? "badge-warn" : ""}">${escapeHtml(regionBadge)}</span>
               ${domain ? `<span class="badge badge-purple">${escapeHtml(domain)}</span>` : ""}
               ${countdownBadge}
               ${awardBadge}
@@ -1572,11 +1548,7 @@
               ${sourceTags.map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("")}
             </div>
             <div class="footer-right">
-              <select class="select" data-action="set-region-override" data-id="${it.id}" title="修正國內／國際判定（同步不會覆蓋）">
-                <option value="" ${!m.regionOverride ? "selected" : ""}>類型：自動</option>
-                <option value="國內賽事" ${m.regionOverride === "國內賽事" ? "selected" : ""}>國內賽事</option>
-                <option value="國際賽事" ${m.regionOverride === "國際賽事" ? "selected" : ""}>國際賽事</option>
-              </select>
+              ${regionBadge === "待確認來源" ? `<button type="button" class="btn btn-sm" data-action="confirm-domestic" data-id="${it.id}">標為國內</button>` : ""}
               <select class="select" data-action="set-domain" data-id="${it.id}" title="快速選填領域">
                 ${domainSelectOptions}
               </select>
@@ -1609,10 +1581,9 @@
       let list = aliveItems.filter((it) => {
         const m = getMeta(it.id);
         const stage = getStage(it);
-        const regionLabel = getRegionLabel(it);
+        const regionBadge = getRegionBadgeLabel(it);
         const domain = getDomain(it);
         if (ui.tab !== "all" && stage !== ui.tab) return false;
-        if (ui.region !== "all" && regionLabel !== ui.region) return false;
         if (ui.domain !== "all" && domain !== ui.domain) return false;
         if (ui.awardedOnly && !(m.status === "submitted" && m.awardStatus === "won")) return false;
         if (ui.hideExpired && stage === "watching") {
@@ -1621,7 +1592,7 @@
         }
         if (ui.missingDeadlineOnly && getEffectiveDeadline(it)) return false;
         if (ui.search) {
-          const hay = `${it.name} ${regionLabel} ${domain} ${getEffectivePrize(it)} ${m.awardName || ""} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
+          const hay = `${it.name} ${regionBadge} ${domain} ${getEffectivePrize(it)} ${m.awardName || ""} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
           if (!hay.includes(ui.search.toLowerCase())) return false;
         }
         return true;
@@ -1689,6 +1660,11 @@
       if (action === "toggle-expand") {
         ui.expanded[id] = !ui.expanded[id];
         render();
+      } else if (action === "confirm-domestic") {
+        m.regionOverride = "國內賽事";
+        saveState();
+        render();
+        showToast("已標記為國內賽事");
       } else if (action === "rate") {
         const n = Number(val);
         m.rating = m.rating === n ? 0 : n;
@@ -1742,12 +1718,7 @@
       const m = getMeta(id);
       const targetZone = zone === "workflow" ? "workflow" : "deliverables";
 
-      if (action === "set-region-override") {
-        m.regionOverride = el.value;
-        saveState();
-        render();
-        showToast(el.value ? `已修正為「${el.value}」` : "已恢復自動判定");
-      } else if (action === "set-domain") {
+      if (action === "set-domain") {
         if (el.value === "__custom__") {
           ui[`customDomain_${id}`] = true;
           ui.expanded[id] = true;
@@ -1842,10 +1813,6 @@
       ui.search = e.target.value;
       render();
     });
-    document.getElementById("regionFilter").addEventListener("change", (e) => {
-      ui.region = e.target.value;
-      render();
-    });
     document.getElementById("domainFilter").addEventListener("change", (e) => {
       ui.domain = e.target.value;
       render();
@@ -1915,15 +1882,14 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       const id = uid();
-      const regionType = String(fd.get("regionType") || "國內賽事");
       const domainVal = String(fd.get("domain") || "").trim();
       const sourceTag = String(fd.get("sourceTag") || "手動新增").trim() || "手動新增";
       const prizeVal = String(fd.get("prize") || "").trim();
       const item = {
         id,
         name: String(fd.get("name") || "").trim(),
-        platform: regionType,
-        region: regionType === "國際賽事" ? "INTL" : "TW",
+        platform: "國內賽事",
+        region: "TW",
         domain: domainVal,
         url: String(fd.get("url") || "").trim(),
         deadline: String(fd.get("deadline") || "").trim(),
@@ -1934,7 +1900,7 @@
       state.meta[id] = {
         status: "active",
         rating: 0,
-        regionOverride: regionType,
+        regionOverride: "國內賽事",
         domain: domainVal,
         prizeOverride: prizeVal,
         deadlineOverride: item.deadline,
