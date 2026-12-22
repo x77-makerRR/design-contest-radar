@@ -51,70 +51,89 @@ def find_contest_rows(obj):
 
 def fetch_bhuntr() -> list[dict]:
     items = []
+    seen_urls = set()
     api_url = "https://api.bhuntr.com/tw/cms/bhuntr/contest"
-    params = {
-        "language": "tw",
-        "limit": 24,
-        "page": 1,
-        "sort": "mixed",
-        "timeline": "notEnded",
-        "location": "taiwan",
-        "category": "107,108,109,110",
-    }
+    limit = 30
+    max_pages = 5
+    last_payload = None
+
     try:
-        resp = requests.get(api_url, headers=HEADERS, params=params, timeout=20)
-        resp.raise_for_status()
-        payload = resp.json()
-        rows = find_contest_rows(payload)
+        for page in range(1, max_pages + 1):
+            params = {
+                "language": "tw",
+                "limit": limit,
+                "page": page,
+                "sort": "mixed",
+                "timeline": "notEnded",
+                "location": "taiwan",
+                "category": "107,108,109,110",
+            }
+            resp = requests.get(api_url, headers=HEADERS, params=params, timeout=20)
+            resp.raise_for_status()
+            payload = resp.json()
+            last_payload = payload
+            rows = find_contest_rows(payload)
 
-        for row in rows:
-            if not isinstance(row, dict):
-                continue
-            title = str(
-                row.get("title") or row.get("name") or row.get("contestName") or ""
-            ).strip()
-            slug = str(
-                row.get("alias") or row.get("slug") or row.get("id") or ""
-            ).strip()
-            url = str(
-                row.get("url")
-                or row.get("link")
-                or (f"https://bhuntr.com/tw/competitions/{slug}" if slug else "")
-            ).strip()
-            if not title or not url:
-                continue
+            if not rows:
+                break
 
-            raw_deadline = (
-                row.get("deadline")
-                or row.get("deadlineAt")
-                or row.get("endTime")
-                or row.get("endDate")
-                or row.get("submissionEndTime")
-                or ""
-            )
-            deadline = parse_deadline(raw_deadline)
-            prize = str(
-                row.get("prize") or row.get("topPrize") or row.get("prizeSummary") or "依簡章公告"
-            )
-            uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
-            items.append({
-                "id": f"bh-{uid}",
-                "name": title[:100],
-                "platform": "獎金獵人",
-                "region": "TW",
-                "url": url,
-                "deadline": deadline,
-                "prize": prize,
-                "feeType": "unknown",
-                "feeNote": "依簡章",
-                "eligibility": "open",
-                "tags": ["獎金獵人"],
-                "notes": "",
-            })
+            added_in_page = 0
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                title = str(
+                    row.get("title") or row.get("name") or row.get("contestName") or ""
+                ).strip()
+                slug = str(
+                    row.get("alias") or row.get("slug") or row.get("id") or ""
+                ).strip()
+                url = str(
+                    row.get("url")
+                    or row.get("link")
+                    or (f"https://bhuntr.com/tw/competitions/{slug}" if slug else "")
+                ).strip()
+                if not title or not url or url in seen_urls:
+                    continue
 
-        print(f"[獎金獵人 API] status={resp.status_code}, rows={len(rows)}, items={len(items)}")
-        if not items:
-            print("[DEBUG sample]", str(payload)[:500])
+                seen_urls.add(url)
+                added_in_page += 1
+
+                raw_deadline = (
+                    row.get("deadline")
+                    or row.get("deadlineAt")
+                    or row.get("endTime")
+                    or row.get("endDate")
+                    or row.get("submissionEndTime")
+                    or ""
+                )
+                deadline = parse_deadline(raw_deadline)
+                prize = str(
+                    row.get("prize") or row.get("topPrize") or row.get("prizeSummary") or "依簡章公告"
+                )
+                uid = hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
+                items.append({
+                    "id": f"bh-{uid}",
+                    "name": title[:100],
+                    "platform": "獎金獵人",
+                    "region": "TW",
+                    "url": url,
+                    "deadline": deadline,
+                    "prize": prize,
+                    "feeType": "unknown",
+                    "feeNote": "依簡章",
+                    "eligibility": "open",
+                    "tags": ["獎金獵人"],
+                    "notes": "",
+                })
+
+            print(f"[獎金獵人 API] page={page}, rows={len(rows)}, added={added_in_page}")
+
+            if len(rows) < limit or added_in_page == 0:
+                break
+
+        print(f"[獎金獵人 API] 合計 {len(items)} 筆")
+        if not items and last_payload is not None:
+            print("[DEBUG sample]", str(last_payload)[:500])
     except Exception as e:
         print(f"[SKIP] 獎金獵人 API 失敗: {e}")
     return items
@@ -164,13 +183,19 @@ def main():
     all_items.extend(fetch_bhuntr())
     all_items.extend(fetch_all_rss())
 
-    seen = set()
+    seen_urls = set()
+    seen_keys = set()
     clean_items = []
     for item in all_items:
+        url = (item.get("url") or "").strip()
         key = f"{normalize_title(item['name'])}_{item['deadline']}"
-        if not key.strip("_") or key in seen:
+        if url and url in seen_urls:
             continue
-        seen.add(key)
+        if not url and (not key.strip("_") or key in seen_keys):
+            continue
+        if url:
+            seen_urls.add(url)
+        seen_keys.add(key)
         clean_items.append(item)
 
     clean_items.sort(key=lambda x: (x["deadline"] == "", x["deadline"] or "9999-12-31"))
