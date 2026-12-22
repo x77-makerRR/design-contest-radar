@@ -653,6 +653,7 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     /* Modal */
@@ -961,12 +962,27 @@
       return "id-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
     }
 
-    function getRegionLabel(it) {
+    function inferRegionFromItem(it) {
       const p = String(it.platform || "").trim();
       const r = String(it.region || "").toUpperCase();
       if (p === "國際賽事" || r === "INTL") return "國際賽事";
-      if (p === "國內賽事" || p === "獎金獵人" || r === "TW") return "國內賽事";
-      return p || "國內賽事";
+      if (r === "TW") return "國內賽事";
+
+      const hay = `${it.name || ""} ${Array.isArray(it.tags) ? it.tags.join(" ") : ""} ${it.prize || ""}`.toLowerCase();
+      const intlKeywords = [
+        "international", "global", "world", "red dot", "if design",
+        "a' design", "core77", "archdaily", "跨國", "全球", "國際徵件", "國際設計"
+      ];
+      if (intlKeywords.some((k) => hay.includes(k))) return "國際賽事";
+      return "國內賽事";
+    }
+
+    function getRegionLabel(it) {
+      const m = getMeta(it.id);
+      if (m.regionOverride === "國內賽事" || m.regionOverride === "國際賽事") {
+        return m.regionOverride;
+      }
+      return inferRegionFromItem(it);
     }
 
     function getDomain(item) {
@@ -1009,6 +1025,7 @@
         state.meta[id] = {
           status: "watching",
           rating: 0,
+          regionOverride: "",
           domain: "",
           prizeOverride: "",
           deadlineOverride: "",
@@ -1028,6 +1045,7 @@
         };
       }
       const m = state.meta[id];
+      if (m.regionOverride === undefined) m.regionOverride = "";
       if (m.domain === undefined) m.domain = "";
       if (m.prizeOverride === undefined) m.prizeOverride = "";
       if (m.prelimResultDate === undefined) m.prelimResultDate = "";
@@ -1327,6 +1345,7 @@
       const stage = getStage(it);
       const expanded = !!ui.expanded[it.id];
       const regionLabel = getRegionLabel(it);
+      const isManualRegion = m.regionOverride === "國內賽事" || m.regionOverride === "國際賽事";
       const domain = getDomain(it);
       const isPresetDomain = DOMAIN_OPTIONS.includes(domain);
       const sourceTags = getSourceTags(it);
@@ -1390,7 +1409,7 @@
         <article class="${cardClasses}" data-id="${it.id}">
           <div class="card-top">
             <div class="badges">
-              <span class="badge">${escapeHtml(regionLabel)}</span>
+              <span class="badge">${escapeHtml(regionLabel)}${isManualRegion ? " · 手動" : ""}</span>
               ${domain ? `<span class="badge badge-purple">${escapeHtml(domain)}</span>` : ""}
               ${countdownBadge}
               ${awardBadge}
@@ -1553,6 +1572,11 @@
               ${sourceTags.map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("")}
             </div>
             <div class="footer-right">
+              <select class="select" data-action="set-region-override" data-id="${it.id}" title="修正國內／國際判定（同步不會覆蓋）">
+                <option value="" ${!m.regionOverride ? "selected" : ""}>類型：自動</option>
+                <option value="國內賽事" ${m.regionOverride === "國內賽事" ? "selected" : ""}>國內賽事</option>
+                <option value="國際賽事" ${m.regionOverride === "國際賽事" ? "selected" : ""}>國際賽事</option>
+              </select>
               <select class="select" data-action="set-domain" data-id="${it.id}" title="快速選填領域">
                 ${domainSelectOptions}
               </select>
@@ -1585,9 +1609,10 @@
       let list = aliveItems.filter((it) => {
         const m = getMeta(it.id);
         const stage = getStage(it);
+        const regionLabel = getRegionLabel(it);
         const domain = getDomain(it);
         if (ui.tab !== "all" && stage !== ui.tab) return false;
-        if (ui.region !== "all" && getRegionLabel(it) !== ui.region) return false;
+        if (ui.region !== "all" && regionLabel !== ui.region) return false;
         if (ui.domain !== "all" && domain !== ui.domain) return false;
         if (ui.awardedOnly && !(m.status === "submitted" && m.awardStatus === "won")) return false;
         if (ui.hideExpired && stage === "watching") {
@@ -1596,7 +1621,7 @@
         }
         if (ui.missingDeadlineOnly && getEffectiveDeadline(it)) return false;
         if (ui.search) {
-          const hay = `${it.name} ${getRegionLabel(it)} ${domain} ${getEffectivePrize(it)} ${m.awardName || ""} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
+          const hay = `${it.name} ${regionLabel} ${domain} ${getEffectivePrize(it)} ${m.awardName || ""} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
           if (!hay.includes(ui.search.toLowerCase())) return false;
         }
         return true;
@@ -1717,7 +1742,12 @@
       const m = getMeta(id);
       const targetZone = zone === "workflow" ? "workflow" : "deliverables";
 
-      if (action === "set-domain") {
+      if (action === "set-region-override") {
+        m.regionOverride = el.value;
+        saveState();
+        render();
+        showToast(el.value ? `已修正為「${el.value}」` : "已恢復自動判定");
+      } else if (action === "set-domain") {
         if (el.value === "__custom__") {
           ui[`customDomain_${id}`] = true;
           ui.expanded[id] = true;
@@ -1904,6 +1934,7 @@
       state.meta[id] = {
         status: "active",
         rating: 0,
+        regionOverride: regionType,
         domain: domainVal,
         prizeOverride: prizeVal,
         deadlineOverride: item.deadline,
