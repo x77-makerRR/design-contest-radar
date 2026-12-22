@@ -2,342 +2,1261 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0A0A0A" />
-  <title>設計比賽自動雷達 · Studio OS</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>設計比賽自動雷達 // Studio OS</title>
   <style>
-    :root { --accent: #1EFF00; --bg: #0A0A0A; --surface: #141414; --border: #262626; }
-    body {
-      background: var(--bg);
-      color: #F5F5F5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg: #0b0c0d;
+      --surface: #141618;
+      --surface-2: #1c1f22;
+      --border: #2a2e33;
+      --text: #f2f4f7;
+      --muted: #98a2b3;
+      --neon: #1EFF00;
+      --neon-dim: rgba(30, 255, 0, 0.14);
+      --warn: #ffb020;
+      --danger: #ff4d4f;
+      --star: #facc15;
     }
-    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .accent-card { background: var(--accent); color: #0A0A0A; border-radius: 18px; }
-    .surface-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
-    .card-active { border-left: 4px solid var(--accent); }
-    .card-submitted { border-left: 4px solid #3B82F6; }
-    .card-new { border-left: 4px solid #F59E0B; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--neon);
+      color: #000;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-os {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sync-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: #475467; background: var(--surface-2); }
+    .btn-neon {
+      background: var(--neon);
+      color: #000;
+      border-color: var(--neon);
+    }
+    .btn-neon:hover { filter: brightness(0.92); background: var(--neon); }
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(255, 77, 79, 0.35);
+      background: rgba(255, 77, 79, 0.08);
+    }
+    .btn-danger:hover { background: rgba(255, 77, 79, 0.18); border-color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Hero Countdown */
+    .hero {
+      background: var(--neon);
+      color: #061006;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+    .hero-days {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      font-size: 13px;
+      opacity: 0.82;
+      margin-top: 6px;
+    }
+    .hero-badge {
+      background: #000;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Action Bar */
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .actions-left { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .link-btn:hover { color: var(--text); }
+
+    /* Filters */
+    .status-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--neon);
+      color: #000;
+      border-color: var(--neon);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .input, .select, .textarea {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--neon);
+    }
+    .search-input { flex: 1; min-width: 180px; }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Card List */
+    .card-list { display: grid; gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #3d444d; }
+    .card.is-active-contest { border-color: rgba(30, 255, 0, 0.35); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: #d0d5dd;
+      border: 1px solid var(--border);
+    }
+    .badge-neon {
+      background: var(--neon-dim);
+      color: var(--neon);
+      border-color: rgba(30, 255, 0, 0.35);
+    }
+    .badge-warn {
+      background: rgba(255, 176, 32, 0.14);
+      color: var(--warn);
+      border-color: rgba(255, 176, 32, 0.35);
+    }
+    .badge-danger {
+      background: rgba(255, 77, 79, 0.14);
+      color: var(--danger);
+      border-color: rgba(255, 77, 79, 0.35);
+    }
+    .toggle-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
+    .toggle-btn:hover { color: var(--text); border-color: #475467; }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--neon); }
+
+    /* 5-Star Rating */
+    .rating-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .stars { display: inline-flex; gap: 2px; }
+    .star-btn {
+      background: none;
+      border: none;
+      padding: 0 2px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: #475467;
+      transition: transform 0.1s ease, color 0.1s ease;
+    }
+    .star-btn.filled { color: var(--star); }
+    .star-btn:hover { transform: scale(1.15); }
+
+    .meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Progress Bar */
+    .progress-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .progress-pct { color: var(--neon); }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #23272c;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--neon);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Expanded Details */
+    .card-details {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 14px;
+    }
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-group label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Checklist */
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .template-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .checklist-items {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      flex-wrap: wrap;
+    }
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+    .check-text {
+      flex: 1;
+      min-width: 140px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .check-text.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .check-spec {
+      width: 150px;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    .add-task-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-left {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .modal h2 { margin: 0; font-size: 18px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1c1f22;
+      color: var(--text);
+      border: 1px solid var(--neon);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      z-index: 100;
+    }
+    .toast.show { display: block; }
   </style>
 </head>
-<body class="min-h-screen max-w-xl mx-auto px-4 pt-5 pb-24">
-
-  <header class="flex items-center justify-between gap-3 mb-4">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-9 h-9 rounded-full bg-[#1EFF00] text-[#0A0A0A] flex items-center justify-center font-black text-sm shrink-0">OS</div>
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <h1 class="text-base font-bold tracking-tight truncate">設計比賽自動雷達</h1>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#1E1E1E] border border-[#333] text-neutral-300 font-medium shrink-0">Studio OS</span>
+<body>
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">OS</div>
+        <div>
+          <h1>設計比賽自動雷達 <span class="pill-os">Studio OS</span></h1>
+          <div class="sync-meta" id="syncMeta">尚未同步資料</div>
         </div>
-        <p id="lastUpdated" class="text-[11px] text-neutral-500 truncate mt-0.5">正在讀取 competitions.json...</p>
       </div>
-    </div>
-    <button id="addBtn" type="button" class="px-3.5 py-2 rounded-full bg-[#1EFF00] text-[#0A0A0A] text-xs font-bold shrink-0 active:scale-95 transition">+ 新增</button>
-  </header>
+      <button class="btn btn-neon" id="openAddBtn">+ 新增</button>
+    </header>
 
-  <section class="accent-card p-5 mb-3 shadow-lg">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <p class="text-[11px] font-bold tracking-wider uppercase opacity-75">最近截止倒數 // NEXT DEADLINE</p>
-        <div id="heroDays" class="text-4xl font-black tracking-tight mono mt-1">--</div>
-        <p id="heroTitle" class="text-sm font-bold truncate mt-1">尚無進行中比賽</p>
+    <!-- Hero Next Deadline -->
+    <section class="hero" id="heroBox">
+      <div>
+        <div class="hero-label">最近截止倒數 // NEXT DEADLINE</div>
+        <div class="hero-days" id="heroDays">D-0</div>
+        <div class="hero-title" id="heroTitle">尚無進行中比賽</div>
+        <div class="hero-sub" id="heroSub">點右上方「+ 新增」或將比賽切為「進行中」</div>
       </div>
-      <span id="heroBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0A0A0A] text-[#1EFF00] shrink-0">待排程</span>
-    </div>
-    <div class="mt-3 pt-3 border-t border-[#0A0A0A]/15 flex items-center justify-between text-xs font-semibold">
-      <span id="clashText">未來 14 天內無撞期</span>
-      <span id="heroDate" class="mono opacity-75"></span>
-    </div>
-  </section>
+      <div class="hero-badge" id="heroBadge">待排程</div>
+    </section>
 
-  <section class="flex items-center justify-between gap-2 text-[11px] text-neutral-400 mb-4 px-1">
-    <div class="flex items-center gap-3">
-      <button id="syncBtn" type="button" class="hover:text-white transition">↻ 同步</button>
-      <button id="exportBtn" type="button" class="hover:text-white transition">↓ 備份</button>
-      <label class="hover:text-white transition cursor-pointer">
-        ↑ 匯入
-        <input id="importInput" type="file" accept="application/json" class="hidden" />
+    <!-- Sync / Backup Bar -->
+    <div class="actions-row">
+      <div class="actions-left">
+        <button class="link-btn" id="syncBtn">↻ 同步</button>
+        <button class="link-btn" id="exportBtn">↓ 備份</button>
+        <button class="link-btn" id="importBtn">↑ 匯入</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" />
+      </div>
+      <div id="backupStatus">本地自動儲存已啟用</div>
+    </div>
+
+    <!-- Status Tabs -->
+    <div class="status-tabs" id="statusTabs">
+      <button class="tab-btn active" data-status="all">全部 0</button>
+      <button class="tab-btn" data-status="active">進行中 0</button>
+      <button class="tab-btn" data-status="watching">觀望中 0</button>
+      <button class="tab-btn" data-status="submitted">已投件 0</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <input class="input search-input" id="searchInput" type="search" placeholder="搜尋比賽名稱、平台、標籤或備註..." />
+      <select class="select" id="platformFilter">
+        <option value="all">全部來源</option>
+      </select>
+      <select class="select" id="sortSelect">
+        <option value="deadline">依最急倒數</option>
+        <option value="rating">依星等高到低</option>
+        <option value="progress">依準備進度</option>
+        <option value="title">依名稱</option>
+      </select>
+      <label class="checkbox-label">
+        <input type="checkbox" id="missingDeadlineOnly" />
+        只看未標明截止日
       </label>
     </div>
-    <span id="lastBackup" class="truncate text-neutral-500">尚未備份</span>
-  </section>
 
-  <nav class="grid grid-cols-3 gap-1 p-1 bg-[#141414] border border-[#262626] rounded-full mb-3 text-xs font-semibold">
-    <button id="tabList" type="button" class="py-2 rounded-full bg-[#F5F5F5] text-[#0A0A0A] transition">清單</button>
-    <button id="tabTimeline" type="button" class="py-2 rounded-full text-neutral-400 hover:text-white transition">時間軸</button>
-    <button id="tabArchive" type="button" class="py-2 rounded-full text-neutral-400 hover:text-white transition">歷史 (<span id="archiveCount">0</span>)</button>
-  </nav>
+    <!-- Cards -->
+    <main class="card-list" id="cardList"></main>
+  </div>
 
-  <section id="filterBar" class="space-y-2 mb-4">
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 text-xs">
-      <button data-status-pill="all" class="status-pill px-3 py-1.5 rounded-full bg-[#1EFF00] text-[#0A0A0A] font-bold shrink-0">全部 <span id="cntAll">0</span></button>
-      <button data-status-pill="active" class="status-pill px-3 py-1.5 rounded-full bg-[#141414] border border-[#262626] text-neutral-300 shrink-0">進行中 <span id="cntActive">0</span></button>
-      <button data-status-pill="new" class="status-pill px-3 py-1.5 rounded-full bg-[#141414] border border-[#262626] text-amber-400 shrink-0">未處理 <span id="cntNew">0</span></button>
-      <button data-status-pill="submitted" class="status-pill px-3 py-1.5 rounded-full bg-[#141414] border border-[#262626] text-blue-400 shrink-0">已投件 <span id="cntSubmitted">0</span></button>
-      <button data-status-pill="considering" class="status-pill px-3 py-1.5 rounded-full bg-[#141414] border border-[#262626] text-neutral-400 shrink-0">觀望 <span id="cntConsidering">0</span></button>
-    </div>
-    <div class="flex items-center justify-between gap-2 text-[11px]">
-      <select id="platformFilter" class="bg-[#141414] border border-[#262626] rounded-lg px-2.5 py-1.5 text-neutral-200 outline-none">
-        <option value="all">全部來源</option>
-        <option value="獎金獵人">獎金獵人</option>
-        <option value="公部門">公部門/藝術徵件</option>
-        <option value="台灣其他設計">台灣其他設計</option>
-        <option value="國際賽事">國際賽事</option>
-        <option value="手動新增">手動新增</option>
-      </select>
-      <div class="flex items-center gap-2">
-        <label class="inline-flex items-center gap-1 text-neutral-400 cursor-pointer"><input id="filterOpen" type="checkbox" class="accent-[#1EFF00]" /> 不限身分</label>
-        <label class="inline-flex items-center gap-1 text-neutral-400 cursor-pointer"><input id="filterFree" type="checkbox" class="accent-[#1EFF00]" /> 免報名費</label>
+  <!-- Add Contest Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <form class="modal" id="addForm">
+      <h2>新增比賽</h2>
+      <div class="field-group">
+        <label>比賽名稱 *</label>
+        <input class="input" name="name" required placeholder="例如：2027 裕珍馨創意繪畫比賽" />
       </div>
-    </div>
-  </section>
+      <div class="date-grid">
+        <div class="field-group">
+          <label>來源平台</label>
+          <input class="input" name="platform" value="手動新增" />
+        </div>
+        <div class="field-group">
+          <label>獎金 / 說明</label>
+          <input class="input" name="prize" placeholder="依簡章公告" />
+        </div>
+      </div>
+      <div class="date-grid">
+        <div class="field-group">
+          <label>最終截止日</label>
+          <input class="input" type="date" name="deadline" />
+        </div>
+        <div class="field-group">
+          <label>內部定稿 / 初審日</label>
+          <input class="input" type="date" name="internalDeadline" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label>官方網址</label>
+        <input class="input" name="url" placeholder="https://..." />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeAddBtn">取消</button>
+        <button type="submit" class="btn btn-neon">加入清單</button>
+      </div>
+    </form>
+  </div>
 
-  <main id="contentArea" class="space-y-2.5"></main>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'studio_os_contests_v1';
-    const DELETED_KEY = 'studio_os_deleted_ids_v1';
-    const BACKUP_KEY = 'studio_os_last_backup_v1';
+    const STORAGE_KEY = "studio_os_radar_v2";
 
-    let contests = [], deletedIds = new Set(), expandedIds = new Set();
-    let currentTab = 'list', statusFilter = 'all';
+    const CHECKLIST_TEMPLATES = {
+      "平面 / 海報": [
+        { text: "繳交報名表", spec: "PDF / 線上表單" },
+        { text: "草圖繪製", spec: "JPG / 概念提案" },
+        { text: "主視覺排版", spec: "AI / PSD" },
+        { text: "完稿輸出", spec: "A3 / 300dpi PDF" },
+      ],
+      "產品 / 模型": [
+        { text: "繳交報名表", spec: "線上表單" },
+        { text: "草圖與尺寸定義", spec: "A3 PDF" },
+        { text: "3D 建模與渲染", spec: "STP / 高解析圖" },
+        { text: "模型製作與拍照", spec: "實拍圖 3-5 張" },
+      ],
+      "裝置 / 提案": [
+        { text: "報名與切結書", spec: "PDF 簽章" },
+        { text: "設計概念說明", spec: "500 字內" },
+        { text: "場域配置與結構圖", spec: "CAD / PDF" },
+        { text: "經費預算與工期表", spec: "XLSX / PDF" },
+      ],
+      "3D / 渲染": [
+        { text: "繳交報名表", spec: "線上表單" },
+        { text: "參考圖與視角設定", spec: "JPG" },
+        { text: "材質燈光渲染", spec: "PNG / EXR" },
+        { text: "後製精修與輸出", spec: "JPG / 16:9 或 9:16" },
+      ],
+    };
 
-    const todayStr = () => new Date().toISOString().slice(0, 10);
-    const daysUntil = (d) => d ? Math.ceil((new Date(d + 'T23:59:59') - new Date()) / 86400000) : null;
-    const shiftDate = (d, off) => { if (!d) return ''; const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + off); return x.toISOString().slice(0, 10); };
-    const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    let state = {
+      updated_at: "",
+      items: [],
+      meta: {}, // key = item.id: { status, rating, deadlineOverride, internalDeadline, notes, checklist: [{id, text, spec, done}], deleted }
+    };
 
-    function loadAll() {
-      try { contests = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(contests)) contests = []; } catch { contests = []; }
-      try { deletedIds = new Set(JSON.parse(localStorage.getItem(DELETED_KEY) || '[]')); } catch { deletedIds = new Set(); }
-      const b = localStorage.getItem(BACKUP_KEY); if (b) document.getElementById('lastBackup').textContent = '上次備份：' + b;
+    let ui = {
+      status: "all",
+      platform: "all",
+      sort: "deadline",
+      search: "",
+      missingDeadlineOnly: false,
+      expanded: {},
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
-    function saveAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(contests));
-      localStorage.setItem(DELETED_KEY, JSON.stringify(Array.from(deletedIds)));
-    }
-    function applyLifecycle() {
-      contests = contests.filter(c => {
-        if (deletedIds.has(c.id)) return false;
-        const exp = c.deadline && c.deadline < todayStr();
-        if (c.status === 'considering' && exp && !c.archived) return false;
-        if ((c.status === 'active' || c.status === 'submitted') && exp) c.archived = true;
-        c.isNew = (c.read || (c.complexity || 0) > 0 || c.status === 'active' || c.status === 'submitted') ? false : (c.isNew ?? true);
-        return true;
-      });
+
+    function uid() {
+      return "id-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
     }
 
-    async function fetchLatest(showAlert = false) {
-      const el = document.getElementById('lastUpdated');
-      el.textContent = '正在同步 competitions.json...';
+    function loadState() {
       try {
-        const res = await fetch('./competitions.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const incoming = Array.isArray(data.items) ? data.items : [];
-        const map = new Map(contests.map(c => [c.id, c]));
-        let added = 0;
-        for (const item of incoming) {
-          if (!item?.id || deletedIds.has(item.id)) continue;
-          if (!map.has(item.id)) {
-            map.set(item.id, { ...item, platform: item.platform || '獎金獵人', complexity: 0, status: 'considering', read: false, archived: false, isNew: true });
-            added++;
-          } else {
-            const old = map.get(item.id);
-            map.set(item.id, { ...old, name: item.name || old.name, url: item.url || old.url, deadline: old.deadlineManual ? old.deadline : (item.deadline || old.deadline || '') });
-          }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            updated_at: parsed.updated_at || "",
+            items: Array.isArray(parsed.items) ? parsed.items : [],
+            meta: parsed.meta && typeof parsed.meta === "object" ? parsed.meta : {},
+          };
         }
-        contests = Array.from(map.values());
-        applyLifecycle(); saveAll();
-        el.textContent = `已同步 ${data.updated_at || '剛剛'}（共 ${incoming.length} 筆，新增 ${added}）`;
-        render();
-        if (showAlert) alert(`同步完成！新增 ${added} 筆。`);
       } catch (e) {
-        applyLifecycle();
-        el.textContent = `尚未產生 competitions.json（本地 ${contests.length} 筆）`;
-        render();
-        if (showAlert) alert('同步失敗：' + e.message);
+        console.warn("讀取本地儲存失敗", e);
       }
     }
 
-    function downloadICS(c) {
-      if (!c.deadline) return alert('尚未標明截止日期');
-      const d = c.deadline.replace(/-/g, '');
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Studio OS//TW',
-        'BEGIN:VEVENT', `UID:${c.id}@studio-os`,
-        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
-        `DTSTART;VALUE=DATE:${d}`, `SUMMARY:[比賽截止] ${c.name}`,
-        `DESCRIPTION:${c.url || ''}`,
-        'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:距截止 7 天', 'END:VALARM',
-        'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:距截止 3 天', 'END:VALARM',
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-      a.download = `${c.id}.ics`; a.click();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function renderDeadlinePill(d) {
-      const left = daysUntil(d);
-      if (left === null) return '<span class="text-[10px] text-neutral-500 mono">未標明</span>';
-      const cls = left <= 7 ? 'bg-red-500/20 text-red-400 border-red-500/40' : left <= 14 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-[#1E1E1E] text-neutral-300 border-[#333]';
-      return `<span class="text-[10px] px-1.5 py-0.5 rounded border mono ${cls}">剩 ${Math.max(0, left)} 天</span>`;
+    function getMeta(id) {
+      if (!state.meta[id]) {
+        state.meta[id] = {
+          status: "watching",
+          rating: 0,
+          deadlineOverride: "",
+          internalDeadline: "",
+          notes: "",
+          checklist: [],
+          deleted: false,
+        };
+      }
+      return state.meta[id];
+    }
+
+    function getEffectiveDeadline(item) {
+      const m = getMeta(item.id);
+      return (m.deadlineOverride || item.deadline || "").trim();
+    }
+
+    function getMostUrgentDeadline(item) {
+      const m = getMeta(item.id);
+      const finalD = getEffectiveDeadline(item);
+      const innerD = (m.internalDeadline || "").trim();
+      const candidates = [];
+      if (innerD) candidates.push({ date: innerD, label: "內部定稿" });
+      if (finalD) candidates.push({ date: finalD, label: "最終截止" });
+      if (!candidates.length) return null;
+      candidates.sort((a, b) => a.date.localeCompare(b.date));
+      const days = calcDaysLeft(candidates[0].date);
+      return { ...candidates[0], days };
+    }
+
+    function calcDaysLeft(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(dateStr + "T23:59:59");
+      if (isNaN(target)) return null;
+      const now = new Date();
+      return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function calcProgress(meta) {
+      const list = Array.isArray(meta.checklist) ? meta.checklist : [];
+      if (!list.length) return { done: 0, total: 0, pct: 0 };
+      const done = list.filter((c) => c.done).length;
+      return { done, total: list.length, pct: Math.round((done / list.length) * 100) };
+    }
+
+    function mergeIncomingItems(incomingItems, updatedAt = "") {
+      const byId = new Map(state.items.map((it) => [it.id, it]));
+      const byUrl = new Map(state.items.filter((it) => it.url).map((it) => [it.url, it.id]));
+      let added = 0;
+
+      for (const raw of incomingItems) {
+        if (!raw || !raw.name) continue;
+        const matchId = raw.id && byId.has(raw.id)
+          ? raw.id
+          : (raw.url && byUrl.has(raw.url) ? byUrl.get(raw.url) : null);
+
+        if (matchId) {
+          const old = byId.get(matchId);
+          byId.set(matchId, {
+            ...old,
+            ...raw,
+            id: matchId,
+            deadline: raw.deadline || old.deadline || "",
+          });
+        } else {
+          const id = raw.id || uid();
+          byId.set(id, { ...raw, id });
+          if (raw.url) byUrl.set(raw.url, id);
+          getMeta(id); // init meta without overwriting existing
+          added++;
+        }
+      }
+
+      state.items = Array.from(byId.values());
+      if (updatedAt) state.updated_at = updatedAt;
+      saveState();
+      return added;
+    }
+
+    async function syncFromJson() {
+      const btn = document.getElementById("syncBtn");
+      btn.textContent = "同步中...";
+      try {
+        const res = await fetch(`./competitions.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const incoming = Array.isArray(data) ? data : (data.items || []);
+        const added = mergeIncomingItems(incoming, data.updated_at || new Date().toISOString().slice(0, 16).replace("T", " "));
+        render();
+        showToast(`同步完成：共 ${incoming.length} 筆，新增 ${added} 筆`);
+      } catch (err) {
+        showToast(`同步失敗：${err.message}`);
+      } finally {
+        btn.textContent = "↻ 同步";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function renderHero() {
-      const live = contests.filter(c => !c.archived);
-      const act = live.filter(c => c.status === 'active');
-      document.getElementById('archiveCount').textContent = contests.filter(c => c.archived).length;
-      document.getElementById('cntAll').textContent = live.length;
-      document.getElementById('cntActive').textContent = act.length;
-      document.getElementById('cntNew').textContent = live.filter(c => c.isNew && c.status === 'considering' && !(c.complexity > 0) && !c.read).length;
-      document.getElementById('cntSubmitted').textContent = live.filter(c => c.status === 'submitted').length;
-      document.getElementById('cntConsidering').textContent = live.filter(c => c.status === 'considering').length;
+      const activeItems = state.items.filter((it) => {
+        const m = getMeta(it.id);
+        return !m.deleted && m.status === "active";
+      });
 
-      const withDate = act.filter(c => c.deadline).sort((a, b) => a.deadline.localeCompare(b.deadline));
-      if (withDate.length) {
-        const n = withDate[0], left = daysUntil(n.deadline);
-        document.getElementById('heroDays').textContent = left >= 0 ? `D-${left}` : '已截止';
-        document.getElementById('heroTitle').textContent = n.name;
-        document.getElementById('heroDate').textContent = n.deadline;
-        document.getElementById('heroBadge').textContent = left <= 7 ? '緊急衝刺' : '進行中';
-        const sprint = withDate.filter(c => { const d = daysUntil(c.deadline); return d !== null && d >= 0 && d <= 14; });
-        document.getElementById('clashText').textContent = sprint.length >= 2 ? `⚠ 14 天內有 ${sprint.length} 場撞期` : sprint.length === 1 ? '14 天內 1 場即將截止' : '未來 14 天內無撞期';
-      } else {
-        document.getElementById('heroDays').textContent = 'D-0';
-        document.getElementById('heroTitle').textContent = '尚無進行中比賽';
-        document.getElementById('heroDate').textContent = '';
-        document.getElementById('heroBadge').textContent = '待排程';
-        document.getElementById('clashText').textContent = '點右上方「+ 新增」或將比賽切為進行中';
+      const withDates = activeItems
+        .map((it) => ({ item: it, urgent: getMostUrgentDeadline(it) }))
+        .filter((x) => x.urgent && x.urgent.days !== null)
+        .sort((a, b) => a.urgent.days - b.urgent.days);
+
+      const daysEl = document.getElementById("heroDays");
+      const titleEl = document.getElementById("heroTitle");
+      const subEl = document.getElementById("heroSub");
+      const badgeEl = document.getElementById("heroBadge");
+
+      if (!withDates.length) {
+        daysEl.textContent = "D-0";
+        titleEl.textContent = activeItems.length ? "進行中比賽尚未填寫截止日" : "尚無進行中比賽";
+        subEl.textContent = "點右上方「+ 新增」或將比賽切為「進行中」並補填截止日";
+        badgeEl.textContent = activeItems.length ? `${activeItems.length} 場待補日期` : "待排程";
+        return;
       }
-      document.querySelectorAll('.status-pill').forEach(btn => {
-        const on = btn.dataset.statusPill === statusFilter;
-        btn.className = `status-pill px-3 py-1.5 rounded-full shrink-0 transition ${on ? 'bg-[#1EFF00] text-[#0A0A0A] font-bold' : 'bg-[#141414] border border-[#262626] text-neutral-300'}`;
+
+      const top = withDates[0];
+      const d = top.urgent.days;
+      daysEl.textContent = d >= 0 ? `D-${d}` : `已過 ${Math.abs(d)} 天`;
+      titleEl.textContent = top.item.name;
+      subEl.textContent = `${top.urgent.label}：${top.urgent.date} ・ 進行中 ${activeItems.length} 場`;
+      badgeEl.textContent = d <= 3 ? "極急件" : d <= 10 ? "即將截止" : "排程中";
+    }
+
+    function renderPlatformOptions() {
+      const select = document.getElementById("platformFilter");
+      const platforms = Array.from(
+        new Set(state.items.filter((it) => !getMeta(it.id).deleted).map((it) => it.platform || "未分類"))
+      ).sort();
+      const prev = ui.platform;
+      select.innerHTML = `<option value="all">全部來源</option>` +
+        platforms.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+      select.value = platforms.includes(prev) ? prev : "all";
+      ui.platform = select.value;
+    }
+
+    function renderTabs(aliveItems) {
+      const counts = { all: aliveItems.length, active: 0, watching: 0, submitted: 0 };
+      aliveItems.forEach((it) => {
+        const s = getMeta(it.id).status || "watching";
+        if (counts[s] !== undefined) counts[s]++;
+      });
+      const labels = {
+        all: `全部 ${counts.all}`,
+        active: `進行中 ${counts.active}`,
+        watching: `觀望中 ${counts.watching}`,
+        submitted: `已投件 ${counts.submitted}`,
+      };
+      document.querySelectorAll("#statusTabs .tab-btn").forEach((btn) => {
+        const k = btn.dataset.status;
+        btn.textContent = labels[k];
+        btn.classList.toggle("active", ui.status === k);
       });
     }
 
     function render() {
-      renderHero();
-      document.getElementById('filterBar').style.display = currentTab === 'list' ? 'block' : 'none';
-      const setTab = (id, on) => document.getElementById(id).className = `py-2 rounded-full transition ${on ? 'bg-[#F5F5F5] text-[#0A0A0A]' : 'text-neutral-400 hover:text-white'}`;
-      setTab('tabList', currentTab === 'list'); setTab('tabTimeline', currentTab === 'timeline'); setTab('tabArchive', currentTab === 'archive');
+      const aliveItems = state.items.filter((it) => !getMeta(it.id).deleted);
+      document.getElementById("syncMeta").textContent = state.updated_at
+        ? `已同步 ${state.updated_at}（共 ${aliveItems.length} 筆）`
+        : `目前共 ${aliveItems.length} 筆（尚未遠端同步）`;
 
-      const box = document.getElementById('contentArea');
-      if (currentTab === 'timeline') {
-        const act = contests.filter(c => !c.archived && c.status === 'active').sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
-        if (!act.length) { box.innerHTML = '<div class="surface-card p-8 text-center text-xs text-neutral-500">目前沒有進行中的比賽</div>'; return; }
-        box.innerHTML = '<div class="relative pl-5 space-y-3 border-l-2 border-[#262626] ml-2">' + act.map(c => `
-          <div class="relative"><span class="absolute -left-[25px] top-4 w-3 h-3 rounded-full bg-[#1EFF00] ring-4 ring-[#0A0A0A]"></span>
-            <div class="surface-card p-4">
-              <div class="flex items-center justify-between mb-1"><span class="mono text-xs font-bold text-[#1EFF00]">${escapeHtml(c.deadline || '未標明')}</span>${renderDeadlinePill(c.deadline)}</div>
-              <p class="font-bold text-sm text-white">${escapeHtml(c.name)}</p>
-              <div class="flex items-center justify-between mt-2.5"><span class="text-[11px] text-neutral-500">${escapeHtml(c.platform || '')}</span>
-              ${c.deadline ? `<button data-action="ics" data-id="${escapeHtml(c.id)}" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#1EFF00]/15 text-[#1EFF00] border border-[#1EFF00]/30 font-semibold">↓ .ics</button>` : ''}</div>
-            </div>
-          </div>`).join('') + '</div>';
+      renderHero();
+      renderPlatformOptions();
+      renderTabs(aliveItems);
+
+      let list = aliveItems.filter((it) => {
+        const m = getMeta(it.id);
+        if (ui.status !== "all" && m.status !== ui.status) return false;
+        if (ui.platform !== "all" && (it.platform || "未分類") !== ui.platform) return false;
+        if (ui.missingDeadlineOnly && getEffectiveDeadline(it)) return false;
+        if (ui.search) {
+          const hay = `${it.name} ${it.platform} ${(it.tags || []).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
+          if (!hay.includes(ui.search.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        const ma = getMeta(a.id);
+        const mb = getMeta(b.id);
+        if (ui.sort === "rating") return (mb.rating || 0) - (ma.rating || 0);
+        if (ui.sort === "progress") return calcProgress(mb).pct - calcProgress(ma).pct;
+        if (ui.sort === "title") return (a.name || "").localeCompare(b.name || "", "zh-TW");
+        // deadline
+        const ua = getMostUrgentDeadline(a);
+        const ub = getMostUrgentDeadline(b);
+        if (!ua && !ub) return 0;
+        if (!ua) return 1;
+        if (!ub) return -1;
+        return ua.days - ub.days;
+      });
+
+      const listEl = document.getElementById("cardList");
+      if (!list.length) {
+        listEl.innerHTML = `<div class="empty">目前沒有符合篩選條件的比賽</div>`;
         return;
       }
 
-      let list = contests.filter(c => currentTab === 'archive' ? !!c.archived : !c.archived);
-      if (currentTab === 'list') {
-        if (statusFilter === 'active') list = list.filter(c => c.status === 'active');
-        else if (statusFilter === 'submitted') list = list.filter(c => c.status === 'submitted');
-        else if (statusFilter === 'considering') list = list.filter(c => c.status === 'considering');
-        else if (statusFilter === 'new') list = list.filter(c => c.isNew && c.status === 'considering' && !(c.complexity > 0) && !c.read);
-        if (document.getElementById('filterOpen').checked) list = list.filter(c => c.eligibility !== 'student');
-        if (document.getElementById('filterFree').checked) list = list.filter(c => c.feeType === 'free');
-        const pf = document.getElementById('platformFilter').value;
-        if (pf !== 'all') list = list.filter(c => (c.platform || '獎金獵人') === pf);
-      }
+      listEl.innerHTML = list.map((it) => {
+        const m = getMeta(it.id);
+        const expanded = !!ui.expanded[it.id] || m.status === "active";
+        const effectiveDeadline = getEffectiveDeadline(it);
+        const urgent = getMostUrgentDeadline(it);
+        const prog = calcProgress(m);
 
-      const ord = { active: 0, submitted: 1, considering: 2 };
-      list.sort((a, b) => (ord[a.status] ?? 9) - (ord[b.status] ?? 9) || (a.deadline || '9999').localeCompare(b.deadline || '9999'));
-      if (!list.length) { box.innerHTML = '<div class="surface-card p-8 text-center text-xs text-neutral-500">沒有符合條件的比賽</div>'; return; }
-
-      box.innerHTML = list.map(c => {
-        const exp = c.status === 'active' || expandedIds.has(c.id);
-        const tone = c.status === 'active' ? 'card-active' : c.status === 'submitted' ? 'card-submitted' : c.isNew ? 'card-new' : '';
-        if (!exp) {
-          return `<article data-action="toggle" data-id="${escapeHtml(c.id)}" class="surface-card ${tone} px-3.5 py-3 flex items-center justify-between gap-2 cursor-pointer">
-            <div class="min-w-0 flex-1"><p class="text-sm font-medium truncate text-neutral-100">${escapeHtml(c.name)}</p><p class="text-[11px] text-neutral-500 mt-0.5 truncate">${escapeHtml(c.platform || '')} · ${escapeHtml(c.prize || '依簡章公告')}</p></div>
-            <div class="flex items-center gap-2 shrink-0">${renderDeadlinePill(c.deadline)}<span class="text-neutral-600 text-xs">▾</span></div></article>`;
+        let countdownBadge = `<span class="badge">未標明截止日</span>`;
+        if (urgent) {
+          const cls = urgent.days < 0 || urgent.days <= 3
+            ? "badge-danger"
+            : urgent.days <= 10 ? "badge-warn" : "badge-neon";
+          const txt = urgent.days >= 0 ? `${urgent.label} D-${urgent.days}` : `已截止 ${Math.abs(urgent.days)} 天`;
+          countdownBadge = `<span class="badge ${cls}">${txt}</span>`;
         }
-        const ms = (c.status === 'active' && c.deadline) ? `<div class="grid grid-cols-3 gap-1.5 mt-3 pt-3 border-t border-[#262626] text-[10px]">
-          <div class="bg-[#0F0F0F] border border-[#222] rounded-lg p-2"><p class="text-neutral-500">開題</p><p class="mono font-bold mt-0.5">${shiftDate(c.deadline, -14).slice(5)}</p></div>
-          <div class="bg-[#0F0F0F] border border-[#222] rounded-lg p-2"><p class="text-neutral-500">初稿</p><p class="mono font-bold mt-0.5">${shiftDate(c.deadline, -7).slice(5)}</p></div>
-          <div class="bg-[#0F0F0F] border border-[#222] rounded-lg p-2"><p class="text-[#1EFF00]">投件</p><p class="mono font-bold text-[#1EFF00] mt-0.5">${shiftDate(c.deadline, -1).slice(5)}</p></div></div>` : '';
-        return `<article class="surface-card ${tone} p-4 space-y-2">
-          <div class="flex items-start justify-between gap-2"><div class="min-w-0">
-            <div class="flex items-center gap-1.5 mb-1"><span class="text-[10px] px-1.5 py-0.5 rounded bg-[#222] text-neutral-300">${escapeHtml(c.platform || '')}</span>${renderDeadlinePill(c.deadline)}</div>
-            <a href="${escapeHtml(c.url || '#')}" target="_blank" rel="noopener" class="font-bold text-sm text-white hover:text-[#1EFF00] block">${escapeHtml(c.name)}</a>
-            <p class="text-[11px] text-neutral-400 mt-1 mono">截止：${escapeHtml(c.deadline || '未標明')} · ${escapeHtml(c.prize || '依簡章公告')}</p>
-          </div>${c.status !== 'active' ? `<button data-action="toggle" data-id="${escapeHtml(c.id)}" class="text-xs text-neutral-500">▴</button>` : ''}</div>
-          ${ms}
-          <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-[#222]">
-            ${c.status === 'active' && c.deadline ? `<button data-action="ics" data-id="${escapeHtml(c.id)}" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#1EFF00]/15 text-[#1EFF00] border border-[#1EFF00]/30 font-semibold">↓ .ics</button>` : ''}
-            <select data-action="status" data-id="${escapeHtml(c.id)}" class="bg-[#0A0A0A] border border-[#333] rounded-lg px-2 py-1 text-[11px] text-neutral-200 outline-none">
-              <option value="considering" ${c.status === 'considering' ? 'selected' : ''}>觀望中</option>
-              <option value="active" ${c.status === 'active' ? 'selected' : ''}>進行中</option>
-              <option value="submitted" ${c.status === 'submitted' ? 'selected' : ''}>已投件</option>
-            </select>
-            <button data-action="delete" data-id="${escapeHtml(c.id)}" class="text-[11px] px-2 py-1 rounded-lg border border-red-900/60 text-red-400">刪</button>
-          </div></article>`;
-      }).join('');
+
+        const starsHtml = [1, 2, 3, 4, 5].map((n) => `
+          <button type="button" class="star-btn ${m.rating >= n ? "filled" : ""}" data-action="rate" data-id="${it.id}" data-val="${n}" title="評分 ${n} 顆星">★</button>
+        `).join("");
+
+        const checklistHtml = (m.checklist || []).map((c) => `
+          <div class="check-row">
+            <input type="checkbox" ${c.done ? "checked" : ""} data-action="toggle-task" data-id="${it.id}" data-task="${c.id}" />
+            <span class="check-text ${c.done ? "done" : ""}">${escapeHtml(c.text)}</span>
+            <input class="input check-spec" type="text" value="${escapeHtml(c.spec || "")}" placeholder="規格 (例: PDF A3)" data-action="spec-task" data-id="${it.id}" data-task="${c.id}" />
+            <button type="button" class="btn btn-sm btn-danger" data-action="del-task" data-id="${it.id}" data-task="${c.id}">✕</button>
+          </div>
+        `).join("");
+
+        const templateButtons = Object.keys(CHECKLIST_TEMPLATES).map((name) => `
+          <button type="button" class="btn btn-sm" data-action="apply-template" data-id="${it.id}" data-tpl="${escapeHtml(name)}">+ ${escapeHtml(name)}</button>
+        `).join("");
+
+        return `
+          <article class="card ${m.status === "active" ? "is-active-contest" : ""}" data-id="${it.id}">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge">${escapeHtml(it.platform || "未分類")}</span>
+                ${countdownBadge}
+              </div>
+              <button type="button" class="toggle-btn" data-action="toggle-expand" data-id="${it.id}" title="展開/收合">
+                ${expanded ? "▲" : "▼"}
+              </button>
+            </div>
+
+            <div class="card-title-row">
+              <h2 class="card-title">
+                ${it.url
+                  ? `<a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.name)}</a>`
+                  : escapeHtml(it.name)}
+              </h2>
+              <div class="rating-wrap">
+                <span>重要度 / 難易度</span>
+                <div class="stars">${starsHtml}</div>
+              </div>
+            </div>
+
+            <div class="meta-line">
+              <span>最終截止：${effectiveDeadline || "待補日期"}</span>
+              ${m.internalDeadline ? `<span>・ 內部定稿：${escapeHtml(m.internalDeadline)}</span>` : ""}
+              <span>・ ${escapeHtml(it.prize || "依簡章公告")}</span>
+            </div>
+
+            ${(m.status === "active" || prog.total > 0) ? `
+              <div class="progress-box">
+                <div class="progress-head">
+                  <span>準備進度 <span class="progress-pct">${prog.pct}%</span> (${prog.done}/${prog.total})</span>
+                  ${prog.total > 0 && prog.done === prog.total && m.status !== "submitted"
+                    ? `<button type="button" class="btn btn-sm btn-neon" data-action="mark-submitted" data-id="${it.id}">全部完成，切為已投件</button>`
+                    : ""}
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${prog.pct}%"></div>
+                </div>
+              </div>
+            ` : ""}
+
+            ${expanded ? `
+              <div class="card-details">
+                <div class="date-grid">
+                  <div class="field-group">
+                    <label>最終截止日（可手動補填／覆蓋）</label>
+                    <input class="input" type="date" value="${escapeHtml(effectiveDeadline)}" data-action="set-deadline" data-id="${it.id}" />
+                  </div>
+                  <div class="field-group">
+                    <label>內部定稿 / 初審日（提醒用）</label>
+                    <input class="input" type="date" value="${escapeHtml(m.internalDeadline || "")}" data-action="set-internal" data-id="${it.id}" />
+                  </div>
+                </div>
+
+                <div>
+                  <div class="checklist-header">
+                    <strong style="font-size:13px;">繳交項目清單</strong>
+                    <div class="template-row">${templateButtons}</div>
+                  </div>
+                  <div class="checklist-items">${checklistHtml || `<div style="font-size:12px;color:var(--muted);">尚未建立繳交項目，可點上方範本一鍵帶入或下方自行新增。</div>`}</div>
+                  <div class="add-task-row">
+                    <input class="input" style="flex:1;min-width:160px;" id="new-task-${it.id}" placeholder="新增項目，例：繳交報名表 / 模型製作" />
+                    <input class="input" style="width:150px;" id="new-spec-${it.id}" placeholder="規格 (選填)" />
+                    <button type="button" class="btn btn-sm btn-neon" data-action="add-task" data-id="${it.id}">+ 新增項目</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label>備註</label>
+                  <textarea class="textarea" rows="2" placeholder="記錄簡章重點、聯絡窗口或檔案連結..." data-action="set-notes" data-id="${it.id}">${escapeHtml(m.notes || "")}</textarea>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="card-footer">
+              <div class="footer-left">
+                ${(it.tags || []).map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("")}
+              </div>
+              <div class="footer-right">
+                <select class="select" data-action="set-status" data-id="${it.id}">
+                  <option value="watching" ${m.status === "watching" ? "selected" : ""}>觀望中</option>
+                  <option value="active" ${m.status === "active" ? "selected" : ""}>進行中</option>
+                  <option value="submitted" ${m.status === "submitted" ? "selected" : ""}>已投件</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-danger" data-action="delete" data-id="${it.id}">刪</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    document.getElementById('contentArea').addEventListener('click', (e) => {
-      const t = e.target.closest('[data-action]'); if (!t) return;
-      const { action, id } = t.dataset, item = contests.find(c => c.id === id); if (!item) return;
-      if (action === 'toggle') { expandedIds.has(id) ? expandedIds.delete(id) : expandedIds.add(id); item.read = true; item.isNew = false; saveAll(); render(); }
-      else if (action === 'ics') downloadICS(item);
-      else if (action === 'delete') { deletedIds.add(id); contests = contests.filter(c => c.id !== id); saveAll(); render(); }
-    });
-    document.getElementById('contentArea').addEventListener('change', (e) => {
-      const t = e.target.closest('[data-action="status"]'); if (!t) return;
-      const item = contests.find(c => c.id === t.dataset.id); if (!item) return;
-      item.status = t.value; item.isNew = false; saveAll(); render();
-    });
-    document.querySelectorAll('.status-pill').forEach(b => b.addEventListener('click', () => { statusFilter = b.dataset.statusPill; render(); }));
-    document.getElementById('tabList').addEventListener('click', () => { currentTab = 'list'; render(); });
-    document.getElementById('tabTimeline').addEventListener('click', () => { currentTab = 'timeline'; render(); });
-    document.getElementById('tabArchive').addEventListener('click', () => { currentTab = 'archive'; render(); });
-    document.getElementById('syncBtn').addEventListener('click', () => fetchLatest(true));
-    document.getElementById('filterOpen').addEventListener('change', render);
-    document.getElementById('filterFree').addEventListener('change', render);
-    document.getElementById('platformFilter').addEventListener('change', render);
+    // Event delegation for card actions
+    document.getElementById("cardList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const { action, id, val, task, tpl } = btn.dataset;
+      const m = getMeta(id);
 
-    document.getElementById('addBtn').addEventListener('click', () => {
-      const name = prompt('比賽名稱'); if (!name) return;
-      const deadline = prompt('截止日（YYYY-MM-DD，可留空）', '') || '';
-      const url = prompt('比賽網址（可留空）', '') || '';
-      contests.unshift({ id: 'manual-' + Date.now(), name, platform: '手動新增', url, deadline, deadlineManual: !!deadline, prize: '依簡章公告', feeType: 'unknown', feeNote: '待確認', eligibility: 'open', tags: [], complexity: 0, status: 'active', read: true, archived: false, isNew: false, notes: '手動建立' });
-      saveAll(); render();
+      if (action === "toggle-expand") {
+        ui.expanded[id] = !ui.expanded[id];
+        render();
+      } else if (action === "rate") {
+        const n = Number(val);
+        m.rating = m.rating === n ? 0 : n;
+        saveState();
+        render();
+      } else if (action === "apply-template") {
+        const preset = CHECKLIST_TEMPLATES[tpl] || [];
+        const existingTexts = new Set((m.checklist || []).map((c) => c.text));
+        m.checklist = m.checklist || [];
+        preset.forEach((p) => {
+          if (!existingTexts.has(p.text)) {
+            m.checklist.push({ id: uid(), text: p.text, spec: p.spec, done: false });
+          }
+        });
+        saveState();
+        render();
+        showToast(`已套用「${tpl}」範本`);
+      } else if (action === "add-task") {
+        const textEl = document.getElementById(`new-task-${id}`);
+        const specEl = document.getElementById(`new-spec-${id}`);
+        const text = (textEl?.value || "").trim();
+        if (!text) return;
+        m.checklist = m.checklist || [];
+        m.checklist.push({ id: uid(), text, spec: (specEl?.value || "").trim(), done: false });
+        saveState();
+        render();
+      } else if (action === "del-task") {
+        m.checklist = (m.checklist || []).filter((c) => c.id !== task);
+        saveState();
+        render();
+      } else if (action === "mark-submitted") {
+        m.status = "submitted";
+        saveState();
+        render();
+        showToast("已切為「已投件」");
+      } else if (action === "delete") {
+        if (!confirm("確定要從清單移除這場比賽嗎？（之後同步仍可合併匯入）")) return;
+        m.deleted = true;
+        saveState();
+        render();
+        showToast("已移除比賽");
+      }
     });
 
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const stamp = todayStr(); localStorage.setItem(BACKUP_KEY, stamp); document.getElementById('lastBackup').textContent = '上次備份：' + stamp;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ contests, deletedIds: Array.from(deletedIds) }, null, 2)], { type: 'application/json' }));
-      a.download = `studio-os-backup-${stamp}.json`; a.click();
+    document.getElementById("cardList").addEventListener("change", (e) => {
+      const el = e.target.closest("[data-action]");
+      if (!el) return;
+      const { action, id, task } = el.dataset;
+      const m = getMeta(id);
+
+      if (action === "set-status") {
+        m.status = el.value;
+        if (m.status === "active") ui.expanded[id] = true;
+        saveState();
+        render();
+      } else if (action === "set-deadline") {
+        m.deadlineOverride = el.value;
+        saveState();
+        render();
+      } else if (action === "set-internal") {
+        m.internalDeadline = el.value;
+        saveState();
+        render();
+      } else if (action === "toggle-task") {
+        const found = (m.checklist || []).find((c) => c.id === task);
+        if (found) found.done = el.checked;
+        saveState();
+        render();
+      } else if (action === "spec-task") {
+        const found = (m.checklist || []).find((c) => c.id === task);
+        if (found) found.spec = el.value.trim();
+        saveState();
+      } else if (action === "set-notes") {
+        m.notes = el.value;
+        saveState();
+      }
     });
 
-    document.getElementById('importInput').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
+    // Global controls
+    document.getElementById("statusTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      ui.status = btn.dataset.status;
+      render();
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      ui.search = e.target.value;
+      render();
+    });
+    document.getElementById("platformFilter").addEventListener("change", (e) => {
+      ui.platform = e.target.value;
+      render();
+    });
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      ui.sort = e.target.value;
+      render();
+    });
+    document.getElementById("missingDeadlineOnly").addEventListener("change", (e) => {
+      ui.missingDeadlineOnly = e.target.checked;
+      render();
+    });
+
+    document.getElementById("syncBtn").addEventListener("click", syncFromJson);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `studio-os-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("backupStatus").textContent = `已匯出備份 (${new Date().toLocaleTimeString("zh-TW", { hour12: false })})`;
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+    document.getElementById("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        if (Array.isArray(parsed.contests)) contests = parsed.contests;
-        if (Array.isArray(parsed.deletedIds)) deletedIds = new Set(parsed.deletedIds);
-        applyLifecycle(); saveAll(); render(); alert('備份已匯入！');
-      } catch { alert('備份檔格式不正確'); }
+        const items = Array.isArray(parsed) ? parsed : (parsed.items || []);
+        const added = mergeIncomingItems(items, parsed.updated_at || state.updated_at);
+        if (parsed.meta && typeof parsed.meta === "object") {
+          for (const [id, m] of Object.entries(parsed.meta)) {
+            state.meta[id] = { ...getMeta(id), ...m };
+          }
+          saveState();
+        }
+        render();
+        showToast(`匯入合併完成：新增 ${added} 筆`);
+      } catch (err) {
+        showToast(`匯入失敗：${err.message}`);
+      } finally {
+        e.target.value = "";
+      }
     });
 
-    loadAll(); render(); fetchLatest(false);
+    // Add modal
+    const addModal = document.getElementById("addModal");
+    document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
+    document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
+    addModal.addEventListener("click", (e) => { if (e.target === addModal) addModal.classList.remove("open"); });
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const id = uid();
+      const item = {
+        id,
+        name: String(fd.get("name") || "").trim(),
+        platform: String(fd.get("platform") || "手動新增").trim(),
+        region: "TW",
+        url: String(fd.get("url") || "").trim(),
+        deadline: String(fd.get("deadline") || "").trim(),
+        prize: String(fd.get("prize") || "依簡章公告").trim(),
+        tags: ["手動新增"],
+      };
+      state.items.unshift(item);
+      state.meta[id] = {
+        status: "active",
+        rating: 0,
+        deadlineOverride: item.deadline,
+        internalDeadline: String(fd.get("internalDeadline") || "").trim(),
+        notes: "",
+        checklist: [],
+        deleted: false,
+      };
+      ui.expanded[id] = true;
+      saveState();
+      e.target.reset();
+      addModal.classList.remove("open");
+      render();
+      showToast("已新增並設為進行中");
+    });
+
+    // Init
+    loadState();
+    render();
+    if (!state.items.length) syncFromJson();
   </script>
 </body>
 </html>
