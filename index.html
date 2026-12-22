@@ -1054,7 +1054,7 @@
       } else {
         if (m.internalDeadline) candidates.push({ date: m.internalDeadline, label: "內部定稿", days: calcDaysLeft(m.internalDeadline) });
         const finalD = getEffectiveDeadline(item);
-        if (finalD) candidates.push({ date: finalD, label: "最終截止", days: calcDaysLeft(finalD) });
+        if (finalD) return { date: finalD, label: "最終截止", days: calcDaysLeft(finalD) };
       }
 
       if (!candidates.length) return null;
@@ -1333,7 +1333,7 @@
               <span class="badge">${escapeHtml(regionLabel)}</span>
               ${countdownBadge}
               ${awardBadge}
-              ${wfProg.total > 0 ? `<span class="badge">工序 ${wfProg.done}/${wfProg.total}</span>` : ""}
+              ${(stage === "active" && wfProg.total > 0) ? `<span class="badge">工序 ${wfProg.done}/${wfProg.total}</span>` : ""}
             </div>
             <button type="button" class="toggle-btn" data-action="toggle-expand" data-id="${it.id}" title="展開/收合">
               ${expanded ? "▲" : "▼"}
@@ -1360,7 +1360,7 @@
             ${m.finalResultDate ? `<span>・ 最終結果：${escapeHtml(m.finalResultDate)}</span>` : ""}
           </div>
 
-          ${(stage === "active" || delProg.total > 0) ? `
+          ${stage === "active" ? `
             <div class="progress-box">
               <div class="progress-head">
                 <span>官方交件進度 <span class="progress-pct">${delProg.pct}%</span> (${delProg.done}/${delProg.total})${wfProg.total > 0 ? ` <span class="progress-sub">・ 內部工序 ${wfProg.done}/${wfProg.total}</span>` : ""}</span>
