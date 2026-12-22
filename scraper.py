@@ -11,7 +11,6 @@ HEADERS = {
 }
 
 RSS_SOURCES = [
-    # 國際設計競賽與徵件
     ("Dezeen Awards", "國際賽事", "https://www.dezeen.com/awards/feed/"),
     ("Designboom", "國際賽事", "https://www.designboom.com/design/feed/"),
     ("Yanko Design", "國際賽事", "https://www.yankodesign.com/feed/"),
@@ -26,9 +25,7 @@ def normalize_title(title: str) -> str:
     return re.sub(r"[\s\W_]+", "", (title or "").lower())
 
 def fetch_bhuntr() -> list[dict]:
-    """抓取獎金獵人最新競賽列表"""
     items = []
-    # 嘗試獎金獵人公開 API（若改版則自動退回解析網頁）
     api_url = "https://bhuntr.com/tw/competitions"
     try:
         resp = requests.get(api_url, headers=HEADERS, timeout=20)
@@ -49,7 +46,6 @@ def fetch_bhuntr() -> list[dict]:
             if not title or len(title) < 4:
                 continue
 
-            # 簡單嘗試從文字中抓截止日期 (YYYY-MM-DD 或 YYYY/MM/DD)
             m = re.search(r"(202\d)[/-](\d{1,2})[/-](\d{1,2})", title)
             deadline = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
 
@@ -126,4 +122,13 @@ def main():
 
     clean_items.sort(key=lambda x: (x["deadline"] == "", x["deadline"] or "9999-12-31"))
     output = {
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "count": len(clean_items),
+        "items": clean_items,
+    }
+    with open("competitions.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"完成！共輸出 {len(clean_items)} 筆比賽。")
+
+if __name__ == "__main__":
+    main()
