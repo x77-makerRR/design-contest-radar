@@ -37,7 +37,6 @@ def parse_deadline(raw) -> str:
 
 
 def find_contest_rows(obj):
-    """遞迴自動找出包含比賽資料的 list（不管包在幾層 dict 裡）"""
     if isinstance(obj, list) and obj and isinstance(obj[0], dict):
         keys = set(obj[0].keys())
         if keys & {"title", "name", "contestName", "alias", "slug", "id"}:
@@ -110,3 +109,80 @@ def fetch_bhuntr() -> list[dict]:
                 "feeNote": "依簡章",
                 "eligibility": "open",
                 "tags": ["獎金獵人"],
+                "notes": "",
+            })
+
+        print(f"[獎金獵人 API] status={resp.status_code}, rows={len(rows)}, items={len(items)}")
+        if not items:
+            print("[DEBUG sample]", str(payload)[:500])
+    except Exception as e:
+        print(f"[SKIP] 獎金獵人 API 失敗: {e}")
+    return items
+
+
+def fetch_all_rss() -> list[dict]:
+    items = []
+    for name, platform, url in RSS_SOURCES:
+        try:
+            resp = requests.get(
+                url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=20
+            )
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.text)
+            entries = getattr(feed, "entries", [])[:20]
+            print(f"[{name}] status={resp.status_code}, entries={len(entries)}")
+            for entry in entries:
+                title = (getattr(entry, "title", "") or "").strip()
+                link = (getattr(entry, "link", "") or "").strip()
+                summary = (getattr(entry, "summary", "") or "").strip()
+                if not title or not link:
+                    continue
+                if not any(k.lower() in f"{title} {summary}".lower() for k in KEYWORDS):
+                    continue
+                uid = hashlib.md5(link.encode("utf-8")).hexdigest()[:10]
+                items.append({
+                    "id": f"rss-{uid}",
+                    "name": title,
+                    "platform": platform,
+                    "region": "INTL",
+                    "url": link,
+                    "deadline": "",
+                    "prize": "依簡章公告",
+                    "feeType": "unknown",
+                    "feeNote": "依簡章",
+                    "eligibility": "open",
+                    "tags": [name],
+                    "notes": re.sub(r"<[^>]+>", "", summary)[:150],
+                })
+        except Exception as e:
+            print(f"[SKIP] {name} 失敗: {e}")
+    return items
+
+
+def main():
+    all_items = []
+    all_items.extend(fetch_bhuntr())
+    all_items.extend(fetch_all_rss())
+
+    seen = set()
+    clean_items = []
+    for item in all_items:
+        key = f"{normalize_title(item['name'])}_{item['deadline']}"
+        if not key.strip("_") or key in seen:
+            continue
+        seen.add(key)
+        clean_items.append(item)
+
+    clean_items.sort(key=lambda x: (x["deadline"] == "", x["deadline"] or "9999-12-31"))
+    output = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "count": len(clean_items),
+        "items": clean_items,
+    }
+    with open("competitions.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"完成！共輸出 {len(clean_items)} 筆比賽。")
+
+
+if __name__ == "__main__":
+    main()
