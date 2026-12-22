@@ -17,6 +17,8 @@
       --warn: #ffb020;
       --danger: #ff4d4f;
       --star: #facc15;
+      --gold: #fbbf24;
+      --gold-dim: rgba(251, 191, 36, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -261,7 +263,8 @@
     }
     .card:hover { border-color: #3d444d; }
     .card.is-active-contest { border-color: rgba(30, 255, 0, 0.35); }
-    .card.is-expired { opacity: 0.65; }
+    .card.is-awarded { border-color: rgba(251, 191, 36, 0.5); }
+    .card.is-expired { opacity: 0.72; }
 
     .card-top {
       display: flex;
@@ -289,6 +292,11 @@
       background: var(--neon-dim);
       color: var(--neon);
       border-color: rgba(30, 255, 0, 0.35);
+    }
+    .badge-gold {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.45);
     }
     .badge-warn {
       background: rgba(255, 176, 32, 0.14);
@@ -366,6 +374,18 @@
       font-size: 13px;
       color: var(--muted);
     }
+    .prize-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
 
     /* Progress Bar */
     .progress-box {
@@ -400,6 +420,21 @@
       transition: width 0.2s ease;
     }
 
+    /* Result Tracker Box (Submitted) */
+    .result-box {
+      padding: 12px 14px;
+      background: rgba(251, 191, 36, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .result-box-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
     /* Expanded Details */
     .card-details {
       margin-top: 14px;
@@ -410,7 +445,7 @@
     }
     .date-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px;
     }
     .field-group {
@@ -575,7 +610,7 @@
     <!-- Hero Next Deadline -->
     <section class="hero" id="heroBox">
       <div>
-        <div class="hero-label">最近截止倒數 // NEXT DEADLINE</div>
+        <div class="hero-label">最近重要日期倒數 // NEXT MILESTONE</div>
         <div class="hero-days" id="heroDays">D-0</div>
         <div class="hero-title" id="heroTitle">尚無進行中比賽</div>
         <div class="hero-sub" id="heroSub">點右上方「+ 新增」或將比賽切為「進行中」</div>
@@ -604,7 +639,7 @@
 
     <!-- Filters -->
     <div class="filter-bar">
-      <input class="input search-input" id="searchInput" type="search" placeholder="搜尋比賽名稱、網站來源、標籤或備註..." />
+      <input class="input search-input" id="searchInput" type="search" placeholder="搜尋比賽名稱、獎項、網站來源或備註..." />
       <select class="select" id="regionFilter">
         <option value="all">全部類型</option>
         <option value="國內賽事">國內賽事</option>
@@ -653,21 +688,23 @@
       </div>
       <div class="date-grid">
         <div class="field-group">
+          <label>首獎獎金</label>
+          <input class="input" name="prize" placeholder="例：NT$ 50,000" />
+        </div>
+        <div class="field-group">
           <label>最終截止日</label>
           <input class="input" type="date" name="deadline" />
         </div>
+      </div>
+      <div class="date-grid">
         <div class="field-group">
           <label>內部定稿 / 初審日</label>
           <input class="input" type="date" name="internalDeadline" />
         </div>
-      </div>
-      <div class="field-group">
-        <label>獎金 / 說明</label>
-        <input class="input" name="prize" placeholder="依簡章公告" />
-      </div>
-      <div class="field-group">
-        <label>官方網址</label>
-        <input class="input" name="url" placeholder="https://..." />
+        <div class="field-group">
+          <label>官方網址</label>
+          <input class="input" name="url" placeholder="https://..." />
+        </div>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn" id="closeAddBtn">取消</button>
@@ -706,6 +743,13 @@
         { text: "材質燈光渲染", spec: "PNG / EXR" },
         { text: "後製精修與輸出", spec: "JPG / 16:9 或 9:16" },
       ],
+    };
+
+    const AWARD_LABELS = {
+      pending: "等待公布",
+      shortlisted: "入圍",
+      won: "得獎",
+      not_won: "未得獎",
     };
 
     let state = {
@@ -777,14 +821,31 @@
         state.meta[id] = {
           status: "watching",
           rating: 0,
+          prizeOverride: "",
           deadlineOverride: "",
           internalDeadline: "",
+          prelimResultDate: "",
+          finalResultDate: "",
+          awardStatus: "pending",
+          awardName: "",
           notes: "",
           checklist: [],
           deleted: false,
         };
       }
-      return state.meta[id];
+      // 相容舊版資料補預設鍵
+      const m = state.meta[id];
+      if (m.prizeOverride === undefined) m.prizeOverride = "";
+      if (m.prelimResultDate === undefined) m.prelimResultDate = "";
+      if (m.finalResultDate === undefined) m.finalResultDate = "";
+      if (!m.awardStatus) m.awardStatus = "pending";
+      if (m.awardName === undefined) m.awardName = "";
+      return m;
+    }
+
+    function getEffectivePrize(item) {
+      const m = getMeta(item.id);
+      return (m.prizeOverride || item.prize || "依簡章公告").trim();
     }
 
     function getEffectiveDeadline(item) {
@@ -802,11 +863,18 @@
 
     function getMostUrgentDeadline(item) {
       const m = getMeta(item.id);
-      const finalD = getEffectiveDeadline(item);
-      const innerD = (m.internalDeadline || "").trim();
       const candidates = [];
-      if (innerD) candidates.push({ date: innerD, label: "內部定稿" });
-      if (finalD) candidates.push({ date: finalD, label: "最終截止" });
+      if (m.status === "submitted") {
+        if (m.prelimResultDate) candidates.push({ date: m.prelimResultDate, label: "初選放榜" });
+        if (m.finalResultDate) candidates.push({ date: m.finalResultDate, label: "最終放榜" });
+        if (!candidates.length && getEffectiveDeadline(item)) {
+          candidates.push({ date: getEffectiveDeadline(item), label: "已投件" });
+        }
+      } else {
+        if (m.internalDeadline) candidates.push({ date: m.internalDeadline, label: "內部定稿" });
+        const finalD = getEffectiveDeadline(item);
+        if (finalD) candidates.push({ date: finalD, label: "最終截止" });
+      }
       if (!candidates.length) return null;
       candidates.sort((a, b) => a.date.localeCompare(b.date));
       const days = calcDaysLeft(candidates[0].date);
@@ -814,7 +882,15 @@
     }
 
     function getUrgencyBucket(item) {
+      const m = getMeta(item.id);
       const u = getMostUrgentDeadline(item);
+      if (m.status === "submitted") {
+        if (!u || u.days === null) return "none";
+        if (u.days < 0) return "expired";
+        if (u.days <= 7) return "urgent";
+        if (u.days <= 30) return "soon";
+        return "later";
+      }
       if (!u || u.days === null) return "none";
       if (u.days < 0) return "expired";
       if (u.days <= 7) return "urgent";
@@ -890,14 +966,14 @@
     }
 
     function renderHero() {
-      const activeItems = state.items.filter((it) => {
+      const trackedItems = state.items.filter((it) => {
         const m = getMeta(it.id);
-        return !m.deleted && m.status === "active";
+        return !m.deleted && (m.status === "active" || m.status === "submitted");
       });
 
-      const withDates = activeItems
+      const withDates = trackedItems
         .map((it) => ({ item: it, urgent: getMostUrgentDeadline(it) }))
-        .filter((x) => x.urgent && x.urgent.days !== null)
+        .filter((x) => x.urgent && x.urgent.days !== null && x.urgent.days >= 0)
         .sort((a, b) => a.urgent.days - b.urgent.days);
 
       const daysEl = document.getElementById("heroDays");
@@ -907,18 +983,18 @@
 
       if (!withDates.length) {
         daysEl.textContent = "D-0";
-        titleEl.textContent = activeItems.length ? "進行中比賽尚未填寫截止日" : "尚無進行中比賽";
-        subEl.textContent = "點右上方「+ 新增」或將比賽切為「進行中」並補填截止日";
-        badgeEl.textContent = activeItems.length ? `${activeItems.length} 場待補日期` : "待排程";
+        titleEl.textContent = trackedItems.length ? "追蹤中比賽尚未填寫近期日期" : "尚無進行中比賽";
+        subEl.textContent = "點右上方「+ 新增」或將比賽切為「進行中／已投件」並填入日期";
+        badgeEl.textContent = trackedItems.length ? `${trackedItems.length} 場待補日期` : "待排程";
         return;
       }
 
       const top = withDates[0];
       const d = top.urgent.days;
-      daysEl.textContent = d >= 0 ? `D-${d}` : `已過 ${Math.abs(d)} 天`;
+      daysEl.textContent = `D-${d}`;
       titleEl.textContent = top.item.name;
-      subEl.textContent = `${top.urgent.label}：${top.urgent.date} ・ 進行中 ${activeItems.length} 場`;
-      badgeEl.textContent = d <= 3 ? "極急件" : d <= 10 ? "即將截止" : "排程中";
+      subEl.textContent = `${top.urgent.label}：${top.urgent.date} ・ 追蹤中 ${trackedItems.length} 場`;
+      badgeEl.textContent = d <= 3 ? "極急件" : d <= 10 ? "即將到來" : "排程中";
     }
 
     function renderTabs(aliveItems) {
@@ -945,6 +1021,7 @@
       const expanded = !!ui.expanded[it.id] || m.status === "active";
       const regionLabel = getRegionLabel(it);
       const sourceTags = getSourceTags(it);
+      const effectivePrize = getEffectivePrize(it);
       const effectiveDeadline = getEffectiveDeadline(it);
       const urgent = getMostUrgentDeadline(it);
       const bucket = getUrgencyBucket(it);
@@ -952,11 +1029,21 @@
 
       let countdownBadge = `<span class="badge">未標明截止日</span>`;
       if (urgent) {
-        const cls = urgent.days < 0 || urgent.days <= 3
+        const cls = urgent.days < 0
           ? "badge-danger"
+          : urgent.days <= 3 ? "badge-danger"
           : urgent.days <= 10 ? "badge-warn" : "badge-neon";
-        const txt = urgent.days >= 0 ? `${urgent.label} D-${urgent.days}` : `已截止 ${Math.abs(urgent.days)} 天`;
+        const txt = urgent.days >= 0
+          ? `${urgent.label} D-${urgent.days}`
+          : (m.status === "submitted" ? `${urgent.label}已過 ${Math.abs(urgent.days)} 天` : `已截止 ${Math.abs(urgent.days)} 天`);
         countdownBadge = `<span class="badge ${cls}">${txt}</span>`;
+      }
+
+      let awardBadge = "";
+      if (m.status === "submitted" && m.awardStatus && m.awardStatus !== "pending") {
+        const label = m.awardName ? `${AWARD_LABELS[m.awardStatus]}：${m.awardName}` : AWARD_LABELS[m.awardStatus];
+        const cls = m.awardStatus === "won" ? "badge-gold" : m.awardStatus === "shortlisted" ? "badge-neon" : "badge";
+        awardBadge = `<span class="badge ${cls}">${escapeHtml(label)}</span>`;
       }
 
       const starsHtml = [1, 2, 3, 4, 5].map((n) => `
@@ -976,12 +1063,15 @@
         <button type="button" class="btn btn-sm" data-action="apply-template" data-id="${it.id}" data-tpl="${escapeHtml(name)}">+ ${escapeHtml(name)}</button>
       `).join("");
 
+      const isAwarded = m.awardStatus === "won";
+
       return `
-        <article class="card ${m.status === "active" ? "is-active-contest" : ""} ${bucket === "expired" ? "is-expired" : ""}" data-id="${it.id}">
+        <article class="card ${m.status === "active" ? "is-active-contest" : ""} ${isAwarded ? "is-awarded" : ""} ${bucket === "expired" && m.status !== "submitted" ? "is-expired" : ""}" data-id="${it.id}">
           <div class="card-top">
             <div class="badges">
               <span class="badge">${escapeHtml(regionLabel)}</span>
               ${countdownBadge}
+              ${awardBadge}
             </div>
             <button type="button" class="toggle-btn" data-action="toggle-expand" data-id="${it.id}" title="展開/收合">
               ${expanded ? "▲" : "▼"}
@@ -1001,9 +1091,10 @@
           </div>
 
           <div class="meta-line">
+            <span class="prize-pill">首獎：${escapeHtml(effectivePrize)}</span>
             <span>最終截止：${effectiveDeadline || "待補日期"}</span>
-            ${m.internalDeadline ? `<span>・ 內部定稿：${escapeHtml(m.internalDeadline)}</span>` : ""}
-            <span>・ ${escapeHtml(it.prize || "依簡章公告")}</span>
+            ${m.prelimResultDate ? `<span>・ 初選放榜：${escapeHtml(m.prelimResultDate)}</span>` : ""}
+            ${m.finalResultDate ? `<span>・ 最終結果：${escapeHtml(m.finalResultDate)}</span>` : ""}
           </div>
 
           ${(m.status === "active" || prog.total > 0) ? `
@@ -1024,6 +1115,10 @@
             <div class="card-details">
               <div class="date-grid">
                 <div class="field-group">
+                  <label>首獎獎金（可手動填寫）</label>
+                  <input class="input" type="text" value="${escapeHtml(m.prizeOverride || "")}" placeholder="${escapeHtml(itemPlaceholderPrize(it))}" data-action="set-prize" data-id="${it.id}" />
+                </div>
+                <div class="field-group">
                   <label>最終截止日（可手動補填／覆蓋）</label>
                   <input class="input" type="date" value="${escapeHtml(effectiveDeadline)}" data-action="set-deadline" data-id="${it.id}" />
                 </div>
@@ -1032,6 +1127,35 @@
                   <input class="input" type="date" value="${escapeHtml(m.internalDeadline || "")}" data-action="set-internal" data-id="${it.id}" />
                 </div>
               </div>
+
+              ${m.status === "submitted" ? `
+                <div class="result-box">
+                  <div class="result-box-title">放榜與得獎紀錄 // RESULTS</div>
+                  <div class="date-grid">
+                    <div class="field-group">
+                      <label>初選結果公布日</label>
+                      <input class="input" type="date" value="${escapeHtml(m.prelimResultDate || "")}" data-action="set-prelim-result" data-id="${it.id}" />
+                    </div>
+                    <div class="field-group">
+                      <label>比賽最終結果日</label>
+                      <input class="input" type="date" value="${escapeHtml(m.finalResultDate || "")}" data-action="set-final-result" data-id="${it.id}" />
+                    </div>
+                    <div class="field-group">
+                      <label>得獎狀態</label>
+                      <select class="select" data-action="set-award-status" data-id="${it.id}">
+                        <option value="pending" ${m.awardStatus === "pending" ? "selected" : ""}>等待公布</option>
+                        <option value="shortlisted" ${m.awardStatus === "shortlisted" ? "selected" : ""}>入圍</option>
+                        <option value="won" ${m.awardStatus === "won" ? "selected" : ""}>得獎</option>
+                        <option value="not_won" ${m.awardStatus === "not_won" ? "selected" : ""}>未得獎</option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label>獲得獎項名稱（選填）</label>
+                      <input class="input" type="text" value="${escapeHtml(m.awardName || "")}" placeholder="例：金獎 / 優選 / 佳作" data-action="set-award-name" data-id="${it.id}" />
+                    </div>
+                  </div>
+                </div>
+              ` : ""}
 
               <div>
                 <div class="checklist-header">
@@ -1070,6 +1194,10 @@
       `;
     }
 
+    function itemPlaceholderPrize(it) {
+      return it.prize && it.prize !== "依簡章公告" ? it.prize : "例：NT$ 50,000";
+    }
+
     function render() {
       const aliveItems = state.items.filter((it) => !getMeta(it.id).deleted);
       document.getElementById("syncMeta").textContent = state.updated_at
@@ -1083,10 +1211,10 @@
         const m = getMeta(it.id);
         if (ui.status !== "all" && m.status !== ui.status) return false;
         if (ui.region !== "all" && getRegionLabel(it) !== ui.region) return false;
-        if (ui.hideExpired && getUrgencyBucket(it) === "expired") return false;
+        if (ui.hideExpired && m.status !== "submitted" && getUrgencyBucket(it) === "expired") return false;
         if (ui.missingDeadlineOnly && getEffectiveDeadline(it)) return false;
         if (ui.search) {
-          const hay = `${it.name} ${getRegionLabel(it)} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
+          const hay = `${it.name} ${getRegionLabel(it)} ${getEffectivePrize(it)} ${m.awardName || ""} ${getSourceTags(it).join(" ")} ${m.notes || ""} ${it.notes || ""}`.toLowerCase();
           if (!hay.includes(ui.search.toLowerCase())) return false;
         }
         return true;
@@ -1098,7 +1226,6 @@
         if (ui.sort === "rating") return (mb.rating || 0) - (ma.rating || 0);
         if (ui.sort === "progress") return calcProgress(mb).pct - calcProgress(ma).pct;
         if (ui.sort === "title") return (a.name || "").localeCompare(b.name || "", "zh-TW");
-        // deadline: upcoming first, then no deadline, then expired
         const ua = getMostUrgentDeadline(a);
         const ub = getMostUrgentDeadline(b);
         const rank = (u) => {
@@ -1128,8 +1255,8 @@
         { key: "urgent", label: "7 天內急件 // 先衝這批" },
         { key: "soon", label: "30 天內 // 排程準備" },
         { key: "later", label: "30 天以上 // 提前卡位" },
-        { key: "none", label: "未標明截止日 // 待補日期" },
-        { key: "expired", label: "已截止 // 封存參考" },
+        { key: "none", label: "未標明日期 // 待補資訊" },
+        { key: "expired", label: "已截止或已放榜 // 封存參考" },
       ];
 
       let html = "";
@@ -1184,9 +1311,10 @@
         render();
       } else if (action === "mark-submitted") {
         m.status = "submitted";
+        ui.expanded[id] = true;
         saveState();
         render();
-        showToast("已切為「已投件」");
+        showToast("已切為「已投件」，可填寫放榜日期");
       } else if (action === "delete") {
         if (!confirm("確定要從清單移除這場比賽嗎？（之後同步仍可合併匯入）")) return;
         m.deleted = true;
@@ -1204,7 +1332,11 @@
 
       if (action === "set-status") {
         m.status = el.value;
-        if (m.status === "active") ui.expanded[id] = true;
+        if (m.status === "active" || m.status === "submitted") ui.expanded[id] = true;
+        saveState();
+        render();
+      } else if (action === "set-prize") {
+        m.prizeOverride = el.value.trim();
         saveState();
         render();
       } else if (action === "set-deadline") {
@@ -1213,6 +1345,22 @@
         render();
       } else if (action === "set-internal") {
         m.internalDeadline = el.value;
+        saveState();
+        render();
+      } else if (action === "set-prelim-result") {
+        m.prelimResultDate = el.value;
+        saveState();
+        render();
+      } else if (action === "set-final-result") {
+        m.finalResultDate = el.value;
+        saveState();
+        render();
+      } else if (action === "set-award-status") {
+        m.awardStatus = el.value;
+        saveState();
+        render();
+      } else if (action === "set-award-name") {
+        m.awardName = el.value.trim();
         saveState();
         render();
       } else if (action === "toggle-task") {
@@ -1308,6 +1456,7 @@
       const id = uid();
       const regionType = String(fd.get("regionType") || "國內賽事");
       const sourceTag = String(fd.get("sourceTag") || "手動新增").trim() || "手動新增";
+      const prizeVal = String(fd.get("prize") || "").trim();
       const item = {
         id,
         name: String(fd.get("name") || "").trim(),
@@ -1315,15 +1464,20 @@
         region: regionType === "國際賽事" ? "INTL" : "TW",
         url: String(fd.get("url") || "").trim(),
         deadline: String(fd.get("deadline") || "").trim(),
-        prize: String(fd.get("prize") || "依簡章公告").trim(),
+        prize: prizeVal || "依簡章公告",
         tags: [sourceTag],
       };
       state.items.unshift(item);
       state.meta[id] = {
         status: "active",
         rating: 0,
+        prizeOverride: prizeVal,
         deadlineOverride: item.deadline,
         internalDeadline: String(fd.get("internalDeadline") || "").trim(),
+        prelimResultDate: "",
+        finalResultDate: "",
+        awardStatus: "pending",
+        awardName: "",
         notes: "",
         checklist: [],
         deleted: false,
