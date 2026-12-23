@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>設計比賽自動雷達 // Studio OS</title>
+  <title>PITCHLOG // Design Contest Tracker</title>
   <style>
     :root {
       --bg: #0b0c0d;
@@ -70,14 +70,16 @@
     .brand h1 {
       margin: 0;
       font-size: 20px;
+      letter-spacing: 0.04em;
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
     .pill-os {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
+      letter-spacing: 0.02em;
       color: var(--muted);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -162,22 +164,27 @@
       white-space: nowrap;
     }
 
-    /* Prize Pool Card */
+    /* Prize Pool Card (Hidden when empty) */
     .prize-pool {
       background: var(--surface);
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 16px;
       padding: 16px 20px;
       margin-bottom: 16px;
-      display: flex;
+      display: none;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
-    .prize-pool.is-compact {
-      padding: 12px 18px;
-      border-color: var(--border);
+    .prize-pool.is-visible {
+      display: flex;
+    }
+    .pool-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .pool-label {
       font-size: 12px;
@@ -185,22 +192,39 @@
       color: var(--gold);
       letter-spacing: 0.04em;
     }
+    .year-pills {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .year-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .year-pill.active {
+      background: var(--gold);
+      color: #0b0c0d;
+      border-color: var(--gold);
+    }
     .pool-amounts {
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
       align-items: baseline;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .pool-num {
       font-size: 26px;
       font-weight: 900;
       color: var(--text);
       font-variant-numeric: tabular-nums;
-    }
-    .pool-empty {
-      font-size: 13px;
-      color: var(--muted);
     }
     .pool-stats {
       display: flex;
@@ -743,9 +767,9 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
-        <div class="logo-badge">OS</div>
+        <div class="logo-badge">PL</div>
         <div>
-          <h1>設計比賽自動雷達 <span class="pill-os">Studio OS</span></h1>
+          <h1>PITCHLOG <span class="pill-os">Design Contest Tracker</span></h1>
           <div class="sync-meta" id="syncMeta">尚未同步資料</div>
         </div>
       </div>
@@ -763,13 +787,14 @@
       <div class="hero-badge" id="heroBadge">待排程</div>
     </section>
 
-    <!-- Cumulative Prize Pool -->
-    <section class="prize-pool is-compact" id="prizePoolBox">
+    <!-- Cumulative Prize Pool (2027+, Hidden when empty) -->
+    <section class="prize-pool" id="prizePoolBox">
       <div>
-        <div class="pool-label">🏆 累積獲獎獎金池 // TOTAL PRIZE POOL（依個人分潤計算）</div>
-        <div class="pool-amounts" id="poolAmounts">
-          <span class="pool-empty">尚未記錄實際獲獎金額（標記「得獎」後填寫金額即可自動累計）</span>
+        <div class="pool-top">
+          <span class="pool-label">🏆 年度獲獎獎金池 // 2027+（依個人分潤計算）</span>
+          <div class="year-pills" id="prizeYearPills"></div>
         </div>
+        <div class="pool-amounts" id="poolAmounts"></div>
       </div>
       <div class="pool-stats">
         <div class="stat-chip gold">得獎<strong id="statWon">0</strong></div>
@@ -895,6 +920,7 @@
 
   <script>
     const STORAGE_KEY = "studio_os_radar_v2";
+    const MIN_PRIZE_YEAR = 2027;
 
     const SYNC_CFG = {
       url: "https://unddprhigwjpemnvkgfj.supabase.co",
@@ -973,6 +999,7 @@
       hideExpired: true,
       missingDeadlineOnly: false,
       awardedOnly: false,
+      prizeYear: "all",
       expanded: {},
     };
 
@@ -991,6 +1018,29 @@
         minute: "2-digit",
         hour12: false,
       }).replace(/\//g, "-");
+    }
+
+    function getTwCurrentYear() {
+      const yStr = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+      }).format(new Date());
+      return Number(yStr) || MIN_PRIZE_YEAR;
+    }
+
+    function extractYear(dateStr) {
+      if (!dateStr || typeof dateStr !== "string") return null;
+      const m = dateStr.match(/^(\d{4})-/);
+      if (!m) return null;
+      const y = Number(m[1]);
+      return Number.isFinite(y) ? y : null;
+    }
+
+    function getPrizeYear(item, meta) {
+      const candidate = meta.finalResultDate || meta.prelimResultDate || getEffectiveDeadline(item);
+      const y = extractYear(candidate);
+      if (y !== null) return y;
+      return getTwCurrentYear();
     }
 
     function isSyncConfigured() {
@@ -1289,7 +1339,6 @@
       return { done, total: arr.length, pct: Math.round((done / arr.length) * 100) };
     }
 
-    // 主進度改為以「內部製作工序」為主
     function calcProgress(meta) {
       return calcZoneProgress(meta.workflow);
     }
@@ -1405,43 +1454,85 @@
     }
 
     function renderPrizePool(aliveItems) {
-      const totals = {};
-      let wonCount = 0;
-      let shortlistedCount = 0;
-      let submittedCount = 0;
+      const byYear = {};
+      const allTotals = {};
+      let allWon = 0;
+      let allShortlisted = 0;
+      let allSubmitted = 0;
 
       for (const it of aliveItems) {
         const m = getMeta(it.id);
         if (m.status !== "submitted") continue;
-        submittedCount++;
-        if (m.awardStatus === "shortlisted") shortlistedCount++;
+        const year = getPrizeYear(it, m);
+        if (year < MIN_PRIZE_YEAR) continue;
+
+        if (!byYear[year]) {
+          byYear[year] = { totals: {}, won: 0, shortlisted: 0, submitted: 0, hasAmount: false };
+        }
+        byYear[year].submitted++;
+        allSubmitted++;
+
+        if (m.awardStatus === "shortlisted") {
+          byYear[year].shortlisted++;
+          allShortlisted++;
+        }
         if (m.awardStatus === "won") {
-          wonCount++;
+          byYear[year].won++;
+          allWon++;
           const amt = Number(m.wonAmount);
           const share = Math.max(0, Math.min(100, Number(m.wonShare ?? 100))) / 100;
           if (!isNaN(amt) && amt > 0) {
+            const net = Math.round(amt * share);
             const cur = m.wonCurrency || "TWD";
-            totals[cur] = (totals[cur] || 0) + Math.round(amt * share);
+            byYear[year].totals[cur] = (byYear[year].totals[cur] || 0) + net;
+            byYear[year].hasAmount = true;
+            allTotals[cur] = (allTotals[cur] || 0) + net;
           }
         }
       }
 
+      const yearsWithAmount = Object.keys(byYear)
+        .map(Number)
+        .filter((y) => byYear[y].hasAmount)
+        .sort((a, b) => b - a);
+
       const boxEl = document.getElementById("prizePoolBox");
+      const pillsEl = document.getElementById("prizeYearPills");
       const amountsEl = document.getElementById("poolAmounts");
-      const entries = Object.entries(totals);
-      if (!entries.length) {
-        boxEl.classList.add("is-compact");
-        amountsEl.innerHTML = `<span class="pool-empty">尚未記錄實際獲獎金額（標記「得獎」後填寫金額即可自動累計）</span>`;
-      } else {
-        boxEl.classList.remove("is-compact");
-        amountsEl.innerHTML = entries
-          .map(([cur, val]) => `<span class="pool-num">${CURRENCY_PREFIX[cur] || cur + " "}${val.toLocaleString("zh-TW")}</span>`)
-          .join("");
+
+      // 2027 起尚無實際獲獎金額時直接隱藏整個獎金池
+      if (!yearsWithAmount.length) {
+        boxEl.classList.remove("is-visible");
+        pillsEl.innerHTML = "";
+        amountsEl.innerHTML = "";
+        return;
       }
 
-      document.getElementById("statWon").textContent = wonCount;
-      document.getElementById("statShortlisted").textContent = shortlistedCount;
-      document.getElementById("statSubmitted").textContent = submittedCount;
+      if (ui.prizeYear !== "all" && !yearsWithAmount.includes(Number(ui.prizeYear))) {
+        ui.prizeYear = "all";
+      }
+
+      boxEl.classList.add("is-visible");
+
+      pillsEl.innerHTML = [
+        `<button type="button" class="year-pill ${ui.prizeYear === "all" ? "active" : ""}" data-prize-year="all">全部 (${MIN_PRIZE_YEAR}+)</button>`,
+        ...yearsWithAmount.map((y) => `
+          <button type="button" class="year-pill ${Number(ui.prizeYear) === y ? "active" : ""}" data-prize-year="${y}">${y}</button>
+        `),
+      ].join("");
+
+      const activeStats = ui.prizeYear === "all"
+        ? { totals: allTotals, won: allWon, shortlisted: allShortlisted, submitted: allSubmitted }
+        : byYear[Number(ui.prizeYear)];
+
+      const entries = Object.entries(activeStats.totals);
+      amountsEl.innerHTML = entries.length
+        ? entries.map(([cur, val]) => `<span class="pool-num">${CURRENCY_PREFIX[cur] || cur + " "}${val.toLocaleString("zh-TW")}</span>`).join("")
+        : `<span class="pool-num">NT$ 0</span>`;
+
+      document.getElementById("statWon").textContent = activeStats.won;
+      document.getElementById("statShortlisted").textContent = activeStats.shortlisted;
+      document.getElementById("statSubmitted").textContent = activeStats.submitted;
     }
 
     function renderTabs(aliveItems) {
@@ -1643,7 +1734,7 @@
 
               ${m.status === "submitted" ? `
                 <div class="result-box">
-                  <div class="result-box-title">放榜與得獎紀錄 // 初選 → 複審 → 最終結果 & 獎金池入帳</div>
+                  <div class="result-box-title">放榜與得獎紀錄 // 初選 → 複審 → 最終結果 & 獎金池入帳（依結果日歸年度）</div>
                   <div class="date-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
                     <div class="field-group">
                       <label>初選結果公布日</label>
@@ -1836,6 +1927,15 @@
       }
       listEl.innerHTML = html;
     }
+
+    // Prize year pills
+    document.getElementById("prizeYearPills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-prize-year]");
+      if (!btn) return;
+      ui.prizeYear = btn.dataset.prizeYear;
+      const aliveItems = state.items.filter((it) => !getMeta(it.id).deleted && !isBlockedSource(it));
+      renderPrizePool(aliveItems);
+    });
 
     // Event delegation
     document.getElementById("cardList").addEventListener("click", (e) => {
@@ -2032,7 +2132,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `studio-os-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `pitchlog-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       const clock = new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
