@@ -175,6 +175,10 @@
       gap: 16px;
       flex-wrap: wrap;
     }
+    .prize-pool.is-compact {
+      padding: 12px 18px;
+      border-color: var(--border);
+    }
     .pool-label {
       font-size: 12px;
       font-weight: 800;
@@ -195,7 +199,7 @@
       font-variant-numeric: tabular-nums;
     }
     .pool-empty {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
     }
     .pool-stats {
@@ -263,12 +267,16 @@
       border-color: var(--neon);
     }
 
+    .filter-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
     .filter-bar {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 18px;
     }
     .input, .select, .textarea {
       background: var(--surface);
@@ -282,7 +290,7 @@
     .input:focus, .select:focus, .textarea:focus {
       border-color: var(--neon);
     }
-    .search-input { flex: 1; min-width: 180px; }
+    .search-input { width: 100%; }
     .checkbox-label {
       display: inline-flex;
       align-items: center;
@@ -405,6 +413,8 @@
       font-weight: 800;
       line-height: 1.35;
       color: var(--text);
+      flex: 1;
+      min-width: 240px;
     }
     .card-title a {
       color: inherit;
@@ -516,8 +526,14 @@
     }
     .date-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .date-grid { grid-template-columns: 1fr; }
     }
     .field-group {
       display: flex;
@@ -528,9 +544,23 @@
       font-size: 12px;
       color: var(--muted);
       font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
+    .mini-link {
+      background: none;
+      border: none;
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+    .mini-link:hover { text-decoration: underline; }
 
-    /* Split Checklist Zones (Option 2) */
+    /* Split Checklist Zones */
     .zone-box {
       padding: 14px;
       border-radius: 14px;
@@ -539,11 +569,11 @@
       display: grid;
       gap: 10px;
     }
-    .zone-deliverables {
+    .zone-workflow {
       border-color: rgba(30, 255, 0, 0.32);
       background: rgba(30, 255, 0, 0.03);
     }
-    .zone-workflow {
+    .zone-deliverables {
       border-color: var(--border);
       background: rgba(255, 255, 255, 0.015);
     }
@@ -734,11 +764,11 @@
     </section>
 
     <!-- Cumulative Prize Pool -->
-    <section class="prize-pool" id="prizePoolBox">
+    <section class="prize-pool is-compact" id="prizePoolBox">
       <div>
         <div class="pool-label">🏆 累積獲獎獎金池 // TOTAL PRIZE POOL（依個人分潤計算）</div>
         <div class="pool-amounts" id="poolAmounts">
-          <span class="pool-empty">尚未記錄實際獲獎金額</span>
+          <span class="pool-empty">尚未記錄實際獲獎金額（標記「得獎」後填寫金額即可自動累計）</span>
         </div>
       </div>
       <div class="pool-stats">
@@ -759,7 +789,7 @@
       <div id="backupStatus">本地自動儲存已啟用</div>
     </div>
 
-    <!-- Status Tabs (5 Clear Stages) -->
+    <!-- Status Tabs -->
     <div class="status-tabs" id="statusTabs">
       <button class="tab-btn active" data-tab="all">全部 0</button>
       <button class="tab-btn" data-tab="watching">未截止 / 觀望中 0</button>
@@ -769,36 +799,38 @@
     </div>
 
     <!-- Filters -->
-    <div class="filter-bar">
+    <div class="filter-stack">
       <input class="input search-input" id="searchInput" type="search" placeholder="搜尋比賽名稱、領域、獎項、網站來源或備註..." />
-      <select class="select" id="domainFilter">
-        <option value="all">全部領域</option>
-        <option value="產品設計">產品設計</option>
-        <option value="平面設計">平面設計</option>
-        <option value="3D / 渲染">3D / 渲染</option>
-        <option value="裝置藝術">裝置藝術</option>
-        <option value="包裝設計">包裝設計</option>
-        <option value="UI / 數位">UI / 數位</option>
-        <option value="綜合設計">綜合設計</option>
-      </select>
-      <select class="select" id="sortSelect">
-        <option value="deadline">依截止 / 放榜日排序</option>
-        <option value="rating">依星等高到低</option>
-        <option value="progress">依交件進度</option>
-        <option value="title">依名稱</option>
-      </select>
-      <label class="checkbox-label">
-        <input type="checkbox" id="hideExpired" checked />
-        隱藏未報名的已截止賽事
-      </label>
-      <label class="checkbox-label">
-        <input type="checkbox" id="missingDeadlineOnly" />
-        只看未標明截止日
-      </label>
-      <label class="checkbox-label">
-        <input type="checkbox" id="awardedOnly" />
-        只看有得獎
-      </label>
+      <div class="filter-bar">
+        <select class="select" id="domainFilter">
+          <option value="all">全部領域</option>
+          <option value="產品設計">產品設計</option>
+          <option value="平面設計">平面設計</option>
+          <option value="3D / 渲染">3D / 渲染</option>
+          <option value="裝置藝術">裝置藝術</option>
+          <option value="包裝設計">包裝設計</option>
+          <option value="UI / 數位">UI / 數位</option>
+          <option value="綜合設計">綜合設計</option>
+        </select>
+        <select class="select" id="sortSelect">
+          <option value="deadline">依截止 / 放榜日排序</option>
+          <option value="rating">依星等高到低</option>
+          <option value="progress">依內部工序進度</option>
+          <option value="title">依名稱</option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" id="hideExpired" checked />
+          隱藏未報名的已截止賽事
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="missingDeadlineOnly" />
+          只看未標明截止日
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="awardedOnly" />
+          只看有得獎
+        </label>
+      </div>
     </div>
 
     <!-- Cards -->
@@ -813,7 +845,7 @@
         <label>比賽名稱 *</label>
         <input class="input" name="name" required placeholder="例如：2027 裕珍馨創意繪畫比賽" />
       </div>
-      <div class="date-grid">
+      <div class="date-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         <div class="field-group">
           <label>設計領域</label>
           <select class="select" name="domain">
@@ -832,7 +864,7 @@
           <input class="input" name="sourceTag" value="手動新增" />
         </div>
       </div>
-      <div class="date-grid">
+      <div class="date-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         <div class="field-group">
           <label>首獎獎金</label>
           <input class="input" name="prize" placeholder="例：NT$ 100,000" />
@@ -842,7 +874,7 @@
           <input class="input" type="date" name="deadline" />
         </div>
       </div>
-      <div class="date-grid">
+      <div class="date-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         <div class="field-group">
           <label>內部定稿日</label>
           <input class="input" type="date" name="internalDeadline" />
@@ -947,6 +979,20 @@
     let syncTimer = null;
     let isApplyingCloud = false;
 
+    function formatTwTime(isoOrDate = new Date()) {
+      const d = typeof isoOrDate === "string" ? new Date(isoOrDate) : isoOrDate;
+      if (isNaN(d)) return String(isoOrDate || "");
+      return d.toLocaleString("zh-TW", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).replace(/\//g, "-");
+    }
+
     function isSyncConfigured() {
       return Boolean(
         SYNC_CFG.url &&
@@ -1039,7 +1085,7 @@
       if (!isSyncConfigured()) return;
       try {
         const nowIso = new Date().toISOString();
-        state.updated_at = nowIso.slice(0, 16).replace("T", " ");
+        state.updated_at = formatTwTime(nowIso);
         state._cloudUpdatedAt = nowIso;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
@@ -1063,8 +1109,9 @@
         });
 
         if (res.ok) {
-          document.getElementById("backupStatus").textContent =
-            `已自動同步 (${new Date().toLocaleTimeString("zh-TW", { hour12: false })})`;
+          const clock = new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+          document.getElementById("backupStatus").textContent = `已自動同步 (${clock})`;
+          render();
         } else {
           document.getElementById("backupStatus").textContent = `雲端同步失敗 (${res.status})`;
         }
@@ -1099,12 +1146,12 @@
             : state.items;
           state.meta = row.payload.meta && typeof row.payload.meta === "object" ? row.payload.meta : state.meta;
           state._cloudUpdatedAt = cloudTime;
-          state.updated_at = cloudTime.slice(0, 16).replace("T", " ");
+          state.updated_at = formatTwTime(cloudTime);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           isApplyingCloud = false;
           render();
-          document.getElementById("backupStatus").textContent =
-            `已同步雲端 (${new Date().toLocaleTimeString("zh-TW", { hour12: false })})`;
+          const clock = new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+          document.getElementById("backupStatus").textContent = `已同步雲端 (${clock})`;
           showToast("已從雲端同步最新紀錄");
         }
       } catch (e) {
@@ -1242,8 +1289,17 @@
       return { done, total: arr.length, pct: Math.round((done / arr.length) * 100) };
     }
 
+    // 主進度改為以「內部製作工序」為主
     function calcProgress(meta) {
-      return calcZoneProgress(meta.deliverables);
+      return calcZoneProgress(meta.workflow);
+    }
+
+    function shiftDateByDays(dateStr, offsetDays) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr + "T12:00:00");
+      if (isNaN(d)) return "";
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
     }
 
     function mergeIncomingItems(incomingItems, updatedAt = "") {
@@ -1282,7 +1338,7 @@
       }
 
       state.items = Array.from(byId.values()).filter((it) => !isBlockedSource(it));
-      if (updatedAt) state.updated_at = updatedAt;
+      if (updatedAt) state.updated_at = formatTwTime(updatedAt);
       saveState();
       return { added, blocked };
     }
@@ -1296,7 +1352,7 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const incoming = Array.isArray(data) ? data : (data.items || []);
-        const { added, blocked } = mergeIncomingItems(incoming, data.updated_at || new Date().toISOString().slice(0, 16).replace("T", " "));
+        const { added, blocked } = mergeIncomingItems(incoming, data.updated_at || new Date().toISOString());
         render();
         showToast(blocked ? `同步完成：新增 ${added} 筆，已濾除 ${blocked} 筆非國內／Designboom` : `同步完成：共 ${incoming.length} 筆，新增 ${added} 筆`);
       } catch (err) {
@@ -1341,9 +1397,10 @@
 
       const top = withDates[0];
       const d = top.urgent.days;
+      const sameDayCount = withDates.filter((x) => x.urgent.date === top.urgent.date).length - 1;
       daysEl.textContent = `D-${d}`;
       titleEl.textContent = top.item.name;
-      subEl.textContent = `${top.urgent.label}：${top.urgent.date} ・ 追蹤中 ${trackedItems.length} 場`;
+      subEl.textContent = `${top.urgent.label}：${top.urgent.date} ・ 追蹤中 ${trackedItems.length} 場${sameDayCount > 0 ? ` ・ 同日另有 ${sameDayCount} 場截止` : ""}`;
       badgeEl.textContent = d <= 3 ? "極急件" : d <= 10 ? "即將到來" : "排程中";
     }
 
@@ -1369,11 +1426,14 @@
         }
       }
 
+      const boxEl = document.getElementById("prizePoolBox");
       const amountsEl = document.getElementById("poolAmounts");
       const entries = Object.entries(totals);
       if (!entries.length) {
+        boxEl.classList.add("is-compact");
         amountsEl.innerHTML = `<span class="pool-empty">尚未記錄實際獲獎金額（標記「得獎」後填寫金額即可自動累計）</span>`;
       } else {
+        boxEl.classList.remove("is-compact");
         amountsEl.innerHTML = entries
           .map(([cur, val]) => `<span class="pool-num">${CURRENCY_PREFIX[cur] || cur + " "}${val.toLocaleString("zh-TW")}</span>`)
           .join("");
@@ -1421,7 +1481,7 @@
       const prog = calcZoneProgress(items);
 
       return `
-        <div class="zone-box ${zoneKey === "deliverables" ? "zone-deliverables" : "zone-workflow"}">
+        <div class="zone-box ${zoneKey === "workflow" ? "zone-workflow" : "zone-deliverables"}">
           <div class="checklist-header">
             <div class="zone-title-wrap">
               <span class="zone-title">${escapeHtml(title)}</span>
@@ -1433,7 +1493,7 @@
           <div class="add-task-row">
             <input class="input" style="flex:1;min-width:160px;" id="new-${zoneKey}-task-${itemId}" placeholder="${escapeHtml(placeholderText)}" />
             <input class="input" style="width:170px;" id="new-${zoneKey}-spec-${itemId}" placeholder="${escapeHtml(specPlaceholder)}" />
-            <button type="button" class="btn btn-sm ${zoneKey === "deliverables" ? "btn-neon" : ""}" data-action="add-task" data-id="${itemId}" data-zone="${zoneKey}">${escapeHtml(addBtnLabel)}</button>
+            <button type="button" class="btn btn-sm ${zoneKey === "workflow" ? "btn-neon" : ""}" data-action="add-task" data-id="${itemId}" data-zone="${zoneKey}">${escapeHtml(addBtnLabel)}</button>
           </div>
         </div>
       `;
@@ -1450,8 +1510,8 @@
       const effectivePrize = getEffectivePrize(it);
       const effectiveDeadline = getEffectiveDeadline(it);
       const urgent = getMostUrgentMilestone(it);
-      const delProg = calcZoneProgress(m.deliverables);
       const wfProg = calcZoneProgress(m.workflow);
+      const delProg = calcZoneProgress(m.deliverables);
 
       let countdownBadge = `<span class="badge">未標明日期</span>`;
       if (stage === "finished") {
@@ -1503,6 +1563,8 @@
         `<option value="__custom__" ${domain && !isPresetDomain ? "selected" : ""}>自訂領域...</option>`,
       ].join("");
 
+      const canMarkSubmitted = wfProg.total > 0 && wfProg.done === wfProg.total && m.status !== "submitted";
+
       return `
         <article class="${cardClasses}" data-id="${it.id}">
           <div class="card-top">
@@ -1511,7 +1573,7 @@
               ${domain ? `<span class="badge badge-purple">${escapeHtml(domain)}</span>` : ""}
               ${countdownBadge}
               ${awardBadge}
-              ${(stage === "active" && wfProg.total > 0) ? `<span class="badge">工序 ${wfProg.done}/${wfProg.total}</span>` : ""}
+              ${(stage === "active" && wfProg.total > 0) ? `<span class="badge badge-neon">工序 ${wfProg.done}/${wfProg.total}</span>` : ""}
             </div>
             <button type="button" class="toggle-btn" data-action="toggle-expand" data-id="${it.id}" title="展開/收合">
               ${expanded ? "▲" : "▼"}
@@ -1541,13 +1603,13 @@
           ${stage === "active" ? `
             <div class="progress-box">
               <div class="progress-head">
-                <span>官方交件進度 <span class="progress-pct">${delProg.pct}%</span> (${delProg.done}/${delProg.total})${wfProg.total > 0 ? ` <span class="progress-sub">・ 內部工序 ${wfProg.done}/${wfProg.total}</span>` : ""}</span>
-                ${delProg.total > 0 && delProg.done === delProg.total && m.status !== "submitted"
-                  ? `<button type="button" class="btn btn-sm btn-neon" data-action="mark-submitted" data-id="${it.id}">交件完成，切為已投件</button>`
+                <span>內部製作進度 <span class="progress-pct">${wfProg.pct}%</span> (${wfProg.done}/${wfProg.total}) <span class="progress-sub">・ 官方繳交 ${delProg.done}/${delProg.total}</span></span>
+                ${canMarkSubmitted
+                  ? `<button type="button" class="btn btn-sm btn-neon" data-action="mark-submitted" data-id="${it.id}">工序完成，切為已投件</button>`
                   : ""}
               </div>
               <div class="progress-track">
-                <div class="progress-fill" style="width:${delProg.pct}%"></div>
+                <div class="progress-fill" style="width:${wfProg.pct}%"></div>
               </div>
             </div>
           ` : ""}
@@ -1556,22 +1618,25 @@
             <div class="card-details">
               <div class="date-grid">
                 <div class="field-group">
-                  <label>設計領域（一眼辨識要做什麼）</label>
+                  <label>設計領域</label>
                   <select class="select" data-action="set-domain" data-id="${it.id}">${domainSelectOptions}</select>
                   ${(domain && !isPresetDomain) || ui[`customDomain_${it.id}`]
                     ? `<input class="input" style="margin-top:6px;" type="text" value="${escapeHtml(isPresetDomain ? "" : domain)}" placeholder="輸入自訂領域，例：家具設計" data-action="set-custom-domain" data-id="${it.id}" />`
                     : ""}
                 </div>
                 <div class="field-group">
-                  <label>首獎獎金（參考用，可手動填寫）</label>
+                  <label>首獎獎金</label>
                   <input class="input" type="text" value="${escapeHtml(m.prizeOverride || "")}" placeholder="${escapeHtml(itemPlaceholderPrize(it))}" data-action="set-prize" data-id="${it.id}" />
                 </div>
                 <div class="field-group">
-                  <label>最終截止日（可手動補填／覆蓋）</label>
+                  <label>最終截止日</label>
                   <input class="input" type="date" value="${escapeHtml(effectiveDeadline)}" data-action="set-deadline" data-id="${it.id}" />
                 </div>
                 <div class="field-group">
-                  <label>內部定稿日（提醒用）</label>
+                  <label>
+                    <span>內部定稿日</span>
+                    ${effectiveDeadline ? `<button type="button" class="mini-link" data-action="auto-internal-d5" data-id="${it.id}">設 D-5</button>` : ""}
+                  </label>
                   <input class="input" type="date" value="${escapeHtml(m.internalDeadline || "")}" data-action="set-internal" data-id="${it.id}" />
                 </div>
               </div>
@@ -1579,13 +1644,13 @@
               ${m.status === "submitted" ? `
                 <div class="result-box">
                   <div class="result-box-title">放榜與得獎紀錄 // 初選 → 複審 → 最終結果 & 獎金池入帳</div>
-                  <div class="date-grid">
+                  <div class="date-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
                     <div class="field-group">
                       <label>初選結果公布日</label>
                       <input class="input" type="date" value="${escapeHtml(m.prelimResultDate || "")}" data-action="set-prelim-result" data-id="${it.id}" />
                     </div>
                     <div class="field-group">
-                      <label>複審 / 決選繳件日（選填）</label>
+                      <label>複審 / 決選繳件日</label>
                       <input class="input" type="date" value="${escapeHtml(m.reviewDate || "")}" data-action="set-review-date" data-id="${it.id}" />
                     </div>
                     <div class="field-group">
@@ -1593,7 +1658,7 @@
                       <input class="input" type="date" value="${escapeHtml(m.finalResultDate || "")}" data-action="set-final-result" data-id="${it.id}" />
                     </div>
                   </div>
-                  <div class="date-grid">
+                  <div class="date-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
                     <div class="field-group">
                       <label>得獎狀態（標記後會自動歸檔）</label>
                       <select class="select" data-action="set-award-status" data-id="${it.id}">
@@ -1604,14 +1669,14 @@
                       </select>
                     </div>
                     <div class="field-group">
-                      <label>獲得獎項名稱（選填）</label>
+                      <label>獲得獎項名稱</label>
                       <input class="input" type="text" value="${escapeHtml(m.awardName || "")}" placeholder="例：金獎 / 優選 / 佳作" data-action="set-award-name" data-id="${it.id}" />
                     </div>
                   </div>
                   ${m.awardStatus === "won" ? `
-                    <div class="date-grid">
+                    <div class="date-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
                       <div class="field-group">
-                        <label>實際獲獎總金額（計入獎金池）</label>
+                        <label>實際獲獎總金額</label>
                         <input class="input" type="number" min="0" step="1" value="${escapeHtml(m.wonAmount)}" placeholder="例：50000" data-action="set-won-amount" data-id="${it.id}" />
                       </div>
                       <div class="field-group">
@@ -1624,7 +1689,7 @@
                         </select>
                       </div>
                       <div class="field-group">
-                        <label>個人分潤 %（團隊可改）</label>
+                        <label>個人分潤 %</label>
                         <input class="input" type="number" min="0" max="100" step="1" value="${escapeHtml(m.wonShare)}" data-action="set-won-share" data-id="${it.id}" />
                       </div>
                     </div>
@@ -1634,28 +1699,28 @@
 
               ${renderZoneHtml(
                 it.id,
-                "deliverables",
-                "官方繳交物 // OFFICIAL DELIVERABLES",
-                "簡章規定上傳",
+                "workflow",
+                "內部製作工序 // INTERNAL WORKFLOW（主進度）",
+                "發想・草圖・精圖",
                 "zone-tag-neon",
+                m.workflow,
+                WORKFLOW_TEMPLATES,
+                "新增內部工序，例：草圖發想 / 3D 建模 / 精圖完稿",
+                "備註 (例: Blender / 實拍)",
+                "+ 新增工序"
+              )}
+
+              ${renderZoneHtml(
+                it.id,
+                "deliverables",
+                "官方繳交物 // OFFICIAL DELIVERABLES（收尾核對）",
+                "報名上傳清單",
+                "zone-tag-muted",
                 m.deliverables,
                 DELIVERABLE_TEMPLATES,
                 "新增官方繳交項目，例：報名表 / A2 作品板",
                 "規格 (例: PDF 15MB 內)",
                 "+ 新增繳交物"
-              )}
-
-              ${renderZoneHtml(
-                it.id,
-                "workflow",
-                "內部製作工序 // INTERNAL WORKFLOW",
-                "自訂製作里程碑",
-                "zone-tag-muted",
-                m.workflow,
-                WORKFLOW_TEMPLATES,
-                "新增內部工序，例：草圖發想 / 3D 建模 / 打樣",
-                "備註 (例: Blender / 實拍)",
-                "+ 新增工序"
               )}
 
               <div class="field-group">
@@ -1670,9 +1735,11 @@
               ${sourceTags.map((t) => `<span class="badge">${escapeHtml(t)}</span>`).join("")}
             </div>
             <div class="footer-right">
-              <select class="select" data-action="set-domain" data-id="${it.id}" title="快速選填領域">
-                ${domainSelectOptions}
-              </select>
+              ${!expanded ? `
+                <select class="select" data-action="set-domain" data-id="${it.id}" title="快速選填領域">
+                  ${domainSelectOptions}
+                </select>
+              ` : ""}
               <select class="select" data-action="set-status" data-id="${it.id}">
                 <option value="watching" ${m.status === "watching" ? "selected" : ""}>觀望中</option>
                 <option value="active" ${m.status === "active" ? "selected" : ""}>進行中</option>
@@ -1776,18 +1843,26 @@
       if (!btn) return;
       const { action, id, val, zone, task, tpl } = btn.dataset;
       const m = getMeta(id);
-      const targetZone = zone === "workflow" ? "workflow" : "deliverables";
+      const targetZone = zone === "deliverables" ? "deliverables" : "workflow";
 
       if (action === "toggle-expand") {
         ui.expanded[id] = !ui.expanded[id];
         render();
+      } else if (action === "auto-internal-d5") {
+        const item = state.items.find((x) => x.id === id);
+        const dl = item ? getEffectiveDeadline(item) : "";
+        if (!dl) return;
+        m.internalDeadline = shiftDateByDays(dl, -5);
+        saveState();
+        render();
+        showToast(`已將內部定稿日設為 ${m.internalDeadline}`);
       } else if (action === "rate") {
         const n = Number(val);
         m.rating = m.rating === n ? 0 : n;
         saveState();
         render();
       } else if (action === "apply-template") {
-        const bank = targetZone === "workflow" ? WORKFLOW_TEMPLATES : DELIVERABLE_TEMPLATES;
+        const bank = targetZone === "deliverables" ? DELIVERABLE_TEMPLATES : WORKFLOW_TEMPLATES;
         const preset = bank[tpl] || [];
         const existingTexts = new Set((m[targetZone] || []).map((c) => c.text));
         m[targetZone] = m[targetZone] || [];
@@ -1832,7 +1907,7 @@
       if (!el) return;
       const { action, id, zone, task } = el.dataset;
       const m = getMeta(id);
-      const targetZone = zone === "workflow" ? "workflow" : "deliverables";
+      const targetZone = zone === "deliverables" ? "deliverables" : "workflow";
 
       if (action === "set-domain") {
         if (el.value === "__custom__") {
@@ -1960,7 +2035,8 @@
       a.download = `studio-os-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      document.getElementById("backupStatus").textContent = `已匯出備份 (${new Date().toLocaleTimeString("zh-TW", { hour12: false })})`;
+      const clock = new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+      document.getElementById("backupStatus").textContent = `已匯出備份 (${clock})`;
     });
 
     document.getElementById("importBtn").addEventListener("click", () => {
