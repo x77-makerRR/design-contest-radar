@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25 00:28 UTC",
-  "count": 81,
+  "updated_at": "2026-12-26 00:26 UTC",
+  "count": 82,
   "items": [
     {
       "id": "bh-0f061a15db",
@@ -595,6 +595,22 @@
       "notes": ""
     },
     {
+      "id": "bh-b657d3ce4d",
+      "name": "招募《燕雲十六聲》江湖Ｚ世代",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/4gzzrjriz434umk7n1",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
       "id": "bh-b3c31cc3e9",
       "name": "115學年度科技教育創意實作競賽｜健康促進遊戲機",
       "platform": "獎金獵人",
@@ -883,6 +899,22 @@
       "notes": ""
     },
     {
+      "id": "rss-928c502fef",
+      "name": "TOP 10 chairs of 2026",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/top-10-chairs-2026/",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Designboom"
+      ],
+      "notes": "from a mycelium chair grown underground to retired road-bike frames rebuilt as seating, we look back at the ten chair projects that we couldn’t stop t"
+    },
+    {
       "id": "rss-3d1856a913",
       "name": "designboom listens: the festive soundtrack from our favorite holiday films",
       "platform": "國際賽事",
@@ -1027,20 +1059,132 @@
       "notes": "through everything (999) is a one-piece performance sunglass printed in glass-fibre nylon, with no hinges and no screws, but magnetic temple tips.\nThe"
     },
     {
-      "id": "rss-ad98e21fca",
-      "name": "from recyclable aluminum to architectural ceramics, spanish design sheds the idea of materials as neutral surfaces",
+      "id": "rss-0f502878b7",
+      "name": "M5Stack’s latest Cardputer packs Linux, a camera, and 46 tiny keys",
       "platform": "國際賽事",
       "region": "INTL",
-      "url": "https://www.designboom.com/design/recyclable-aluminum-architectural-ceramics-spanish-design-surfaces/",
+      "url": "https://www.yankodesign.com/2026/12/25/m5stacks-latest-cardputer-packs-linux-a-camera-and-46-tiny-keys/?utm_source=rss&utm_medium=rss&utm_campaign=m5stacks-latest-cardputer-packs-linux-a-camera-and-46-tiny-keys",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
       "feeNote": "依簡章",
       "eligibility": "open",
       "tags": [
-        "Designboom"
+        "Yanko Design"
       ],
-      "notes": "across international design calendars, spanish brands in 2026 are exploring new applications for familiar materials, bridging sustainability, thoughtf"
+      "notes": "M5Stack’s latest Cardputer packs Linux, a camera, and 46 tiny keysBlackBerry got a lot of things right, and I’m prepared to defend the tiny physical k"
+    },
+    {
+      "id": "rss-e9c9cacc87",
+      "name": "Santa’s Eyes Tell Time in a Watch With a Hidden Snowfall",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/25/santas-eyes-tell-time-in-a-watch-with-a-hidden-snowfall/?utm_source=rss&utm_medium=rss&utm_campaign=santas-eyes-tell-time-in-a-watch-with-a-hidden-snowfall",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Santa’s Eyes Tell Time in a Watch With a Hidden SnowfallSanta’s eyes aren’t quite looking in the same direction. One is peering off to the side while "
+    },
+    {
+      "id": "rss-3d74bfd65d",
+      "name": "The Nothing Phone 4c looks like another budget phone in a very crowded family",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/25/the-nothing-phone-4c-looks-like-another-budget-phone-in-a-very-crowded-family/?utm_source=rss&utm_medium=rss&utm_campaign=the-nothing-phone-4c-looks-like-another-budget-phone-in-a-very-crowded-family",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "The Nothing Phone 4c looks like another budget phone in a very crowded familyNothing built its reputation by making phones look like they’d escaped fr"
+    },
+    {
+      "id": "rss-8859009de2",
+      "name": "Seiko’s Transformers watch puts Autobots and Decepticons on the same dial",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/25/seikos-transformers-watch-puts-autobots-and-decepticons-on-the-same-dial/?utm_source=rss&utm_medium=rss&utm_campaign=seikos-transformers-watch-puts-autobots-and-decepticons-on-the-same-dial",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Seiko’s Transformers watch puts Autobots and Decepticons on the same dialMikaela’s cellphone turned out to be a tiny Decepticon called Frenzy in the 2"
+    },
+    {
+      "id": "rss-612f5c23df",
+      "name": "You can finally have a nearly seven-foot Snorlax rug on your floor",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/25/you-can-finally-have-a-nearly-seven-foot-snorlax-rug-on-your-floor/?utm_source=rss&utm_medium=rss&utm_campaign=you-can-finally-have-a-nearly-seven-foot-snorlax-rug-on-your-floor",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "You can finally have a nearly seven-foot Snorlax rug on your floorI grew up wanting Pokémon in my house, and MIYOSHI RUG has made a pretty convincing "
+    },
+    {
+      "id": "rss-33a841f51e",
+      "name": "5 Best Gadgets for Working From Anywhere in 2027",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/25/5-best-gadgets-for-working-from-anywhere-in-2027/?utm_source=rss&utm_medium=rss&utm_campaign=5-best-gadgets-for-working-from-anywhere-in-2027",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "5 Best Gadgets for Working From Anywhere in 2027The first thing I notice when I sit down somewhere new is what my usual desk does for me without askin"
+    },
+    {
+      "id": "rss-b74d6409dd",
+      "name": "5 Best Tabletop Fire Designs You Need in 2027",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/24/5-best-tabletop-fire-designs-you-need-in-2027/?utm_source=rss&utm_medium=rss&utm_campaign=5-best-tabletop-fire-designs-you-need-in-2027",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "5 Best Tabletop Fire Designs You Need in 2027A candle can sit through dinner without anyone saying a word about it. Put a spit over a flame and sudden"
+    },
+    {
+      "id": "rss-94fcaa67ba",
+      "name": "Casita’s Frontier Camper Sleeps Up to Five Without Slide-Outs",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/24/casitas-frontier-camper-sleeps-up-to-five-without-slide-outs/?utm_source=rss&utm_medium=rss&utm_campaign=casitas-frontier-camper-sleeps-up-to-five-without-slide-outs",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Casita’s Frontier Camper Sleeps Up to Five Without Slide-OutsA bed takes up a lot of room even when nobody is sleeping in it. In a travel trailer, tha"
     },
     {
       "id": "rss-eb2876a232",
@@ -1169,134 +1313,6 @@
         "Yanko Design"
       ],
       "notes": "5 Best Tools to Organize Your Life in 2027The paperwork you still need to sign shouldn’t be in the same pile as the paperwork you’re done with. That d"
-    },
-    {
-      "id": "rss-ed611a7edc",
-      "name": "Nike’s $145 Swooshfly Brings Race-Day Tech Without the Elite Price",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/nikes-145-swooshfly-brings-race-day-tech-without-the-elite-price/?utm_source=rss&utm_medium=rss&utm_campaign=nikes-145-swooshfly-brings-race-day-tech-without-the-elite-price",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "Nike’s $145 Swooshfly Brings Race-Day Tech Without the Elite Price2027 is right around the corner and one resolution that a lot of people will have is"
-    },
-    {
-      "id": "rss-e4f6a8c5db",
-      "name": "The Retroid Pocket Flip 3 is a Nintendo DS for the Android era",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/the-retroid-pocket-flip-3-is-a-nintendo-ds-for-the-android-era/?utm_source=rss&utm_medium=rss&utm_campaign=the-retroid-pocket-flip-3-is-a-nintendo-ds-for-the-android-era",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "The Retroid Pocket Flip 3 is a Nintendo DS for the Android eraI miss the drama of closing a Nintendo DS after a particularly questionable Pokémon batt"
-    },
-    {
-      "id": "rss-90553dddd4",
-      "name": "A Cabinet With Moving Doors Lets You Choose What Stays Hidden",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/a-cabinet-with-moving-doors-lets-you-choose-what-stays-hidden/?utm_source=rss&utm_medium=rss&utm_campaign=a-cabinet-with-moving-doors-lets-you-choose-what-stays-hidden",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "A Cabinet With Moving Doors Lets You Choose What Stays HiddenA cabinet door usually has a simple job: open when you need something, close when you don"
-    },
-    {
-      "id": "rss-207fcef5bb",
-      "name": "FiiO’s new gaming DAC looks like a tiny recording studio for your desk",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/fiios-new-gaming-dac-looks-like-a-tiny-recording-studio-for-your-desk/?utm_source=rss&utm_medium=rss&utm_campaign=fiios-new-gaming-dac-looks-like-a-tiny-recording-studio-for-your-desk",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "FiiO’s new gaming DAC looks like a tiny recording studio for your deskPC gamers will spend an unreasonable amount of time thinking about graphics card"
-    },
-    {
-      "id": "rss-8ad425f6ff",
-      "name": "This sustainable chair turns fashion’s fabric waste into a place to sit",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/this-sustainable-chair-turns-fashions-fabric-waste-into-a-place-to-sit/?utm_source=rss&utm_medium=rss&utm_campaign=this-sustainable-chair-turns-fashions-fabric-waste-into-a-place-to-sit",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "This sustainable chair turns fashion’s fabric waste into a place to sitFashion has a habit of leaving a lot on the cutting room floor. In Jordan, desi"
-    },
-    {
-      "id": "rss-3a884ebe6f",
-      "name": "6 Tiny Homes and Luxury Cabins That Make Living Small Feel Like an Upgrade",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/6-tiny-homes-and-luxury-cabins-that-make-living-small-feel-like-an-upgrade/?utm_source=rss&utm_medium=rss&utm_campaign=6-tiny-homes-and-luxury-cabins-that-make-living-small-feel-like-an-upgrade",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "6 Tiny Homes and Luxury Cabins That Make Living Small Feel Like an UpgradeThe rise of micro architecture is changing the conversation around residenti"
-    },
-    {
-      "id": "rss-8652359c74",
-      "name": "These Bamboo Scissors Replace Metal Blades With a Different Way to Cut Paper",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/these-bamboo-scissors-replace-metal-blades-with-a-different-way-to-cut-paper/?utm_source=rss&utm_medium=rss&utm_campaign=these-bamboo-scissors-replace-metal-blades-with-a-different-way-to-cut-paper",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "These Bamboo Scissors Replace Metal Blades With a Different Way to Cut PaperScissors are among those things we probably don’t think about until we nee"
-    },
-    {
-      "id": "rss-8649258ea8",
-      "name": "ICEHOTEL 37’s Sculpted Ice Rooms Were Never Meant to Last",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/23/icehotel-37s-sculpted-ice-rooms-were-never-meant-to-last/?utm_source=rss&utm_medium=rss&utm_campaign=icehotel-37s-sculpted-ice-rooms-were-never-meant-to-last",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "ICEHOTEL 37’s Sculpted Ice Rooms Were Never Meant to LastA wall full of tiny openings lets light through at different angles, turning the surface arou"
     }
   ]
 }
