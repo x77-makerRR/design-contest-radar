@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31 00:26 UTC",
-  "count": 89,
+  "updated_at": "2027-01-01 00:27 UTC",
+  "count": 83,
   "items": [
     {
       "id": "bh-6adb89752a",
@@ -152,22 +152,6 @@
       "platform": "獎金獵人",
       "region": "TW",
       "url": "https://bhuntr.com/tw/competitions/ltpfz5ubhmlq85wpbs",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "獎金獵人"
-      ],
-      "notes": ""
-    },
-    {
-      "id": "bh-b9517cfa89",
-      "name": "第二屆2027羊年紅包袋插畫設計比賽",
-      "platform": "獎金獵人",
-      "region": "TW",
-      "url": "https://bhuntr.com/tw/competitions/laht5stxspeaj14hw8",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
@@ -595,22 +579,6 @@
       "notes": ""
     },
     {
-      "id": "bh-d1c2976469",
-      "name": "2027 IAP 羅浮宮畫展",
-      "platform": "獎金獵人",
-      "region": "TW",
-      "url": "https://bhuntr.com/tw/competitions/zcv973t4izkl3jmv8p",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "獎金獵人"
-      ],
-      "notes": ""
-    },
-    {
       "id": "bh-9720c244e6",
       "name": "2027 全國高中職專題競賽",
       "platform": "獎金獵人",
@@ -675,22 +643,6 @@
       "notes": ""
     },
     {
-      "id": "bh-9ad2a032af",
-      "name": "115年度全國科學議題桌遊設計創意實作競賽",
-      "platform": "獎金獵人",
-      "region": "TW",
-      "url": "https://bhuntr.com/tw/competitions/86f1wvy84vtq29c10g",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "獎金獵人"
-      ],
-      "notes": ""
-    },
-    {
       "id": "bh-d3f58af3c2",
       "name": "Garena 傳說對決原創貼圖徵稿",
       "platform": "獎金獵人",
@@ -712,6 +664,22 @@
       "platform": "獎金獵人",
       "region": "TW",
       "url": "https://bhuntr.com/tw/competitions/ox0nlii1uod9tangd1",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "獎金獵人"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bh-1895b3b27d",
+      "name": "2027 第二屆菲夢力兒童節繪畫比賽",
+      "platform": "獎金獵人",
+      "region": "TW",
+      "url": "https://bhuntr.com/tw/competitions/gl7r6iwz716wnge1hh",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
@@ -883,22 +851,6 @@
       "notes": ""
     },
     {
-      "id": "bh-aec858f946",
-      "name": "2027 第三屆 彰化縣大佛盃國小席地書法比賽",
-      "platform": "獎金獵人",
-      "region": "TW",
-      "url": "https://bhuntr.com/tw/competitions/glw7jmkofdewfmcw1f",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "獎金獵人"
-      ],
-      "notes": ""
-    },
-    {
       "id": "bh-3c49363e62",
       "name": "2027華梵大學〈大觸特觸全國高中職設計競賽〉",
       "platform": "獎金獵人",
@@ -963,52 +915,36 @@
       "notes": ""
     },
     {
-      "id": "bh-4372c3edc0",
-      "name": "2027彰化文創精品認證徵選",
-      "platform": "獎金獵人",
-      "region": "TW",
-      "url": "https://bhuntr.com/tw/competitions/mkxysjbb658zrcinhe",
+      "id": "rss-d7c6f2d81b",
+      "name": "the intimacy of spoons and how they can change the taste of food",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/intimacy-spoons-how-changes-taste-food-cutlery/",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
       "feeNote": "依簡章",
       "eligibility": "open",
       "tags": [
-        "獎金獵人"
+        "Designboom"
       ],
-      "notes": ""
+      "notes": "experiments with the weight and material of cutlery reveal how the design of a spoon can influence flavor and our perception of a meal.\nThe post the i"
     },
     {
-      "id": "bh-a334446e6f",
-      "name": "第一屆博物館展覽獎",
-      "platform": "獎金獵人",
-      "region": "TW",
-      "url": "https://bhuntr.com/tw/competitions/sq1sbemug9626n6v16",
+      "id": "rss-86b365dd64",
+      "name": "yuji okitsu translates bao bao issey miyake’s geometric bags into optical lens installation in hong kong",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.designboom.com/design/yuji-okitsu-bao-bao-issey-miyake-geometric-bags-optical-lens-installation-hong-kong/",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
       "feeNote": "依簡章",
       "eligibility": "open",
       "tags": [
-        "獎金獵人"
+        "Designboom"
       ],
-      "notes": ""
-    },
-    {
-      "id": "bh-a666271a22",
-      "name": "天成文旅 華山町：【日夜流動的藝術場域 天成文旅-華山町藝術展覽徵件計畫】",
-      "platform": "獎金獵人",
-      "region": "TW",
-      "url": "https://bhuntr.com/tw/competitions/jb1rgj9yldzz8fmwo9",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "獎金獵人"
-      ],
-      "notes": ""
+      "notes": "drawing on the geometric transformation of bao bao issey miyake’s bags, yuji okitsu constructs faceted lens screens that reflect ambient light, mall s"
     },
     {
       "id": "rss-6c9cad4834",
@@ -1139,36 +1075,132 @@
       "notes": "from citywide activations to rent-free retail incubation, hong kong design centre bridges creative studios, global business, and the wider public.\nThe"
     },
     {
-      "id": "rss-ef7cf9ef61",
-      "name": "TOP 10 fashion design moments of 2026",
+      "id": "rss-6fbe83f8fa",
+      "name": "This Sofa Offers an Optional Bookshelf Right Behind Your Seat",
       "platform": "國際賽事",
       "region": "INTL",
-      "url": "https://www.designboom.com/design/top-10-fashion-design-moments-2026/",
+      "url": "https://www.yankodesign.com/2026/12/31/this-sofa-offers-an-optional-bookshelf-right-behind-your-seat/?utm_source=rss&utm_medium=rss&utm_campaign=this-sofa-offers-an-optional-bookshelf-right-behind-your-seat",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
       "feeNote": "依簡章",
       "eligibility": "open",
       "tags": [
-        "Designboom"
+        "Yanko Design"
       ],
-      "notes": "from a closed-loop breaking wave in paris to dresses wired with 2,000 E Ink scales, we look back at the ten fashion moments that stood out in 2026.\nTh"
+      "notes": "This Sofa Offers an Optional Bookshelf Right Behind Your SeatA sofa gives you somewhere to sit and read, but the book usually needs another place to g"
     },
     {
-      "id": "rss-e6d0cccfc9",
-      "name": "pikachu and snorlax become oversized rugs celebrating 30 years of pokémon",
+      "id": "rss-3398a27771",
+      "name": "This iPhone Accessory Adds a Second Screen Just for Taking a Break",
       "platform": "國際賽事",
       "region": "INTL",
-      "url": "https://www.designboom.com/design/pikachu-snorlax-pokemon-rugs-miyoshi-30th-anniversary/",
+      "url": "https://www.yankodesign.com/2026/12/31/this-iphone-accessory-adds-a-second-screen-just-for-taking-a-break/?utm_source=rss&utm_medium=rss&utm_campaign=this-iphone-accessory-adds-a-second-screen-just-for-taking-a-break",
       "deadline": "",
       "prize": "依簡章公告",
       "feeType": "unknown",
       "feeNote": "依簡章",
       "eligibility": "open",
       "tags": [
-        "Designboom"
+        "Yanko Design"
       ],
-      "notes": "japanese manufacturer miyoshi rug celebrates pokémon’s 30th anniversary with hand-tufted pikachu, ditto, poké ball and snorlax rugs.\nThe post pikachu "
+      "notes": "This iPhone Accessory Adds a Second Screen Just for Taking a BreakTaking a moment to breathe sounds simple enough, until you pick up your phone to fin"
+    },
+    {
+      "id": "rss-65096d8ccc",
+      "name": "This Gum-Inspired Fidget Toy Lets You Rearrange Its Clickable Metal Pieces",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/31/this-gum-inspired-fidget-toy-lets-you-rearrange-its-clickable-metal-pieces/?utm_source=rss&utm_medium=rss&utm_campaign=this-gum-inspired-fidget-toy-lets-you-rearrange-its-clickable-metal-pieces",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This Gum-Inspired Fidget Toy Lets You Rearrange Its Clickable Metal PiecesReaching into your pocket for a stick of gum can give your mouth something t"
+    },
+    {
+      "id": "rss-8e8ab1399c",
+      "name": "Jordan Luka 6’s Hidden Foam Is Designed for Quicker Turns",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/31/jordan-luka-6s-hidden-foam-is-designed-for-quicker-turns/?utm_source=rss&utm_medium=rss&utm_campaign=jordan-luka-6s-hidden-foam-is-designed-for-quicker-turns",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Jordan Luka 6’s Hidden Foam Is Designed for Quicker TurnsA good change of direction can make a defender look as though they arrived at the right place"
+    },
+    {
+      "id": "rss-5803e16713",
+      "name": "5 LEGO Designs That Turn Bricks Into Display-Worthy Objects",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/31/5-lego-designs-that-turn-bricks-into-display-worthy-objects/?utm_source=rss&utm_medium=rss&utm_campaign=5-lego-designs-that-turn-bricks-into-display-worthy-objects",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "5 LEGO Designs That Turn Bricks Into Display-Worthy ObjectsShelf space is too precious for a model you stop noticing a week after building it. A good "
+    },
+    {
+      "id": "rss-0d7bc42eb6",
+      "name": "Dune Emerge Review: This Levitating Lamp Brings Sci-Fi to Life",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/30/dune-emerge-review-this-levitating-lamp-brings-sci-fi-to-life/?utm_source=rss&utm_medium=rss&utm_campaign=dune-emerge-review-this-levitating-lamp-brings-sci-fi-to-life",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "Dune Emerge Review: This Levitating Lamp Brings Sci-Fi to LifeScience fiction has inspired no small number of designs over the decades, even for somet"
+    },
+    {
+      "id": "rss-bcc5be9898",
+      "name": "This iPod nano-inspired AI wearable wants to keep your AI agents in check",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/30/this-ipod-nano-inspired-ai-wearable-wants-to-keep-your-ai-agents-in-check/?utm_source=rss&utm_medium=rss&utm_campaign=this-ipod-nano-inspired-ai-wearable-wants-to-keep-your-ai-agents-in-check",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "This iPod nano-inspired AI wearable wants to keep your AI agents in checkIris sounds like a perfectly lovely name for an AI assistant. It also happens"
+    },
+    {
+      "id": "rss-235d0bd34e",
+      "name": "5 Best Space-Saving Designs for Tiny Apartments in 2027",
+      "platform": "國際賽事",
+      "region": "INTL",
+      "url": "https://www.yankodesign.com/2026/12/30/5-best-space-saving-designs-for-tiny-apartments-in-2027/?utm_source=rss&utm_medium=rss&utm_campaign=5-best-space-saving-designs-for-tiny-apartments-in-2027",
+      "deadline": "",
+      "prize": "依簡章公告",
+      "feeType": "unknown",
+      "feeNote": "依簡章",
+      "eligibility": "open",
+      "tags": [
+        "Yanko Design"
+      ],
+      "notes": "5 Best Space-Saving Designs for Tiny Apartments in 2027A dining table can fit on a floor plan and still be too big for the room. The real test is what"
     },
     {
       "id": "rss-7b0262a88b",
@@ -1297,134 +1329,6 @@
         "Yanko Design"
       ],
       "notes": "This Office Chair Has a Footrest That Swings Around When You Need ItFinding a comfortable position at your desk can involve quite a bit of rearranging"
-    },
-    {
-      "id": "rss-1a1f5b046c",
-      "name": "Apple’s Daruma AirTag Case Hides One of Six Faces in a Blind Box",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/30/apples-daruma-airtag-case-hides-one-of-six-faces-in-a-blind-box/?utm_source=rss&utm_medium=rss&utm_campaign=apples-daruma-airtag-case-hides-one-of-six-faces-in-a-blind-box",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "Apple’s Daruma AirTag Case Hides One of Six Faces in a Blind BoxI&#8217;m not much of a fan of blind boxes and surprises. I would like to know what it"
-    },
-    {
-      "id": "rss-29a5a481c7",
-      "name": "5 Best Camping Tools & Gear That Don’t Need Batteries in 2027",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/30/5-best-camping-tools-gear-that-dont-need-batteries-in-2027/?utm_source=rss&utm_medium=rss&utm_campaign=5-best-camping-tools-gear-that-dont-need-batteries-in-2027",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "5 Best Camping Tools &#038; Gear That Don’t Need Batteries in 2027A campsite can make a small chore surprisingly awkward. You can carry enough water t"
-    },
-    {
-      "id": "rss-a30aba46a4",
-      "name": "Galaxy XCover 8 Leak Suggests Samsung’s Rugged Phone Is Packing a New Look",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/30/galaxy-xcover-8-leak-suggests-samsungs-rugged-phone-is-packing-a-new-look/?utm_source=rss&utm_medium=rss&utm_campaign=galaxy-xcover-8-leak-suggests-samsungs-rugged-phone-is-packing-a-new-look",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "Galaxy XCover 8 Leak Suggests Samsung’s Rugged Phone Is Packing a New LookA phone used on a worksite doesn’t get to spend its day safely tucked beside"
-    },
-    {
-      "id": "rss-26790d79a1",
-      "name": "This Lightweight Gaming Mouse Refuses to Hide Its Skeleton",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/30/this-lightweight-gaming-mouse-refuses-to-hide-its-skeleton/?utm_source=rss&utm_medium=rss&utm_campaign=this-lightweight-gaming-mouse-refuses-to-hide-its-skeleton",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "This Lightweight Gaming Mouse Refuses to Hide Its SkeletonA mouse usually keeps its inner workings to itself. Your hand settles over a smooth shell, y"
-    },
-    {
-      "id": "rss-b1c60ebe06",
-      "name": "Evangelion Pen Changes Its Look Without Needing a Second Pen",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/30/evangelion-pen-changes-its-look-without-needing-a-second-pen/?utm_source=rss&utm_medium=rss&utm_campaign=evangelion-pen-changes-its-look-without-needing-a-second-pen",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "Evangelion Pen Changes Its Look Without Needing a Second PenFor Evangelion fans, a collectible can be a way to keep a favorite part of the series clos"
-    },
-    {
-      "id": "rss-3a577543a9",
-      "name": "nanoOne Hands-Free Toothbrush Aims to Clean Your Teeth in Just 5 Seconds",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/29/nanoone-hands-free-toothbrush-aims-to-clean-your-teeth-in-just-5-seconds/?utm_source=rss&utm_medium=rss&utm_campaign=nanoone-hands-free-toothbrush-aims-to-clean-your-teeth-in-just-5-seconds",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "nanoOne Hands-Free Toothbrush Aims to Clean Your Teeth in Just 5 SecondsSome of the more advanced electric toothbrushes these days have almost become "
-    },
-    {
-      "id": "rss-45cd46e622",
-      "name": "This electric Toyota Land Cruiser concept looks ready to leave Earth behind",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/29/this-electric-toyota-land-cruiser-concept-looks-ready-to-leave-earth-behind/?utm_source=rss&utm_medium=rss&utm_campaign=this-electric-toyota-land-cruiser-concept-looks-ready-to-leave-earth-behind",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "This electric Toyota Land Cruiser concept looks ready to leave Earth behindToyota’s Land Cruiser has spent decades building a reputation for getting p"
-    },
-    {
-      "id": "rss-90d29dd8f9",
-      "name": "5 Best Tech Gadgets You Can Move From Room to Room",
-      "platform": "國際賽事",
-      "region": "INTL",
-      "url": "https://www.yankodesign.com/2026/12/29/5-best-tech-gadgets-you-can-move-from-room-to-room/?utm_source=rss&utm_medium=rss&utm_campaign=5-best-tech-gadgets-you-can-move-from-room-to-room",
-      "deadline": "",
-      "prize": "依簡章公告",
-      "feeType": "unknown",
-      "feeNote": "依簡章",
-      "eligibility": "open",
-      "tags": [
-        "Yanko Design"
-      ],
-      "notes": "5 Best Tech Gadgets You Can Move From Room to RoomA lamp earns its place at the dinner table if I can pick it up afterward and read by it in the bedro"
     }
   ]
 }
